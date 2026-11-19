@@ -1,0 +1,208 @@
+@import "tailwindcss" important;
+
+
+/* Dark Theme */
+@theme {
+  --color-debug: #ff00ff;
+
+  --color-p_0: #FF0666;
+  --color-p_01: #D90557;
+  --color-p_02: #A60443;
+  --color-p_03: #5C0225;
+
+  --color-bg_0: #030303;
+  --color-bg_01: #0A0A0A;
+  --color-bg_02: #121212;
+  --color-bg_03: #2a2a2a;
+
+  --color-fg_0: #454545;
+  --color-fg_01: #555555;
+  --color-fg_02: #676767;
+  --color-fg_03: #888888;
+
+  --color-abw_0: #000000;
+  --color-abw_1: #ffffff;
+
+  /* Vinyl */
+
+  --animate-vinyl: spin 5s linear infinite;
+
+  --animate-fade-in-blur: fade-in-blur 10s ease-out;
+
+  --animate-marquee: marquee 5s linear 0.5s infinite;
+
+  @keyframes marquee {
+    from {
+      left: 0;
+    }
+
+    to {
+      left: -100%;
+    }
+  }
+
+  @keyframes fade-in-blur {
+    from {
+      opacity: 0;
+      filter: blur(100px);
+    }
+
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+}
+
+html {
+  background-color: var(--color-abw_0);
+}
+
+.volumeBar {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.volumeBar::-webkit-slider-thumb {
+  position: relative;
+  left: 0.1vw;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 0px;
+  height: 0px;
+  border-radius: 50%;
+  background-color: var(--color-abw_1);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.volumeBar:hover::-webkit-slider-thumb {
+  opacity: 1;
+  width: 16px;
+  /* background: var(--color-p_0); */
+  /* opacity: 0; */
+  height: 16px;
+}
+
+.volumeBar::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-abw_1);
+  opacity: 100;
+  transition: opacity 0.2s;
+}
+
+.volumeBar:hover::-moz-range-thumb {
+  opacity: 1;
+}
+
+/* ProgressBar */
+
+.progressBar {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.progressBar::-webkit-slider-thumb {
+  position: relative;
+  left: 0.1vw;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 0px;
+  height: 0px;
+  border-radius: 50%;
+  background-color: var(--color-abw_1);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.progressBar:hover::-webkit-slider-thumb {
+  opacity: 1;
+  width: 16px;
+  /* background: var(--color-p_0); */
+  height: 16px;
+}
+
+.progressBar::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-abw_1);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.progressBar:hover::-moz-range-thumb {
+  opacity: 1;
+}
+
+@property --album-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+
+.overlay {
+  transition: --album-color 600ms ease;
+}
+
+.overlay {
+  transition:
+    opacity 300ms ease,
+    background-color 500ms ease,
+    backdrop-filter 300ms ease,
+    --album-color 1000ms ease;
+}
+
+.overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(to bottom, #000000 0%, var(--album-color) 100%); */
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+
+.overlay.vinyl-out::before {
+  opacity: 1;
+}
+
+.square-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.invisible-scroll::-webkit-scrollbar {
+  width: 0px;
+}
+
+.square-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.square-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-bg_03);
+  opacity: 10%;
+  border-radius: 0;
+  transition: all 0.4s ease-in-out;
+}
+
+.square-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg_03);
+  opacity: 100%;
+  border-radius: 0;
+}
+
+.hideMouse {
+  cursor: none !important;
+}
+
+::selection {
+  background: var(--color-p_0);
+  color: #000;
+}
