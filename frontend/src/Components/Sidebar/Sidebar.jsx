@@ -54,7 +54,7 @@ const Sidebar = ({ changeSong, moreInfoPopup, setMoreInfoPopup }) => {
   return (
     <>
       <div className={`h-full ${collapsed ? "w-30" : "w-110"} hidden xl:flex justify-baseline items-baseline flex-col transition-all duration-300`}>
-        <div className={`overflow-visible flex flex-row items-center cursor-pointer justify-center gap-1 text-p_0 text-center font-bold text-3xl select-none relative ${collapsed? "left-5" : "left-5"} transition-[left] duration-300`}
+        <div className={`overflow-visible flex flex-row items-center cursor-pointer justify-center gap-1 text-p_0 text-center font-bold text-3xl select-none relative ${collapsed ? "left-5" : "left-5"} transition-[left] duration-300`}
           onClick={() => { setMoreInfoPopup(true) }}>
           {/* <a target="_blank" rel="noopener noreferrer" href="https://github.com/enzomlfiec"> */}
           {/* <img draggable={false} src={!collapsed ? images.logoJWL : images.logoIcon} className={`select-none h-16 mt-3 mb-1 hover:scale-105 p-2 transition-all duration-300`}

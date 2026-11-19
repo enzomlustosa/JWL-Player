@@ -5,7 +5,7 @@ import { images } from '../../assets/js/assets'
 import ELSD from '../../scripts/ELSD'
 import { albumsData } from '../../assets/mock/musicMockedData'
 import TrackInfoBullet from './TrackInfo/TrackInfoBullet'
-import { ContextMenu } from '../ContextMenu/ContextMenu'
+import { ContextMenu } from '../Context/ContextMenu'
 import TrackInfoCardTrain from './TrackInfo/TrackInfoCardTrain'
 
 function getTimeOfDay(hour = new Date().getHours()) {

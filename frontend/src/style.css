@@ -1,5 +1,5 @@
 @import "tailwindcss" important;
-
+@import url("./assets/fonts/barlow.css");
 
 /* Dark Theme */
 @theme {
