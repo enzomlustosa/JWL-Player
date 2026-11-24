@@ -1,6 +1,6 @@
 // eslint-disable-next-line no-unused-vars
 import React from 'react'
-import { icons } from '../../assets/js/icons'
+import { Pause, Play, Repeat, Shuffle, SkipBack, SkipForward } from 'lucide-react'
 import PlayerProgressBar from './PlayerProgressBar'
 
 
@@ -9,12 +9,12 @@ const PlayerControls = ({ changeSong, progress, setProgress, currentSongData, se
     return (
         <div className="flex flex-col items-center gap-2 w-full select-none">
             {/* Player Controls */}
-            <div className='flex justify-center w-100 gap-5'>
-                <button id="shuffle" onClick={() => setInShuffle(!inShuffle)}>
-                    <img className={` relative w-4 cursor-pointer ${inShuffle ? 'top-1 opacity-100' : 'top-0 opacity-50'} hover:opacity-100 hover:w-4.25 [transition-property:all,top] duration-[300ms,0ms]`} src={inShuffle ? icons.shuffle_icon_alt : icons.shuffle_icon} />
+            <div className='flex items-center justify-center w-100 gap-5'>
+                <button id="shuffle" onClick={() => setInShuffle(!inShuffle)} aria-label="Aleatório">
+                    <Shuffle className={`w-4 h-4 cursor-pointer ${inShuffle ? 'text-p_0 opacity-100' : 'opacity-50'} hover:opacity-100 hover:scale-105 transition-all duration-200`} />
                 </button>
 
-                <button id="prev" onClick={() => {
+                <button id="prev" aria-label="Anterior" onClick={() => {
                     if (progress > 3) {
                         // changeSong("update")
                         setProgress(0.1);
@@ -23,10 +23,9 @@ const PlayerControls = ({ changeSong, progress, setProgress, currentSongData, se
                         changeSong(currentSongIndex - 1);
                     }
                 }}>
-                    <img className='w-4 cursor-pointer opacity-50 hover:opacity-100 hover:w-4.25 transition-all duration-200'
-                        src={icons.prev_icon} />
+                    <SkipBack className='w-4 h-4 fill-current cursor-pointer opacity-50 hover:opacity-100 hover:scale-105 transition-all duration-200' />
                 </button>
-                <button id="play-pause" onClick={() => {
+                <button id="play-pause" aria-label={isPlaying ? "Pausar" : "Reproduzir"} onClick={() => {
                     setProgress(audioRef.current.currentTime)
                     if (!isPlaying) {
                         audioRef.current.play();
@@ -39,17 +38,21 @@ const PlayerControls = ({ changeSong, progress, setProgress, currentSongData, se
                 }}
 
                 >
-                    <img className='w-8 cursor-pointer hover:opacity-50 hover:w-8.25 transition-all duration-200' src={isPlaying ? icons.pause_icon : icons.play_icon} alt={isPlaying ? "Pausar" : "Reproduzir"} />
+                    {isPlaying ? (
+                        <Pause className='w-8 h-8 fill-current cursor-pointer hover:opacity-50 hover:scale-105 transition-all duration-200' />
+                    ) : (
+                        <Play className='w-8 h-8 fill-current cursor-pointer hover:opacity-50 hover:scale-105 transition-all duration-200' />
+                    )}
                 </button>
 
-                <button id="next" onClick={() => {
+                <button id="next" aria-label="Próxima" onClick={() => {
                     changeSong(currentSongIndex + 1)
                 }}>
-                    <img className='w-4 cursor-pointer opacity-50 hover:opacity-100 hover:w-4.25 transition-all duration-200' src={icons.next_icon} />
+                    <SkipForward className='w-4 h-4 fill-current cursor-pointer opacity-50 hover:opacity-100 hover:scale-105 transition-all duration-200' />
                 </button>
 
-                <button id="repeat" onClick={() => setIsLooping(!isLooping)}>
-                    <img className={`relative w-4 cursor-pointer ${isLooping ? 'top-1 opacity-100' : 'top-0 opacity-50'} hover:opacity-100 hover:w-4.25 [transition-property:all,top] duration-[300ms,0ms]`} src={isLooping ? icons.loop_icon_alt : icons.loop_icon} />
+                <button id="repeat" onClick={() => setIsLooping(!isLooping)} aria-label="Repetir">
+                    <Repeat className={`w-4 h-4 cursor-pointer ${isLooping ? 'text-p_0 opacity-100' : 'opacity-50'} hover:opacity-100 hover:scale-105 transition-all duration-200`} />
                 </button>
 
             </div>

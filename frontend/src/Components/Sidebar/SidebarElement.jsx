@@ -1,6 +1,6 @@
 // eslint-disable-next-line no-unused-vars
 import React from 'react'
-import { icons } from '../../assets/js/icons'
+import { Play } from 'lucide-react'
 import { albumsData } from '../../assets/mock/musicMockedData'
 import ELSD from '../../scripts/ELSD'
 
@@ -16,7 +16,7 @@ const SidebarElement = ({ collapsed, item, index, changeSong }) => {
                     onClick={() => changeSong(albumsData[index].trackList[0])}
                 >
                     <img src={albumsData[index].image} className='h-20 w-20 rounded-lg group-hover:bg-abw_0 group-hover:opacity-50 transition-all duration-100' />
-                    <img src={icons.plays_icon} className='absolute inset-0 m-auto h-12 w-12 opacity-0 group-hover:opacity-100 transition-all duration-100' />
+                    <Play className='absolute inset-0 m-auto h-10 w-10 fill-current text-white opacity-0 group-hover:opacity-100 transition-all duration-100' aria-label="Reproduzir" />
                 </div>
                 <div className={`flex min-w-0 flex-col gap-2 overflow-hidden items-baseline justify-center ml-3 ${collapsed ? "opacity-0" : "opacity-100"} transition-all duration-200`}>
                     {

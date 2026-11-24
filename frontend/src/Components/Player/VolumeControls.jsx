@@ -1,5 +1,5 @@
 import React from 'react'
-import { icons } from '../../assets/js/icons';
+import { Volume1, Volume2, VolumeX } from 'lucide-react';
 
 const VolumeControls = ({ setVolume }) => {
     const [sliderValue, setSliderValue] = React.useState(50);
@@ -30,8 +30,14 @@ const VolumeControls = ({ setVolume }) => {
 
     return (
         <div className={`flex flex-row  items-center gap-5 w-full justify-center bg-debug/0`}>
-            <button className='hover:cursor-pointer select-none' onClick={() => muteUnmute()}>
-                <img className='w-8 shrink-0' src={!muted ? icons.volume_icon : icons.mute_icon} />
+            <button className='hover:cursor-pointer select-none' onClick={() => muteUnmute()} aria-label={muted ? "Ativar som" : "Silenciar"}>
+                {muted || Number(sliderValue) === 0 ? (
+                    <VolumeX className='w-7 h-7 shrink-0' />
+                ) : Number(sliderValue) < 50 ? (
+                    <Volume1 className='w-7 h-7 shrink-0' />
+                ) : (
+                    <Volume2 className='w-7 h-7 shrink-0' />
+                )}
             </button>
             <input
                 type="range"

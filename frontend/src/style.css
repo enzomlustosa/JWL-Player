@@ -1,5 +1,7 @@
 @import "tailwindcss" important;
 @import url("./assets/fonts/barlow.css");
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');;
+
 
 /* Dark Theme */
 @theme {
@@ -27,7 +29,7 @@
 
   --animate-vinyl: spin 5s linear infinite;
 
-  --animate-fade-in-blur: fade-in-blur 10s ease-out;
+  --animate-fade-in-blur: fade-in-blur 1s ease-out;
 
   --animate-marquee: marquee 5s linear 0.5s infinite;
 
@@ -56,6 +58,7 @@
 
 html {
   background-color: var(--color-abw_0);
+  font-family: "Barlow", sans-serif;
 }
 
 .volumeBar {
@@ -175,6 +178,7 @@ html {
 
 .square-scroll::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
 
 .invisible-scroll::-webkit-scrollbar {
@@ -186,16 +190,23 @@ html {
 }
 
 .square-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-bg_03);
-  opacity: 10%;
-  border-radius: 0;
+  background: var(--color-p_0);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
   transition: all 0.4s ease-in-out;
 }
 
 .square-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--color-fg_03);
-  opacity: 100%;
-  border-radius: 0;
+  background: var(--color-p_01);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+.square-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-p_0) transparent;
 }
 
 .hideMouse {
@@ -205,4 +216,80 @@ html {
 ::selection {
   background: var(--color-p_0);
   color: #000;
+}
+
+/* Liquid glass (Tailwind utilities: glass, glass-<color>, glass-[#hex]) */
+
+@utility liquid-glass {
+  :where(&) {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: var(--glass-radius, 1rem);
+  }
+
+  background-color: rgba(255, 255, 255, 0.1);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  border-color:
+    rgba(255, 255, 255, 0.36)
+    rgba(255, 255, 255, 0.14)
+    rgba(255, 255, 255, 0.2)
+    rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in srgb, var(--glass-color, #ffffff) 10%, transparent);
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--glass-color, #ffffff) 16%, transparent) 0%,
+      color-mix(in srgb, var(--glass-color, #ffffff) 3%, transparent) 55%,
+      color-mix(in srgb, var(--glass-color, #ffffff) 9%, transparent) 100%
+    );
+    border-color:
+      color-mix(in srgb, var(--glass-color, #ffffff) 36%, transparent)
+      color-mix(in srgb, var(--glass-color, #ffffff) 14%, transparent)
+      color-mix(in srgb, var(--glass-color, #ffffff) 20%, transparent)
+      color-mix(in srgb, var(--glass-color, #ffffff) 22%, transparent);
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 color-mix(in srgb, var(--glass-color, #ffffff) 32%, transparent);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    -webkit-backdrop-filter: blur(var(--glass-blur, 8px));
+    backdrop-filter: blur(var(--glass-blur, 8px));
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: rgba(28, 30, 38, 0.78);
+  }
+}
+
+@utility glass {
+  @apply liquid-glass;
+
+  :where(&) {
+    --glass-color: #ffffff;
+  }
+}
+
+@utility glass-* {
+  @apply liquid-glass;
+  --glass-color: --value(--color-*, [color]);
+  --glass-color: color-mix(
+    in srgb,
+    --value(--color-*, [color]) calc(--modifier(integer) * 1%),
+    transparent
+  );
+  --glass-color: color-mix(
+    in srgb,
+    --value(--color-*, [color]) --modifier([percentage]),
+    transparent
+  );
 }

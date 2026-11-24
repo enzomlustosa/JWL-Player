@@ -1,0 +1,24 @@
+@keyframes jwl-eq {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.jwl-eq-bar {
+  transform-origin: bottom;
+  animation: jwl-eq 0.9s ease-in-out infinite;
+}
+
+.jwl-hero-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jwl-eq-bar {
+    animation: none;
+  }
+}

@@ -34,14 +34,14 @@ const PlayerApp = () => {
   } = usePlayer()
 
   return (
-    <>
+    <div className="bg-black">
       <Popup
         moreInfoPopup={moreInfoPopup}
         setMoreInfoPopup={setMoreInfoPopup}
       />
 
       <audio ref={audioRef} src={currentSongData.file} />
-      <div className="h-screen bg-bg_0">
+      <div className="h-screen glass-p_03">
         <FancyVisualizer
           progress={progress}
           setProgress={setProgress}
@@ -90,7 +90,7 @@ const PlayerApp = () => {
           setVolume={setVolume}
         />
       </div>
-    </>
+    </div>
   )
 }
 

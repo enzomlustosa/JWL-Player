@@ -2,7 +2,7 @@
 // eslint-disable-next-line no-unused-vars
 import React from 'react'
 import PlayerControls from './PlayerControls'
-import { icons } from '../../assets/js/icons'
+import { Maximize2 } from 'lucide-react'
 import { albumsData } from '../../assets/mock/musicMockedData'
 import VolumeControls from './VolumeControls'
 //Music Format
@@ -19,7 +19,7 @@ const PlayerBar = ({ progress, setProgress, changeSong, currentSongData, setCurr
             <div id="player" className="bg-abw_0 h-[10%] flex items-center justify-between text-abw_1 px-4">
                 <div id="SongInfo" className="flex item-center gap-4 w-[20vw]">
                     <div className="group flex bg-black select-none">
-                        <img className="shrink-0 absolute bottom-[2.2%] left-[1.5%] items-center w-[2.5vw] h-[2.5vw] max-w-[2.5vw] min-w-[2.5vw] rounded cursor-pointer opacity-0 group-hover:opacity-100 transition-all duration-300" src={icons.zoom_icon} alt="Abrir visualizador" onClick={() => (setFancy(!isFancyOpen))} />
+                        <Maximize2 className="shrink-0 absolute bottom-[2.2%] left-[1.5%] w-[2.5vw] h-[2.5vw] max-w-[2.5vw] min-w-[2.5vw] p-1 text-white rounded cursor-pointer opacity-0 group-hover:opacity-100 transition-all duration-300" aria-label="Abrir visualizador" onClick={() => setFancy(!isFancyOpen)} />
                         <img className="shrink-0 items-center h-18 aspect-square min-w-18 rounded cursor-pointer hover:opacity-30 hover:m-0 transition-all duration-300" src={albumsData.find(album => album.id === currentSongData.album_id).image} alt="Capa do álbum" onClick={() => setFancy(!isFancyOpen)} />
                     </div>
 
