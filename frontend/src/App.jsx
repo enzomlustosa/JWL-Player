@@ -1,14 +1,18 @@
 import React from 'react'
+import { Route, Routes } from 'react-router-dom'
 
 import { Sidebar } from './Components/Sidebar'
 import { FancyVisualizer, PlayerBar } from './Components/Player'
 import { Popup } from './Components/Misc'
 import { Display } from './Components/Display'
 import Landing from './Components/Landing/Landing'
-import { Route, Routes } from 'react-router-dom'
+import Cursor from './Components/Misc/Cursor'
 
-import usePlayer from './hooks/usePlayer'
-// import { ContextMenu } from './Components/Context'
+
+import { PlayerProvider } from './Components/Contexts/PlayerProvider'
+import { usePlayerContext } from './Components/Contexts/PlayerContext'
+
+// import { ContextMenu } from './Components/Context/ContextMenu'
 
 const PlaceholderPage = ({ title }) => (
   <main className="min-h-screen bg-bg_0 p-8 text-white">
@@ -20,75 +24,30 @@ const PlaceholderPage = ({ title }) => (
 const PlayerApp = () => {
   const [moreInfoPopup, setMoreInfoPopup] = React.useState(false)
 
-  const {
-    isPlaying, setIsPlaying,
-    isFancyOpen, setFancy,
-    inShuffle, setInShuffle,
-    isLooping, setIsLooping,
-    volume, setVolume,
-    progress, setProgress,
-    currentSongIndex, setCurrentSongIndex,
-    currentSongData, setCurrentSongData,
-    audioRef,
-    changeSong,
-  } = usePlayer()
+  const { currentSongData, audioRef } = usePlayerContext()
 
   return (
-    <div className="bg-black">
-      <Popup
-        moreInfoPopup={moreInfoPopup}
-        setMoreInfoPopup={setMoreInfoPopup}
-      />
+    <div className="">
+      <Cursor />
 
-      <audio ref={audioRef} src={currentSongData.file} />
-      <div className="h-screen glass-p_03">
-        <FancyVisualizer
-          progress={progress}
-          setProgress={setProgress}
-          changeSong={changeSong}
-          currentSongData={currentSongData}
-          setCurrentSongData={setCurrentSongData}
-          currentSongIndex={currentSongIndex}
-          setCurrentSongIndex={setCurrentSongIndex}
-          isFancyOpen={isFancyOpen}
-          setFancy={setFancy}
-          isPlaying={isPlaying}
-          setIsPlaying={setIsPlaying}
-          audioRef={audioRef}
+      <div className="bg-p_03">
+        <Popup
+          moreInfoPopup={moreInfoPopup}
+          setMoreInfoPopup={setMoreInfoPopup}
         />
-        <div className="h-[90%] flex">
-          <Sidebar
-            changeSong={changeSong}
-            moreInfoPopup={moreInfoPopup}
-            setMoreInfoPopup={setMoreInfoPopup}
-          />
-          <Display
-            currentSongData={currentSongData}
-            setCurrentSongData={setCurrentSongData}
-            currentSongIndex={currentSongIndex}
-            setCurrentSongIndex={setCurrentSongIndex}
-          />
+
+        <audio ref={audioRef} src={currentSongData.file} />
+        <div className="h-screen bg-black glass-p_03">
+          <FancyVisualizer />
+          <div className="h-[90%] flex">
+            <Sidebar
+              moreInfoPopup={moreInfoPopup}
+              setMoreInfoPopup={setMoreInfoPopup}
+            />
+            <Display />
+          </div>
+          <PlayerBar />
         </div>
-        <PlayerBar
-          progress={progress}
-          setProgress={setProgress}
-          changeSong={changeSong}
-          currentSongData={currentSongData}
-          setCurrentSongData={setCurrentSongData}
-          currentSongIndex={currentSongIndex}
-          setCurrentSongIndex={setCurrentSongIndex}
-          isFancyOpen={isFancyOpen}
-          setFancy={setFancy}
-          isPlaying={isPlaying}
-          setIsPlaying={setIsPlaying}
-          audioRef={audioRef}
-          isLooping={isLooping}
-          setIsLooping={setIsLooping}
-          inShuffle={inShuffle}
-          setInShuffle={setInShuffle}
-          volume={volume}
-          setVolume={setVolume}
-        />
       </div>
     </div>
   )
@@ -99,7 +58,13 @@ const App = () => (
     <Route path="/" element={<Landing />} />
     <Route path="/login" element={<PlaceholderPage title="Login" />} />
     <Route path="/register" element={<PlaceholderPage title="Register" />} />
-    <Route path="/app/*" element={<PlayerApp />} />
+
+    <Route path="/app/*" element={
+      <PlayerProvider>
+        <PlayerApp />
+      </PlayerProvider>
+    } />
+
   </Routes>
 )
 

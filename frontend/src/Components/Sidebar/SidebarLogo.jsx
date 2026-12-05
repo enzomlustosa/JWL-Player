@@ -1,4 +1,3 @@
-import React from 'react'
 import { images } from '../../assets/js/assets'
 // import { icons } from '../../assets/js/icons'
 
@@ -18,7 +17,7 @@ function SidebarLogo({ collapsed }) {
                 <img src={images.WL} className="h-14 w-max col-start-1 row-start-1 z-1" />
             </div>
 
-            <img src={images.jewel} className={`h-14 w-max relative z-0 ${!collapsed ? "right-17 duration-300" : "right-25 duration-1000"} transition-all`} />
+            <img src={images.jewel} className={`h-14 w-max relative z-0 ${!collapsed ? "right-17 duration-300" : "right-25 duration-500"} transition-all`} />
         </div>
     )
 }

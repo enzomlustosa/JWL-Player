@@ -10,7 +10,7 @@ const SidebarElement = ({ collapsed, item, index, changeSong }) => {
     return (
         <>
             {/* <p>{collapsed ? "COLLAPSED" : "NOT COLLAPSED"}</p> */}
-            <div className={`group overflow-hidden flex flex-row truncate text-ellipsis w-[95%] pl-0.5 ${collapsed ? "mb-0" : "mb-0"} hover:bg-bg_03 cursor-pointer transition-all duration-100 rounded-xl`}
+            <div className={`group overflow-hidden flex flex-row truncate text-ellipsis w-[95%] pl-0.5 ${collapsed ? "mb-0" : "mb-0"} hover:bg-p_0/20 cursor-pointer transition-all duration-100 rounded-xl`}
             >
                 <div className='relative shrink-0 '
                     onClick={() => changeSong(albumsData[index].trackList[0])}

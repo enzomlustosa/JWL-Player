@@ -1,2 +1,7 @@
 export { default as Sidebar } from './Sidebar'
 export { default as SidebarElement } from './SidebarElement'
+export { default as HomeButton } from './HomeButton'
+export { default as SearchButton } from './SearchButton'
+export { default as YourLibraryButton } from './YourLibraryButton'
+export { default as CollapseSidebarButton } from './CollapseSidebarButton'
+export { default as CreatePlaylistButton } from './CreatePlaylistButton'

@@ -3,19 +3,21 @@ import React from 'react'
 import { images } from '../../assets/js/assets'
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { albumsData } from '../../assets/mock/musicMockedData'
+import { usePlayerContext } from '../Contexts/PlayerContext'
 
-const FancyVisualizer = ({
-    progress,
-    setProgress,
-    audioRef,
-    changeSong,
-    currentSongIndex,
-    currentSongData,
-    isFancyOpen,
-    setFancy,
-    isPlaying,
-    setIsPlaying,
-}) => {
+const FancyVisualizer = () => {
+    const {
+        progress,
+        setProgress,
+        audioRef,
+        changeSong,
+        currentSongIndex,
+        currentSongData,
+        isFancyOpen,
+        setFancy,
+        isPlaying,
+        setIsPlaying,
+    } = usePlayerContext()
     const [hovering, setHovering] = React.useState(false)
     const [isVinylOut, setIsVinylOut] = React.useState(false)
     const [reactiveValue, setReactiveValue] = React.useState(100)
@@ -267,7 +269,7 @@ const FancyVisualizer = ({
     return (
         <>
             {isFancyOpen &&
-                <div className="animate-fade-in-blur">
+                <div>
                     <div
                         style={{
                             '--album-color': hexToRgb(
@@ -283,7 +285,7 @@ const FancyVisualizer = ({
         )`
                                 : 'linear-gradient(to top, rgba(0, 0, 0, 0.4) 100%, var(--album-color) 100%)',
                         }}
-                        className={`select-none ${isVinylOut ? 'overlay vinyl-out' : 'overlay'} shrink-0 fixed inset-0 items-center flex justify-center z-30 ${isFancyOpen ? 'opacity-100 pointer-events-auto select-auto' : 'opacity-0 pointer-events-none select-none'} ${isVinylOut ? 'backdrop-grayscale-100' : 'bg-black/50 backdrop-grayscale-100'} transition-all duration-1000`}
+                        className={`select-none ${isVinylOut ? 'overlay vinyl-out' : 'overlay'} shrink-0 fixed inset-0 items-center flex justify-center z-30 ${isFancyOpen ? 'opacity-100 pointer-events-auto select-auto' : 'opacity-0 pointer-events-none select-none'} ${isVinylOut ? 'backdrop-grayscale-100' : 'bg-black/50 backdrop-grayscale-100'} transition-all duration-1000 opacity-0 animate-fade-in`}
                         onClick={() => clickAway()}
                     >
                         <div id="prevFancy">

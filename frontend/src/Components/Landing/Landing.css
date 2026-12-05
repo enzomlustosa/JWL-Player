@@ -1,24 +1,26 @@
-@keyframes jwl-eq {
-  0%, 100% {
-    transform: scaleY(0.28);
-  }
-  50% {
-    transform: scaleY(1);
-  }
+.jwl-landing-video {
+  filter: grayscale(1);
+  opacity: 0.48;
+  transform: scale(1.025);
 }
 
-.jwl-eq-bar {
-  transform-origin: bottom;
-  animation: jwl-eq 0.9s ease-in-out infinite;
+.jwl-landing-shade {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.64)),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.65));
 }
 
-.jwl-hero-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
+.jwl-upload-card {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), 0 0 14px rgba(255, 6, 102, 0.12);
+  transition: box-shadow 100ms linear;
+}
+
+.jwl-volume-control {
+  height: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jwl-eq-bar {
-    animation: none;
+  .jwl-upload-card {
+    transition: none;
   }
 }

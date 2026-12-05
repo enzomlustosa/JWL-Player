@@ -5,8 +5,9 @@ import { images } from '../../assets/js/assets'
 import ELSD from '../../scripts/ELSD'
 import { albumsData } from '../../assets/mock/musicMockedData'
 import TrackInfoBullet from './TrackInfo/TrackInfoBullet'
-import { ContextMenu } from '../Context/ContextMenu'
+import { ContextMenu } from '../ContextMenu/ContextMenu'
 import TrackInfoCardTrain from './TrackInfo/TrackInfoCardTrain'
+import { usePlayerContext } from '../Contexts/PlayerContext'
 
 function getTimeOfDay(hour = new Date().getHours()) {
   if (hour >= 18 || hour < 6) return "Boa noite";
@@ -14,11 +15,8 @@ function getTimeOfDay(hour = new Date().getHours()) {
   return "Boa tarde";
 }
 
-function Display({
-  currentSongData,
-  setCurrentSongData,
-  currentSongIndex,
-  setCurrentSongIndex }) {
+function Display() {
+  const { currentSongData } = usePlayerContext()
 
   const currentAlbum = albumsData.find(album => album.id === currentSongData.album_id)
 
@@ -45,7 +43,7 @@ function Display({
       style={{
         '--album-color': currentAlbum.bgColor
       }}
-      className="flex flex-col min-h-0 flex-1 min-w-0 m-2 px-6 pt-4 bg-linear-to-b from-p_03 to-50% to-bg_02 rounded text-white overflow-auto lg:ml-0" >
+      className="flex flex-col min-h-0 flex-1 min-w-0 m-2 px-6 pt-4 bg-linear-to-b from-p_03 to-50% to-p_03/25 rounded text-white overflow-auto lg:ml-0" >
       <header className='flex flex-row justify-between items-center  mb-5'>
         <div id="buttons" className='flex flex-row gap-2'>
 

@@ -7,7 +7,7 @@ function TrackInfoCard() {
 
     return (
         <div className='shrink-0 
-        rounded-xl border hover:glass-p_0/50 border-white/0 border-l-white/0 glass-p_0/20 backdrop-blur-3xl 
+        rounded-xl border black hover:glass-p_0/50 border-white/0 border-l-white/0 glass-p_0/20 backdrop-blur-3xl 
         max-w-60 w-full p-2
         flex flex-col justify-center items-center 
         transition-all duration-200 cursor-pointer group'>

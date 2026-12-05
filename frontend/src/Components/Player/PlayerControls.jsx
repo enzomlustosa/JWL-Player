@@ -2,9 +2,23 @@
 import React from 'react'
 import { Pause, Play, Repeat, Shuffle, SkipBack, SkipForward } from 'lucide-react'
 import PlayerProgressBar from './PlayerProgressBar'
+import { usePlayerContext } from '../Contexts/PlayerContext'
 
 
-const PlayerControls = ({ changeSong, progress, setProgress, currentSongData, setCurrentSongData, currentSongIndex, setCurrentSongIndex, audioRef, isPlaying, setIsPlaying, isLooping, setIsLooping, inShuffle, setInShuffle }) => {
+const PlayerControls = () => {
+    const {
+        changeSong,
+        progress,
+        setProgress,
+        currentSongIndex,
+        audioRef,
+        isPlaying,
+        setIsPlaying,
+        isLooping,
+        setIsLooping,
+        inShuffle,
+        setInShuffle,
+    } = usePlayerContext()
 
     return (
         <div className="flex flex-col items-center gap-2 w-full select-none">
@@ -57,18 +71,7 @@ const PlayerControls = ({ changeSong, progress, setProgress, currentSongData, se
 
             </div>
             {/* ProgressBar */}
-            <PlayerProgressBar
-                isPlaying={isPlaying}
-                isLooping={isLooping}
-                progress={progress}
-                setProgress={setProgress}
-                currentSongData={currentSongData}
-                setCurrentSongData={setCurrentSongData}
-                currentSongIndex={currentSongIndex}
-                setCurrentSongIndex={setCurrentSongIndex}
-                audioRef={audioRef}
-                changeSong={changeSong}
-            />
+            <PlayerProgressBar />
         </div>
     )
 }

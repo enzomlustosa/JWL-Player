@@ -1,15 +1,19 @@
-
 import React from 'react'
 import SidebarElement from './SidebarElement'
 
 // import { images } from '../../assets/js/assets'
-import { ChevronLeft, Home, Library, LibraryBig, Plus, Search } from 'lucide-react'
+import HomeButton from './HomeButton'
+import SearchButton from './SearchButton'
+import YourLibraryButton from './YourLibraryButton'
 import { albumsData } from '../../assets/mock/musicMockedData'
 import SidebarLogo from './SidebarLogo'
 
-// eslint-disable-next-line no-unused-vars
-const Sidebar = ({ changeSong, moreInfoPopup, setMoreInfoPopup }) => {
+import { usePlayerContext } from '../Contexts/PlayerContext'
 
+// eslint-disable-next-line no-unused-vars
+const Sidebar = ({ moreInfoPopup, setMoreInfoPopup }) => {
+
+  const { changeSong } = usePlayerContext()
   const [hoveringSidebarElements, setHoveringSidebarElements,] = React.useState(false)
   const [hovering, setHovering] = React.useState(false)
   const [hoveringInput, setHoveringInput] = React.useState(false)
@@ -68,40 +72,22 @@ const Sidebar = ({ changeSong, moreInfoPopup, setMoreInfoPopup }) => {
         </div>
 
         <div className={`select-none h-full p-2 flex-col overflow-hidden ${collapsed ? (hoveringSidebarElements ? "w-[5.8%]" : "w-[5%]") + 'text-[rgba(255,255,255,1.0)]' : 'w-full text-[rgba(255,255,255,1.0)] transition-all'} transition-all duration-300`}>
-          <div className={`mb-2 glass-p_03 hover:glass-p_0 text-nowrap rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-around`}>
-            <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : "justify-baseline"} p-5 pl75 ${collapsed ? '' : ''} `}>
-              <Home className="w-6 h-6 shrink-0 text-white" aria-label="Início" />
-              <p className={`font-bold ${collapsed ? 'hidden' : 'block'}`}>Início</p>
-            </div>
-          </div>
-          <div className={`mb-2 glass-p_03 hover:glass-p_0 text-nowrap rounded-2xl justify-around flex flex-col cursor-pointer transition-all duration-300"`} onClick={() => focusOn()}>
-            <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : "justify-baseline"}  p-5 pl75`}>
-              <Search className="w-6 h-6 shrink-0 text-white" aria-label="Pesquisar" />
-              <p className={`font-bold p-2 ${collapsed ? 'hidden' : 'block'} ${!searching ? "w-full flex" : "w-0 hidden"}`}>Pesquisar</p>
-              <input ref={searchInputRef} type="text" className={`bg-fg_01 rounded-full flex p-2 pl-5 ${searching ? "w-full visible" : "w-[0%] invisible"} font-medium ${collapsed ? 'hidden' : 'block'} transition-all duration-300`} onMouseEnter={() => setHoveringInput(true)} onMouseLeave={() => setHoveringInput(false)}></input>
-            </div>
-          </div>
+          <HomeButton collapsed={collapsed} />
+          <SearchButton
+            collapsed={collapsed}
+            searching={searching}
+            searchInputRef={searchInputRef}
+            focusOn={focusOn}
+            setHoveringInput={setHoveringInput}
+          />
           <div className="h-[85%] rounded-xl overflow-hidden flex flex-col shrink-0">
-            <div onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)} className={`cursor-pointer ${hovering ? 'pl-' : 'pl-0'} hover:glass-p_0 glass-p_02 rounded-bl-xl rounded-tl transition-all duration-300`}>
-              <div className={`rounded-xl flex items-center flex-row justify-center ${hovering ? 'pl-0' : 'pl75'}`}>
-                <div className={`flex items-center ${collapsed ? "justify-center" : "justify-between"}  w-full transition-all ${hovering ? 'gap-3' : 'gap-0'}`}>
-                  <div className={`pt-4 pb-4 flex relative items-center gap-3 ${collapsed ? "justify-center" : !hovering ? "pl-6 justify-baseline" : "pl-10 justify-baseline"} w-full transition-all duration-300`} onClick={() => { focusOff(!collapsed) }}>
-                    <button title="Recolher" className={`flex ${collapsed ? "absolute" : "absolute left-2"}  w-6 h-6 opacity-0 rotate-0 ${hovering ? 'right-15 cursor-pointer opacity-100' : 'opacity-0 right-9'} ${collapsed ? 'rotate-180' : ''} transition-all duration-300`}>
-                      <ChevronLeft className="w-6 h-6 shrink-0 text-white" aria-label="Recolher biblioteca" />
-                    </button>
-                    {collapsed ? (
-                      <Library className="w-6 h-6 shrink-0 text-white" aria-label="Biblioteca" />
-                    ) : (
-                      <LibraryBig className="w-6 h-6 shrink-0 text-white" aria-label="Biblioteca" />
-                    )}
-                    <p className={`font-bold text-nowrap ${collapsed ? 'hidden' : 'block'}`}>Sua biblioteca</p>
-                  </div>
-                  <button title="Criar playlist" className={`cursor-pointer glass ${collapsed ? 'hidden' : 'block'} ${hovering ? "opacity-100" : "opacity-0"} transition-all duration-300 rounded-full p-2`}>
-                    <Plus className="w-6 h-6 shrink-0 text-white" aria-label="Criar playlist" />
-                  </button>
-                </div>
-              </div>
-            </div>
+            <YourLibraryButton
+              collapsed={collapsed}
+              hovering={hovering}
+              focusOff={focusOff}
+              onMouseEnter={() => setHovering(true)}
+              onMouseLeave={() => setHovering(false)}
+            />
             <div className={`${isFirefox() ? "square-scroll" : ""} flex-1 ${hoveringSidebarElements ? "overflow-y-auto" : "overflow-y-hidden"}`}
               onMouseEnter={() => setHoveringSidebarElements(true)}
               onMouseLeave={() => setHoveringSidebarElements(false)}
