@@ -11,8 +11,7 @@
 }
 
 .jwl-upload-card {
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), 0 0 14px rgba(255, 6, 102, 0.12);
-  transition: box-shadow 100ms linear;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
 }
 
 .jwl-volume-control {

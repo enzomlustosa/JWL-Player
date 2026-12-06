@@ -199,9 +199,11 @@ html {
   background: var(--color-p_0);
 }
 
-.square-scroll {
-  scrollbar-width: auto;
-  scrollbar-color: var(--color-p_0) transparent;
+@supports not selector(::-webkit-scrollbar) {
+  .square-scroll {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-p_0) transparent;
+  }
 }
 
 .hideMouse {

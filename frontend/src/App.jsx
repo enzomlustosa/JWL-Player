@@ -6,20 +6,16 @@ import { FancyVisualizer, PlayerBar } from './Components/Player'
 import { Popup } from './Components/Misc'
 import { Display } from './Components/Display'
 import Landing from './Components/Landing/Landing'
+import Login from './Components/Auth/Login'
+import Register from './Components/Auth/Register'
 import Cursor from './Components/Misc/Cursor'
 
+import PrivateRoute from './Components/Auth/PrivateRoute'
 
 import { PlayerProvider } from './Components/Contexts/PlayerProvider'
 import { usePlayerContext } from './Components/Contexts/PlayerContext'
 
 // import { ContextMenu } from './Components/Context/ContextMenu'
-
-const PlaceholderPage = ({ title }) => (
-  <main className="min-h-screen bg-bg_0 p-8 text-white">
-    <h1 className="text-3xl">{title}</h1>
-    <p className="mt-2">This page is coming soon.</p>
-  </main>
-)
 
 const PlayerApp = () => {
   const [moreInfoPopup, setMoreInfoPopup] = React.useState(false)
@@ -56,13 +52,15 @@ const PlayerApp = () => {
 const App = () => (
   <Routes>
     <Route path="/" element={<Landing />} />
-    <Route path="/login" element={<PlaceholderPage title="Login" />} />
-    <Route path="/register" element={<PlaceholderPage title="Register" />} />
+    <Route path="/login" element={<Login />} />
+    <Route path="/register" element={<Register />} />
 
     <Route path="/app/*" element={
-      <PlayerProvider>
-        <PlayerApp />
-      </PlayerProvider>
+      <PrivateRoute>
+        <PlayerProvider>
+          <PlayerApp />
+        </PlayerProvider>
+      </PrivateRoute>
     } />
 
   </Routes>

@@ -43,7 +43,7 @@ function Display() {
       style={{
         '--album-color': currentAlbum.bgColor
       }}
-      className="flex flex-col min-h-0 flex-1 min-w-0 m-2 px-6 pt-4 bg-linear-to-b from-p_03 to-50% to-p_03/25 rounded text-white overflow-auto lg:ml-0" >
+      className="flex flex-col min-h-0 flex-1 min-w-0 m-2 px-6 pt-4 bg-linear-to-b from-p_03/25 to-50% to-p_03/10 rounded text-white overflow-auto lg:ml-0" >
       <header className='flex flex-row justify-between items-center  mb-5'>
         <div id="buttons" className='flex flex-row gap-2'>
 

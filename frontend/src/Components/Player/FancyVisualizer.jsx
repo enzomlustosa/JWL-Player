@@ -23,7 +23,10 @@ const FancyVisualizer = () => {
     const [reactiveValue, setReactiveValue] = React.useState(100)
     const [smoothReactiveValue, setSmoothReactiveValue] = React.useState(50)
 
-    const currentAlbum = albumsData.find(album => album.id === currentSongData.album_id)
+    const matchedAlbum = albumsData.find(album => album.id === currentSongData.album_id)
+    const currentAlbum = matchedAlbum || {
+        bgColor: currentSongData.bgColor || '#FF0666',
+    }
 
     const audioContextRef = React.useRef(null)
     const analyserRef = React.useRef(null)
@@ -108,6 +111,10 @@ const FancyVisualizer = () => {
             audioContextRef.current = audioContext
             analyserRef.current = analyser
             sourceRef.current = source
+        }
+
+        if (isPlaying && audioContextRef.current.state === 'suspended') {
+            audioContextRef.current.resume().catch(() => { })
         }
 
         const analyser = analyserRef.current
