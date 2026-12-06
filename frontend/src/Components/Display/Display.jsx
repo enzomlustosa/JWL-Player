@@ -3,7 +3,6 @@ import React from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { images } from '../../assets/js/assets'
 import ELSD from '../../scripts/ELSD'
-import { albumsData } from '../../assets/mock/musicMockedData'
 import TrackInfoBullet from './TrackInfo/TrackInfoBullet'
 import { ContextMenu } from '../ContextMenu/ContextMenu'
 import TrackInfoCardTrain from './TrackInfo/TrackInfoCardTrain'
@@ -16,9 +15,9 @@ function getTimeOfDay(hour = new Date().getHours()) {
 }
 
 function Display() {
-  const { currentSongData } = usePlayerContext()
+  const { currentSongData, albums = [] } = usePlayerContext()
 
-  const currentAlbum = albumsData.find(album => album.id === currentSongData.album_id)
+  const currentAlbum = albums.find(album => album.id === currentSongData?.album_id)
 
   const [contextMenuOpen, setContextMenuOpen] = React.useState(false)
   const [contextMenuPosition, setContextMenuPosition] = React.useState({
@@ -41,7 +40,7 @@ function Display() {
   return (
     <span
       style={{
-        '--album-color': currentAlbum.bgColor
+        '--album-color': currentAlbum?.bgColor || currentSongData?.bgColor || '#5C0225'
       }}
       className="flex flex-col min-h-0 flex-1 min-w-0 m-2 px-6 pt-4 bg-linear-to-b from-p_03/25 to-50% to-p_03/10 rounded text-white overflow-auto lg:ml-0" >
       <header className='flex flex-row justify-between items-center  mb-5'>

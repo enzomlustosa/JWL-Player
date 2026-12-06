@@ -1,12 +1,13 @@
 import React from 'react'
 // import { images } from '../assets/js/assets'
-import { songsData } from '../assets/mock/musicMockedData'
 import ELSD from '../scripts/ELSD'
 import spinningIconFrames from '../scripts/spinningIconFrames'
 
 
 const usePlayer = () => {
     const audioRef = React.useRef(null)
+    const [songs, setSongs] = React.useState([])
+    const [albums, setAlbums] = React.useState([])
     const [isPlaying, setIsPlaying] = React.useState(false)
     const [isFancyOpen, setFancy] = React.useState(false)
     const [inShuffle, setInShuffle] = React.useState(false)
@@ -14,7 +15,7 @@ const usePlayer = () => {
     const [volume, setVolume] = React.useState(50)
     const [progress, setProgress] = React.useState(ELSD.read("lastProgress", 0))
     const [currentSongIndex, setCurrentSongIndex] = React.useState(ELSD.read("lastSongIndex", 0))
-    const [currentSongData, setCurrentSongData] = React.useState(songsData[currentSongIndex])
+    const [currentSongData, setCurrentSongData] = React.useState(null)
 
     React.useEffect(() => {
         const audio = audioRef.current
@@ -51,38 +52,40 @@ const usePlayer = () => {
 
     React.useEffect(() => {
         const audio = audioRef.current
-        if (!audio) return
+        if (!audio || !currentSongData?.file) return
         if (isPlaying) {
             audio.play().catch(() => { })
         } else {
             audio.pause()
         }
-    }, [isPlaying, currentSongData.file])
+    }, [isPlaying, currentSongData?.file])
 
     const changeSong = React.useCallback((nextIndex) => {
         if (nextIndex < 0) {
             return
         }
-        if (!songsData[nextIndex]) {
+        if (!songs[nextIndex]) {
             setIsPlaying(false)
             setProgress(0)
             return
         }
         setCurrentSongIndex(nextIndex)
-        setCurrentSongData(songsData[nextIndex])
+        setCurrentSongData(songs[nextIndex])
 
         setProgress(0)
         setIsPlaying(true)
         ELSD.write("lastSongIndex", nextIndex)
         ELSD.write("lastProgress", 0, false)
-    }, [])
+    }, [songs])
 
     React.useEffect(() => {
         const audio = audioRef.current
         if (!audio) return
 
         const handleEnded = () => {
-            if (isLooping || (inShuffle && songsData.length === 1)) {
+            if (songs.length === 0) return
+
+            if (isLooping || (inShuffle && songs.length === 1)) {
                 audio.currentTime = 0
                 setProgress(0)
                 ELSD.write("lastProgress", 0, false)
@@ -94,7 +97,7 @@ const usePlayer = () => {
             }
 
             if (inShuffle) {
-                const randomIndex = Math.floor(Math.random() * (songsData.length - 1))
+                const randomIndex = Math.floor(Math.random() * (songs.length - 1))
                 changeSong(randomIndex >= currentSongIndex ? randomIndex + 1 : randomIndex)
                 return
             }
@@ -104,9 +107,11 @@ const usePlayer = () => {
 
         audio.addEventListener('ended', handleEnded)
         return () => audio.removeEventListener('ended', handleEnded)
-    }, [changeSong, currentSongIndex, inShuffle, isLooping])
+    }, [changeSong, currentSongIndex, inShuffle, isLooping, songs.length])
 
     return {
+        songs, setSongs,
+        albums, setAlbums,
         isPlaying, setIsPlaying,
         isFancyOpen, setFancy,
         inShuffle, setInShuffle,

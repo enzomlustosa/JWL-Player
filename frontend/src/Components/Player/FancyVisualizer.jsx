@@ -2,11 +2,11 @@
 import React from 'react'
 import { images } from '../../assets/js/assets'
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
-import { albumsData } from '../../assets/mock/musicMockedData'
 import { usePlayerContext } from '../Contexts/PlayerContext'
 
 const FancyVisualizer = () => {
     const {
+        albums = [],
         progress,
         setProgress,
         audioRef,
@@ -23,9 +23,9 @@ const FancyVisualizer = () => {
     const [reactiveValue, setReactiveValue] = React.useState(100)
     const [smoothReactiveValue, setSmoothReactiveValue] = React.useState(50)
 
-    const matchedAlbum = albumsData.find(album => album.id === currentSongData.album_id)
+    const matchedAlbum = albums.find(album => album.id === currentSongData?.album_id)
     const currentAlbum = matchedAlbum || {
-        bgColor: currentSongData.bgColor || '#FF0666',
+        bgColor: currentSongData?.bgColor || '#FF0666',
     }
 
     const audioContextRef = React.useRef(null)
@@ -335,7 +335,7 @@ const FancyVisualizer = () => {
                                         toggleFullscreen()
                                     }}
                                     className={`flex flex-row justify-center shrink-0 brightness-110 relative z-20 items-center w-160 h-160 rounded-lg ${isVinylOut ? 'cursor-none left-[10%]' : 'cursor-pointer left-[25%]'} transition-[left] duration-300`}
-                                    src={currentSongData.image}
+                                    src={currentSongData?.image || images.placeholder}
                                     alt="Capa do álbum"
                                 />
                                 <div>
@@ -390,7 +390,7 @@ const FancyVisualizer = () => {
                                 style={{ color: isVinylOut ? currentAlbum.bgColor : 'white' }}
                                 className={`${isVinylOut ? 'duration-800 opacity-99' : 'duration-300 opacity-0'} pr-5 pl-5 select-all text-4xl font-black z-67 text-shadow-black/50 ${isVinylOut ? 'hover:duration-100 invert grayscale-100 opacity-5 hover:opacity-100 ' : 'text-white hover:text-white duration-1000'} transition-all`}
                             >
-                                {currentSongData.name}
+                                {currentSongData?.name || ''}
                             </p>
 
                             <p

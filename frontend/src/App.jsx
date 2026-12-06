@@ -32,7 +32,7 @@ const PlayerApp = () => {
           setMoreInfoPopup={setMoreInfoPopup}
         />
 
-        <audio ref={audioRef} src={currentSongData.file} />
+        <audio ref={audioRef} src={currentSongData?.file || undefined} />
         <div className="h-screen bg-black glass-p_03">
           <FancyVisualizer />
           <div className="h-[90%] flex">
