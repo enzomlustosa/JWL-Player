@@ -1,7 +1,7 @@
 
 import React from 'react'
 
-const Cursor = () => {
+function Cursor() {
 
     const [cursorScale, setCursorScale] = React.useState(12)
 

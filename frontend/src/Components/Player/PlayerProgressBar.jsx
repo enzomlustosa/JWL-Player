@@ -2,10 +2,10 @@ import React from 'react'
 import format from 'format-duration'
 import ProgressTipPopUp from './ProgressTipPopUp'
 import ELSD from '../../scripts/ELSD'
-import { usePlayerContext } from '../Contexts/PlayerContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 
-const PlayerProgressBar = () => {
+function PlayerProgressBar() {
     const {
         isPlaying,
         isLooping,

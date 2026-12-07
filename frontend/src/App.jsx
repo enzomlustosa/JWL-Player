@@ -4,66 +4,83 @@ import { Route, Routes } from 'react-router-dom'
 import { Sidebar } from './Components/Sidebar'
 import { FancyVisualizer, PlayerBar } from './Components/Player'
 import { Popup } from './Components/Misc'
-import { Display } from './Components/Display'
+import { DisplayRoute } from './Components/Display'
 import Landing from './Components/Landing/Landing'
 import Login from './Components/Auth/Login'
 import Register from './Components/Auth/Register'
 import Cursor from './Components/Misc/Cursor'
+import ContentAdd from './Components/Content/ContentAdd'
+import AccountModal from './Components/Account/AccountModal'
+import Settings from './Components/Settings/Settings'
 
 import PrivateRoute from './Components/Auth/PrivateRoute'
 
-import { PlayerProvider } from './Components/Contexts/PlayerProvider'
-import { usePlayerContext } from './Components/Contexts/PlayerContext'
+
+import PlayerProvider from './Components/Contexts/Player/PlayerProvider'
+import UIProvider from './Components/Contexts/UI/UIProvider'
+
+import { usePlayerContext } from './Components/Contexts/Player/PlayerContext'
 
 // import { ContextMenu } from './Components/Context/ContextMenu'
 
-const PlayerApp = () => {
+function PlayerApp() {
   const [moreInfoPopup, setMoreInfoPopup] = React.useState(false)
 
   const { currentSongData, audioRef } = usePlayerContext()
 
   return (
-    <div className="">
-      <Cursor />
-
-      <div className="bg-p_03">
-        <Popup
-          moreInfoPopup={moreInfoPopup}
-          setMoreInfoPopup={setMoreInfoPopup}
-        />
-
-        <audio ref={audioRef} src={currentSongData?.file || undefined} />
-        <div className="h-screen bg-black glass-p_03">
-          <FancyVisualizer />
-          <div className="h-[90%] flex">
-            <Sidebar
-              moreInfoPopup={moreInfoPopup}
-              setMoreInfoPopup={setMoreInfoPopup}
-            />
-            <Display />
+    <>
+      <div className="">
+        <ContentAdd className="" />
+        <AccountModal />
+        <Cursor />
+        <div className="bg-p_03">
+          <Popup
+            moreInfoPopup={moreInfoPopup}
+            setMoreInfoPopup={setMoreInfoPopup}
+          />
+          <audio ref={audioRef} src={currentSongData?.file || undefined} />
+          <div className="h-screen bg-black glass-p_03">
+            <FancyVisualizer />
+            <div className="h-[90%] flex">
+              <Sidebar
+                moreInfoPopup={moreInfoPopup}
+                setMoreInfoPopup={setMoreInfoPopup}
+              />
+              <DisplayRoute />
+            </div>
+            <PlayerBar />
           </div>
-          <PlayerBar />
         </div>
       </div>
-    </div>
+    </>
   )
 }
 
-const App = () => (
-  <Routes>
-    <Route path="/" element={<Landing />} />
-    <Route path="/login" element={<Login />} />
-    <Route path="/register" element={<Register />} />
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/settings" element={
+        <PrivateRoute>
+          <Settings />
+        </PrivateRoute>
+      } />
 
-    <Route path="/app/*" element={
-      <PrivateRoute>
-        <PlayerProvider>
-          <PlayerApp />
-        </PlayerProvider>
-      </PrivateRoute>
-    } />
+      <Route path="/app/*" element={
+        <PrivateRoute>
+          <UIProvider>
+            <PlayerProvider>
+              <PlayerApp />
+            </PlayerProvider>
+          </UIProvider>
+        </PrivateRoute>
+      } />
 
-  </Routes>
-)
+    </Routes>
+  )
+}
 
 export default App

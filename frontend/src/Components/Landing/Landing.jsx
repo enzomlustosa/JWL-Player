@@ -16,7 +16,7 @@ import {
 import { landingAssets } from './assets'
 import { images } from '../../assets/js/assets'
 import { FancyVisualizer } from '../Player'
-import { PlayerContext } from '../Contexts/PlayerContext'
+import { PlayerContext } from '../Contexts/Player/PlayerContext'
 import './Landing.css'
 
 function getAverageColor(imageSrc) {
@@ -80,6 +80,7 @@ function Landing() {
   const [artistName, setArtistName] = React.useState('Artista')
   const [editingArtistName, setEditingArtistName] = React.useState(false)
 
+  // eslint-disable-next-line no-unused-vars
   const [LoggedIn, setLoggedIn] = React.useState(false)
 
   const audioRef = React.useRef(null)

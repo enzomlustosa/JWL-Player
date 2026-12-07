@@ -1,8 +1,8 @@
 import React from 'react'
 import { Volume1, Volume2, VolumeX } from 'lucide-react';
-import { usePlayerContext } from '../Contexts/PlayerContext';
+import { usePlayerContext } from '../Contexts/Player/PlayerContext';
 
-const VolumeControls = () => {
+function VolumeControls() {
     const { setVolume } = usePlayerContext();
     const [sliderValue, setSliderValue] = React.useState(50);
     const [hovering, setHovering] = React.useState(false)

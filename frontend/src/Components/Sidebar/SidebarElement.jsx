@@ -5,7 +5,7 @@ import { images } from '../../assets/js/assets'
 import ELSD from '../../scripts/ELSD'
 
 // eslint-disable-next-line no-unused-vars
-const SidebarElement = ({ collapsed, item, index, changeSong }) => {
+function SidebarElement({ collapsed, item, index, changeSong }) {
 
     return (
         <>

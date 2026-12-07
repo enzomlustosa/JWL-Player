@@ -2,10 +2,10 @@
 import React from 'react'
 import { Pause, Play, Repeat, Shuffle, SkipBack, SkipForward } from 'lucide-react'
 import PlayerProgressBar from './PlayerProgressBar'
-import { usePlayerContext } from '../Contexts/PlayerContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 
-const PlayerControls = () => {
+function PlayerControls() {
     const {
         changeSong,
         progress,

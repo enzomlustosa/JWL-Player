@@ -1,6 +1,6 @@
 import React from 'react'
 
-const ProgressTipPopUp = ({ progressValue, show, fullProgress }) => {
+function ProgressTipPopUp({ progressValue, show, fullProgress }) {
     // function limitedProgressValue(){
     //     if(progressValue > fullProgress){
     //         return fullProgress

@@ -1,3 +1,5 @@
-export { default as Display } from './Display'
+export { default as DisplayHome } from './DisplayHome'
+export { default as DisplayRoute } from './DisplayRoute'
+export { default as DisplayTemplate } from './DisplayTemplate'
 export { default as NavBar } from './NavBar'
-export { default as TrackInfoBullet} from './TrackInfo/TrackInfoBullet'
+export { default as TrackInfoBullet } from './TrackInfo/TrackInfoBullet'

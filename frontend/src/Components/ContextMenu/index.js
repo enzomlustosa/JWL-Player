@@ -1,1 +1,1 @@
-export { ContextMenu } from './Context'
+export { default as ContextMenu } from './ContextMenu'

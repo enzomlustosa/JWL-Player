@@ -7,10 +7,11 @@ import SearchButton from './SearchButton'
 import YourLibraryButton from './YourLibraryButton'
 import SidebarLogo from './SidebarLogo'
 
-import { usePlayerContext } from '../Contexts/PlayerContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
+import EmptySidebarElement from './EmptySidebarElement'
 
 // eslint-disable-next-line no-unused-vars
-const Sidebar = ({ moreInfoPopup, setMoreInfoPopup }) => {
+function Sidebar({ moreInfoPopup, setMoreInfoPopup }) {
 
   const { changeSong, albums = [] } = usePlayerContext()
   const [hoveringSidebarElements, setHoveringSidebarElements,] = React.useState(false)
@@ -93,15 +94,20 @@ const Sidebar = ({ moreInfoPopup, setMoreInfoPopup }) => {
             >
               <div className="flex flex-col items-start gap-2 mb-10 mt-2">
                 {
-                  albums.map((album, index) => (
-                    <SidebarElement
-                      key={album.id ?? index}
+                  albums.length === 0 ? (
+                    <EmptySidebarElement
                       collapsed={collapsed}
-                      item={album}
-                      index={index}
-                      changeSong={changeSong}
                     />
-                  ))
+                  ) :
+                    albums.map((album, index) => (
+                      <SidebarElement
+                        key={album.id ?? index}
+                        collapsed={collapsed}
+                        item={album}
+                        index={index}
+                        changeSong={changeSong}
+                      />
+                    ))
                 }
               </div>
             </div>

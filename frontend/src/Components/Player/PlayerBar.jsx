@@ -5,7 +5,7 @@ import PlayerControls from './PlayerControls'
 import { Maximize2 } from 'lucide-react'
 import { images } from '../../assets/js/assets'
 import VolumeControls from './VolumeControls'
-import { usePlayerContext } from '../Contexts/PlayerContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 //Music Format
 
 // id: x,
@@ -14,7 +14,7 @@ import { usePlayerContext } from '../Contexts/PlayerContext'
 // desc: 'x',
 // bgColor: '#x',
 
-const PlayerBar = () => {
+function PlayerBar() {
     const { currentSongData, albums = [], isFancyOpen, setFancy } = usePlayerContext()
     const currentAlbum = albums.find(album => album.id === currentSongData?.album_id)
 

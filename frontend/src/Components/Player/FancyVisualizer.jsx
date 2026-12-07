@@ -2,9 +2,9 @@
 import React from 'react'
 import { images } from '../../assets/js/assets'
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
-import { usePlayerContext } from '../Contexts/PlayerContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
-const FancyVisualizer = () => {
+function FancyVisualizer() {
     const {
         albums = [],
         progress,

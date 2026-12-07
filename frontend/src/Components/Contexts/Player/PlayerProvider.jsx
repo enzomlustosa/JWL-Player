@@ -1,7 +1,7 @@
 import { PlayerContext } from './PlayerContext'
-import usePlayer from '../../hooks/usePlayer'
+import usePlayer from '../../../hooks/usePlayer'
 
-export function PlayerProvider({ children }) {
+function PlayerProvider({ children }) {
     const player = usePlayer()
 
     return (
@@ -10,3 +10,5 @@ export function PlayerProvider({ children }) {
         </PlayerContext.Provider>
     )
 }
+
+export default PlayerProvider
