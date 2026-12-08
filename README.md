@@ -1,7 +1,4 @@
 <div align="center">
-
-  <img src="frontend/src/assets/images/FramesSpinningIcon/JWLIconSpin.gif" alt="Ícone animado do JWL" width="96" />
-  <br />
   <img src="frontend/src/assets/images/Logo/jwl_logo.png" alt="JWL Player" width="360" />
 
   <h1>JWL Player</h1>
