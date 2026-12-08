@@ -5,3 +5,96 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+model User {
+  id          Int     @id @default(autoincrement())
+  name        String
+  email       String  @unique
+  bio         String?
+  region      String? @default("Unknown")
+  accentColor String? @default("#323232") @map("accent_color")
+
+  passwordHash String @map("password_hash")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  uploadedTracks        Track[]         @relation("UploadedTracks")
+  createdPlaylistTracks PlaylistTrack[]
+  playlists             Playlist[]
+
+  @@map("users")
+}
+
+model Artist {
+  id          Int      @id @default(autoincrement())
+  name        String
+  bio         String?
+  accentColor String?  @default("#5C0225") @map("accent_color")
+  imageUrl    String?  @default("https://www.gravatar.com/avatar/?d=mp") @map("image_url")
+  createdAt   DateTime @default(now()) @map("created_at")
+  albums      Album[]
+  tracks      Track[]
+
+  @@map("artists")
+}
+
+model Album {
+  id          Int      @id @default(autoincrement())
+  name        String
+  imageUrl    String?  @map("image_url")
+  accentColor String?  @map("accent_color")
+  createdAt   DateTime @default(now()) @map("created_at")
+  artists     Artist[]
+  tracks      Track[]
+
+  @@map("albums")
+}
+
+model Track {
+  id             Int             @id @default(autoincrement())
+  name           String
+  artists        Artist[]
+  album          Album?          @relation(fields: [albumId], references: [id])
+  albumId        Int?            @map("album_id")
+  duration       Int?
+  audioUrl       String?         @map("audio_url")
+  imageUrl       String?         @map("image_url")
+  accentColor    String?         @map("accent_color")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  playlistTracks PlaylistTrack[]
+
+  deletedAt DateTime? @map("deleted_at")
+
+  uploadedBy   User? @relation("UploadedTracks", fields: [uploadedById], references: [id])
+  uploadedById Int?  @map("uploaded_by_id")
+
+  @@map("tracks")
+}
+
+model PlaylistTrack {
+  playlist    Playlist @relation(fields: [playlistId], references: [id])
+  playlistId  Int      @map("playlist_id")
+  track       Track    @relation(fields: [trackId], references: [id])
+  trackId     Int      @map("track_id")
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdById Int      @map("created_by_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@id([playlistId, trackId])
+  @@map("playlist_tracks")
+}
+
+model Playlist {
+  id             Int             @id @default(autoincrement())
+  name           String
+  description    String?
+  isPublic       Boolean         @default(true) @map("is_public")
+  imageUrl       String?         @map("image_url")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  user           User            @relation(fields: [userId], references: [id])
+  userId         Int             @map("user_id")
+  playlistTracks PlaylistTrack[]
+
+  @@map("playlists")
+}

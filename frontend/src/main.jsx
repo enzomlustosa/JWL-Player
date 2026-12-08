@@ -6,11 +6,11 @@ import './style.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <div className="barlow">
-        <App />
-      </div>
-    </BrowserRouter>
-  </StrictMode>,
+    <StrictMode>
+        <BrowserRouter>
+            <div className="barlow">
+                <App />
+            </div>
+        </BrowserRouter>
+    </StrictMode>,
 )

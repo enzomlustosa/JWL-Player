@@ -24,63 +24,63 @@ import { usePlayerContext } from './Components/Contexts/Player/PlayerContext'
 // import { ContextMenu } from './Components/Context/ContextMenu'
 
 function PlayerApp() {
-  const [moreInfoPopup, setMoreInfoPopup] = React.useState(false)
+    const [moreInfoPopup, setMoreInfoPopup] = React.useState(false)
 
-  const { currentSongData, audioRef } = usePlayerContext()
+    const { currentSongData, audioRef } = usePlayerContext()
 
-  return (
-    <>
-      <div className="">
-        <ContentAdd className="" />
-        <AccountModal />
-        <Cursor />
-        <div className="bg-p_03">
-          <Popup
-            moreInfoPopup={moreInfoPopup}
-            setMoreInfoPopup={setMoreInfoPopup}
-          />
-          <audio ref={audioRef} src={currentSongData?.file || undefined} />
-          <div className="h-screen bg-black glass-p_03">
-            <FancyVisualizer />
-            <div className="h-[90%] flex">
-              <Sidebar
-                moreInfoPopup={moreInfoPopup}
-                setMoreInfoPopup={setMoreInfoPopup}
-              />
-              <DisplayRoute />
+    return (
+        <>
+            <div className="">
+                <ContentAdd className="" />
+                <AccountModal />
+                <Cursor />
+                <div className="bg-p_03">
+                    <Popup
+                        moreInfoPopup={moreInfoPopup}
+                        setMoreInfoPopup={setMoreInfoPopup}
+                    />
+                    <audio ref={audioRef} src={currentSongData?.file || undefined} />
+                    <div className="h-screen bg-black glass-p_03">
+                        <FancyVisualizer />
+                        <div className="h-[90%] flex">
+                            <Sidebar
+                                moreInfoPopup={moreInfoPopup}
+                                setMoreInfoPopup={setMoreInfoPopup}
+                            />
+                            <DisplayRoute />
+                        </div>
+                        <PlayerBar />
+                    </div>
+                </div>
             </div>
-            <PlayerBar />
-          </div>
-        </div>
-      </div>
-    </>
-  )
+        </>
+    )
 }
 
 function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/settings" element={
-        <PrivateRoute>
-          <Settings />
-        </PrivateRoute>
-      } />
+    return (
+        <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/settings" element={
+                <PrivateRoute>
+                    <Settings />
+                </PrivateRoute>
+            } />
 
-      <Route path="/app/*" element={
-        <PrivateRoute>
-          <UIProvider>
-            <PlayerProvider>
-              <PlayerApp />
-            </PlayerProvider>
-          </UIProvider>
-        </PrivateRoute>
-      } />
+            <Route path="/app/*" element={
+                <PrivateRoute>
+                    <UIProvider>
+                        <PlayerProvider>
+                            <PlayerApp />
+                        </PlayerProvider>
+                    </UIProvider>
+                </PrivateRoute>
+            } />
 
-    </Routes>
-  )
+        </Routes>
+    )
 }
 
 export default App

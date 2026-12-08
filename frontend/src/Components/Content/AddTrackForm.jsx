@@ -1,7 +1,10 @@
 import React from 'react'
 import { AudioLines, ImagePlus } from 'lucide-react'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
+import ArtistSelectDropdown from './ArtistSelectDropdown'
 
 function AddTrackForm({ onClose }) {
+    const { artists = [] } = usePlayerContext()
     const [title, setTitle] = React.useState('')
     const [artist, setArtist] = React.useState('')
     const [audioFile, setAudioFile] = React.useState(null)
@@ -120,13 +123,12 @@ function AddTrackForm({ onClose }) {
                         <label htmlFor="track-artist" className="text-sm font-bold text-abw_1">
                             Artista
                         </label>
-                        <input
+                        <ArtistSelectDropdown
                             id="track-artist"
-                            type="text"
                             value={artist}
-                            onChange={(e) => setArtist(e.target.value)}
-                            placeholder="Insira o nome do artista"
-                            className="w-full rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2.5 text-abw_1 placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
+                            onChange={setArtist}
+                            artists={artists}
+                            placeholder="Selecione um artista"
                         />
                     </div>
 

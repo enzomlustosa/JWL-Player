@@ -1,7 +1,10 @@
 import React from 'react'
 import { AudioLines, ImagePlus, Trash2 } from 'lucide-react'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
+import ArtistSelectDropdown from './ArtistSelectDropdown'
 
 function AddAlbumForm({ onClose }) {
+    const { artists = [] } = usePlayerContext()
     const [title, setTitle] = React.useState('')
     const [artist, setArtist] = React.useState('')
     const [releaseYear, setReleaseYear] = React.useState(String(new Date().getFullYear()))
@@ -126,13 +129,12 @@ function AddAlbumForm({ onClose }) {
                             <label htmlFor="album-artist" className="text-sm font-bold text-abw_1">
                                 Artista
                             </label>
-                            <input
+                            <ArtistSelectDropdown
                                 id="album-artist"
-                                type="text"
                                 value={artist}
-                                onChange={(e) => setArtist(e.target.value)}
-                                placeholder="Insira o nome do artista"
-                                className="w-full rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
+                                onChange={setArtist}
+                                artists={artists}
+                                placeholder="Selecione um artista"
                             />
                         </div>
 

@@ -21,10 +21,10 @@ function TrackInfoCard() {
                 />
             )}
             <div id="placeholder-text" className={`flex flex-col ${loading ? "gap-2" : ""} justify-center items-baseline w-full`}>
-                <div className={`w-[90%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent" : ""}`}>Lorem, ipsum dolor sit amet</div>
-                <div className={`w-[90%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent" : ""}`}>consectetur adipisicing elit.</div>
-                <div className={`w-[90%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent" : ""}`}>Lorem ipsum dolor sit amet.</div>
-                <div className={`w-[50%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent delay-500" : ""}`}>Título do álbum</div>
+                <div className={`w-[90%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent select-none" : ""}`}>Lorem, ipsum dolor sit amet</div>
+                <div className={`w-[90%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent select-none" : ""}`}>consectetur adipisicing elit.</div>
+                <div className={`w-[90%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent select-none" : ""}`}>Lorem ipsum dolor sit amet.</div>
+                <div className={`w-[50%] ${loading ? "h-3 rounded-full animate-pulse bg-p_0/30 text-transparent select-none delay-500" : ""}`}>Título do álbum</div>
             </div>
         </div>
     )

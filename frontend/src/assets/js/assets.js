@@ -19,17 +19,17 @@ import creditsIcon from '../images/px.png'
 
 //Export
 const images = {
-  vinyl,
-  logoIcon,
-  creditsIcon,
-  defaultPFP,
-  placeholder,
-  logoJWL,
-  J_Outline,
-  J_Icon,
-  WL,
-  WL_Outline,
-  jewel,
+    vinyl,
+    logoIcon,
+    creditsIcon,
+    defaultPFP,
+    placeholder,
+    logoJWL,
+    J_Outline,
+    J_Icon,
+    WL,
+    WL_Outline,
+    jewel,
 }
 
 export { images }

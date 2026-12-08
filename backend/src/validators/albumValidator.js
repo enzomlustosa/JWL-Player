@@ -1,0 +1,11 @@
+import { z } from 'zod'
+import { parseIdList } from '../utils/parseIds.js'
+
+export const createAlbumSchema = z.object({
+    name: z.string().trim().min(1, 'Nome do álbum é obrigatório'),
+    accentColor: z.string().trim().max(20).optional(),
+    imageUrl: z.string().trim().optional(),
+    artistIds: z.preprocess(parseIdList, z.array(z.number().int().positive()).optional()),
+})
+
+export const updateAlbumSchema = createAlbumSchema.partial()

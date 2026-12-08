@@ -4,6 +4,7 @@ import { images } from "../../../assets/js/assets"
 
 function TrackInfoBullet() {
 
+    // eslint-disable-next-line no-unused-vars
     const [loading, setLoading] = React.useState(true)
 
     return (
@@ -17,8 +18,8 @@ function TrackInfoBullet() {
                 />
             )}
             <div id="placeholder-text" className={`flex flex-col ${loading ? "gap-3" : ""} justify-baseline items-baseline  w-full min-w-0 overflow-hidden`}>
-                <div className={`w-[90%] truncate flex items-center font-medium ${loading ? "rounded full animate-pulse bg-p_0/30 h-3 text-black/0" : "bg-transparent"}`}>Lorem, ipsum dolor sit amet</div>
-                <div className={`w-[90%] truncate flex items-center font-medium ${loading ? "rounded full animate-pulse bg-p_0/30 h-3 text-black/0" : "bg-transparent"}`}>consectetur adipisicing elit.</div>
+                <div className={`w-[90%] truncate flex items-center font-medium ${loading ? "rounded full animate-pulse bg-p_0/30 h-3 text-black/0 select-none" : "bg-transparent"}`}>Lorem, ipsum dolor sit amet</div>
+                <div className={`w-[90%] truncate flex items-center font-medium ${loading ? "rounded full animate-pulse bg-p_0/30 h-3 text-black/0 select-none" : "bg-transparent"}`}>consectetur adipisicing elit.</div>
             </div>
         </div>
     )
