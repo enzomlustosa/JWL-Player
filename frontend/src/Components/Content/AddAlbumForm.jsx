@@ -1,10 +1,12 @@
 import React from 'react'
 import { AudioLines, ImagePlus, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
+import { apiRequest, getAudioDuration } from '../../services/api'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 import ArtistSelectDropdown from './ArtistSelectDropdown'
 
 function AddAlbumForm({ onClose }) {
-    const { artists = [] } = usePlayerContext()
+    const { artists = [], refreshLibrary } = usePlayerContext()
     const [title, setTitle] = React.useState('')
     const [artist, setArtist] = React.useState('')
     const [releaseYear, setReleaseYear] = React.useState(String(new Date().getFullYear()))
@@ -12,6 +14,7 @@ function AddAlbumForm({ onClose }) {
     const [coverPreview, setCoverPreview] = React.useState('')
     const [tracks, setTracks] = React.useState([])
     const [error, setError] = React.useState('')
+    const [submitting, setSubmitting] = React.useState(false)
 
     React.useEffect(() => {
         return () => {
@@ -51,12 +54,13 @@ function AddAlbumForm({ onClose }) {
         setTracks((prev) => prev.filter((track) => track.id !== id))
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
+        if (submitting) return
         setError('')
 
-        if (!title.trim() || !artist.trim()) {
-            setError('Preencha o nome do álbum e o artista.')
+        if (!title.trim()) {
+            setError('Preencha o nome do álbum.')
             return
         }
 
@@ -65,22 +69,44 @@ function AddAlbumForm({ onClose }) {
             return
         }
 
-        // Temporário até conectarmos com a API
-        console.log('Novo álbum:', {
-            title: title.trim(),
-            artist: artist.trim(),
-            releaseYear: releaseYear.trim(),
-            coverFile,
-            tracks,
-        })
+        setSubmitting(true)
+        try {
+            const selectedArtist = artists.find((a) => a.name === artist)
+            const albumFormData = new FormData()
+            albumFormData.append('name', title.trim())
+            if (coverFile) albumFormData.append('cover', coverFile)
+            if (selectedArtist?.id) albumFormData.append('artistIds', JSON.stringify([selectedArtist.id]))
 
-        setTitle('')
-        setArtist('')
-        setReleaseYear(String(new Date().getFullYear()))
-        setCoverFile(null)
-        setCoverPreview('')
-        setTracks([])
-        onClose()
+            const { album } = await apiRequest('/albums', { method: 'POST', body: albumFormData })
+
+            for (const track of tracks) {
+                const duration = await getAudioDuration(track.file)
+                const trackFormData = new FormData()
+                trackFormData.append('name', track.title.trim() || track.file.name)
+                trackFormData.append('audio', track.file)
+                if (duration > 0) trackFormData.append('duration', String(duration))
+                trackFormData.append('albumId', String(album.id))
+                if (selectedArtist?.id) trackFormData.append('artistIds', JSON.stringify([selectedArtist.id]))
+
+                await apiRequest('/tracks', { method: 'POST', body: trackFormData })
+            }
+
+            await refreshLibrary?.()
+            toast.success('Álbum e faixas adicionados!')
+
+            setTitle('')
+            setArtist('')
+            setReleaseYear(String(new Date().getFullYear()))
+            setCoverFile(null)
+            setCoverPreview('')
+            setTracks([])
+            onClose()
+        } catch (err) {
+            setError(err.message || 'Erro ao adicionar álbum.')
+            toast.error(err.message || 'Erro ao adicionar álbum.')
+        } finally {
+            setSubmitting(false)
+        }
     }
 
     return (
@@ -206,9 +232,10 @@ function AddAlbumForm({ onClose }) {
             <div className="flex justify-end">
                 <button
                     type="submit"
-                    className="cursor-pointer rounded-full bg-p_0 px-8 py-2.5 font-bold text-abw_1 transition-colors hover:bg-p_01"
+                    disabled={submitting}
+                    className="cursor-pointer rounded-full bg-p_0 px-8 py-2.5 font-bold text-abw_1 transition-colors hover:bg-p_01 disabled:opacity-60"
                 >
-                    Adicionar álbum
+                    {submitting ? 'Enviando álbum...' : 'Adicionar álbum'}
                 </button>
             </div>
         </form>

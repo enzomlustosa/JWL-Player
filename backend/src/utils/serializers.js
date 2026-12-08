@@ -45,6 +45,7 @@ export function serializeTrack(track) {
         imageUrl: track.imageUrl,
         accentColor: track.accentColor,
         albumId: track.albumId,
+        uploadedById: track.uploadedById ?? null,
         createdAt: track.createdAt,
         artists: track.artists ? track.artists.map(serializeArtist) : undefined,
         album: track.album ? {
@@ -63,6 +64,7 @@ export function serializeAlbum(album) {
         name: album.name,
         imageUrl: album.imageUrl,
         accentColor: album.accentColor,
+        uploadedById: album.uploadedById ?? album.tracks?.[0]?.uploadedById ?? null,
         createdAt: album.createdAt,
         artists: album.artists ? album.artists.map(serializeArtist) : undefined,
         tracks: album.tracks ? album.tracks.map(serializeTrack) : undefined,
@@ -77,6 +79,7 @@ export function serializePlaylist(playlist) {
         name: playlist.name,
         description: playlist.description,
         isPublic: playlist.isPublic,
+        isFavorites: Boolean(playlist.isFavorites),
         imageUrl: playlist.imageUrl,
         userId: playlist.userId,
         createdAt: playlist.createdAt,

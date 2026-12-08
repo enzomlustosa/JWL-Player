@@ -1,12 +1,17 @@
 import React from 'react'
 import { ImagePlus } from 'lucide-react'
+import { toast } from 'sonner'
+import { apiRequest } from '../../services/api'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 function CreatePlaylistForm({ onClose }) {
+    const { refreshLibrary } = usePlayerContext()
     const [name, setName] = React.useState('')
     const [description, setDescription] = React.useState('')
     const [coverFile, setCoverFile] = React.useState(null)
     const [coverPreview, setCoverPreview] = React.useState('')
     const [error, setError] = React.useState('')
+    const [submitting, setSubmitting] = React.useState(false)
 
     React.useEffect(() => {
         return () => {
@@ -22,8 +27,9 @@ function CreatePlaylistForm({ onClose }) {
         setCoverPreview(URL.createObjectURL(file))
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
+        if (submitting) return
         setError('')
 
         if (!name.trim()) {
@@ -31,14 +37,28 @@ function CreatePlaylistForm({ onClose }) {
             return
         }
 
-        // Temporário até conectarmos com a API
-        console.log('Nova playlist:', { name: name.trim(), description: description.trim(), coverFile })
+        setSubmitting(true)
+        try {
+            const formData = new FormData()
+            formData.append('name', name.trim())
+            if (description.trim()) formData.append('description', description.trim())
+            if (coverFile) formData.append('cover', coverFile)
 
-        setName('')
-        setDescription('')
-        setCoverFile(null)
-        setCoverPreview('')
-        onClose()
+            await apiRequest('/playlists', { method: 'POST', body: formData })
+            await refreshLibrary?.()
+            toast.success('Playlist criada!')
+
+            setName('')
+            setDescription('')
+            setCoverFile(null)
+            setCoverPreview('')
+            onClose()
+        } catch (err) {
+            setError(err.message || 'Erro ao criar playlist.')
+            toast.error(err.message || 'Erro ao criar playlist.')
+        } finally {
+            setSubmitting(false)
+        }
     }
 
     return (
@@ -104,9 +124,10 @@ function CreatePlaylistForm({ onClose }) {
                 <div className="flex justify-end">
                     <button
                         type="submit"
-                        className="cursor-pointer rounded-full bg-p_0 px-8 py-2.5 font-bold text-abw_1 transition-colors hover:bg-p_01"
+                        disabled={submitting}
+                        className="cursor-pointer rounded-full bg-p_0 px-8 py-2.5 font-bold text-abw_1 transition-colors hover:bg-p_01 disabled:opacity-60"
                     >
-                        Criar playlist
+                        {submitting ? 'Criando...' : 'Criar playlist'}
                     </button>
                 </div>
             </div>

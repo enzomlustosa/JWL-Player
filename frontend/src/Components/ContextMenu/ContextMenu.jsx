@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom'
 import { useUIContext } from '../Contexts/UI/UIContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 function ContextMenu({ position = { x: 0, y: 0 }, onClose }) {
     const navigate = useNavigate()
     const { setShowAccountModal, userName } = useUIContext()
+    const { resetPlayer } = usePlayerContext()
 
     function handleAccountClick() {
         setShowAccountModal(true)
@@ -20,6 +22,7 @@ function ContextMenu({ position = { x: 0, y: 0 }, onClose }) {
     }
 
     function handleLogoutClick() {
+        resetPlayer()
         localStorage.removeItem('token')
         onClose?.()
         navigate('/', { replace: true })

@@ -1,0 +1,20 @@
+.glowButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 6, 102, 0.7);
+    background: linear-gradient(135deg, #FF0666 0%, #A60443 100%);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255, 6, 102, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glowButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 26px rgba(255, 6, 102, 0.6);
+}

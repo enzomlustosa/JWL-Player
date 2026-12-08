@@ -1,11 +1,11 @@
 import prisma from '../config/prisma.js'
 import AppError from '../utils/AppError.js'
 import { serializeAlbum } from '../utils/serializers.js'
-import { getUploadedFileUrl } from '../config/upload.js'
+import { deleteUploadedFileByUrl, getUploadedFileUrl } from '../config/upload.js'
 
 export async function index(req, res) {
     const page = Math.max(1, Number(req.query.page) || 1)
-    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 15))
+    const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 15))
     const search = (req.query.search || '').trim()
 
     const where = search ? { name: { contains: search } } : undefined
@@ -20,6 +20,8 @@ export async function index(req, res) {
                 artists: true,
                 tracks: {
                     where: { deletedAt: null },
+                    orderBy: { id: 'asc' },
+                    include: { artists: true },
                 },
             },
         }),
@@ -49,6 +51,7 @@ export async function show(req, res) {
             artists: true,
             tracks: {
                 where: { deletedAt: null },
+                orderBy: { id: 'asc' },
                 include: { artists: true },
             },
         },
@@ -70,6 +73,7 @@ export async function create(req, res) {
             name: name.trim(),
             accentColor,
             imageUrl,
+            uploadedById: req.userId,
             ...(artistIds?.length
                 ? { artists: { connect: artistIds.map((id) => ({ id })) } }
                 : {}),
@@ -89,6 +93,11 @@ export async function update(req, res) {
         throw new AppError('ID inválido', 400)
     }
 
+    const existing = await prisma.album.findUnique({ where: { id } })
+    if (!existing) {
+        throw new AppError('Álbum não encontrado', 404)
+    }
+
     const imageUrl = getUploadedFileUrl(req, req.file) || req.body.imageUrl
     const { name, accentColor, artistIds } = req.body
 
@@ -106,9 +115,15 @@ export async function update(req, res) {
             artists: true,
             tracks: {
                 where: { deletedAt: null },
+                orderBy: { id: 'asc' },
+                include: { artists: true },
             },
         },
     })
+
+    if (req.file && existing.imageUrl && existing.imageUrl !== imageUrl) {
+        await deleteUploadedFileByUrl(existing.imageUrl)
+    }
 
     res.json({ album: serializeAlbum(album) })
 }
@@ -118,6 +133,31 @@ export async function remove(req, res) {
     if (!Number.isInteger(id)) {
         throw new AppError('ID inválido', 400)
     }
+
+    const album = await prisma.album.findUnique({
+        where: { id },
+        include: { tracks: true },
+    })
+    if (!album) {
+        throw new AppError('Álbum não encontrado', 404)
+    }
+
+    await deleteUploadedFileByUrl(album.imageUrl)
+    await Promise.all(
+        album.tracks.flatMap((track) => [
+            deleteUploadedFileByUrl(track.audioUrl),
+            deleteUploadedFileByUrl(track.imageUrl),
+        ])
+    )
+
+    await prisma.track.updateMany({
+        where: { albumId: id, deletedAt: null },
+        data: {
+            deletedAt: new Date(),
+            audioUrl: null,
+            imageUrl: null,
+        },
+    })
 
     await prisma.album.delete({ where: { id } })
     res.status(204).send()

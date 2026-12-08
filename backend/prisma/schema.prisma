@@ -19,6 +19,7 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
 
   uploadedTracks        Track[]         @relation("UploadedTracks")
+  uploadedAlbums        Album[]         @relation("UploadedAlbums")
   createdPlaylistTracks PlaylistTrack[]
   playlists             Playlist[]
 
@@ -39,13 +40,15 @@ model Artist {
 }
 
 model Album {
-  id          Int      @id @default(autoincrement())
-  name        String
-  imageUrl    String?  @map("image_url")
-  accentColor String?  @map("accent_color")
-  createdAt   DateTime @default(now()) @map("created_at")
-  artists     Artist[]
-  tracks      Track[]
+  id           Int      @id @default(autoincrement())
+  name         String
+  imageUrl     String?  @map("image_url")
+  accentColor  String?  @map("accent_color")
+  createdAt    DateTime @default(now()) @map("created_at")
+  artists      Artist[]
+  tracks       Track[]
+  uploadedBy   User?    @relation("UploadedAlbums", fields: [uploadedById], references: [id])
+  uploadedById Int?     @map("uploaded_by_id")
 
   @@map("albums")
 }
@@ -90,6 +93,7 @@ model Playlist {
   name           String
   description    String?
   isPublic       Boolean         @default(true) @map("is_public")
+  isFavorites    Boolean         @default(false) @map("is_favorites")
   imageUrl       String?         @map("image_url")
   createdAt      DateTime        @default(now()) @map("created_at")
   user           User            @relation(fields: [userId], references: [id])

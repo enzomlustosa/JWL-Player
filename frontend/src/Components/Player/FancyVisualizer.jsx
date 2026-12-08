@@ -8,7 +8,7 @@ function FancyVisualizer() {
     const {
         albums = [],
         progress,
-        setProgress,
+        seekTo,
         audioRef,
         changeSong,
         currentSongIndex,
@@ -94,24 +94,35 @@ function FancyVisualizer() {
     }
 
     React.useEffect(() => {
-        if (!audioRef.current) return
-
         const audio = audioRef.current
+        if (!audio) return
 
-        if (!audioContextRef.current) {
-            const audioContext = new AudioContext()
-            const analyser = audioContext.createAnalyser()
-            const source = audioContext.createMediaElementSource(audio)
-
-            analyser.fftSize = 256
-
-            source.connect(analyser)
-            analyser.connect(audioContext.destination)
-
-            audioContextRef.current = audioContext
-            analyserRef.current = analyser
-            sourceRef.current = source
+        // Só inicializa o Web Audio após o usuário dar Play e apenas 1 vez por elemento <audio>
+        if (!isPlaying && !audio._jwlWebAudio) {
+            return
         }
+
+        if (!audio._jwlWebAudio) {
+            try {
+                const audioContext = new AudioContext()
+                const analyser = audioContext.createAnalyser()
+                const source = audioContext.createMediaElementSource(audio)
+
+                analyser.fftSize = 256
+
+                source.connect(analyser)
+                analyser.connect(audioContext.destination)
+
+                audio._jwlWebAudio = { audioContext, analyser, source }
+            } catch (err) {
+                console.warn('Web Audio visualizer indisponível:', err)
+                return
+            }
+        }
+
+        audioContextRef.current = audio._jwlWebAudio.audioContext
+        analyserRef.current = audio._jwlWebAudio.analyser
+        sourceRef.current = audio._jwlWebAudio.source
 
         if (isPlaying && audioContextRef.current.state === 'suspended') {
             audioContextRef.current.resume().catch(() => { })
@@ -300,8 +311,7 @@ function FancyVisualizer() {
                                 id="prev"
                                 onClick={() => {
                                     if (progress > 3) {
-                                        setProgress(0.1)
-                                        audioRef.current.currentTime = 0
+                                        seekTo(0)
                                     } else {
                                         changeSong(currentSongIndex - 1)
                                     }
@@ -357,16 +367,8 @@ function FancyVisualizer() {
                                             className="m-0 p-0 bg-debug/0 w-full"
                                             onClick={() => {
                                                 if (isVinylOut) {
-                                                    setProgress(audioRef.current.currentTime)
-
-                                                    if (!isPlaying) {
-                                                        audioRef.current.play()
-                                                        audioRef.current.currentTime = progress
-                                                        setIsPlaying(true)
-                                                    } else {
-                                                        setIsPlaying(false)
-                                                        audioRef.current.pause()
-                                                    }
+                                                    if (!currentSongData?.file) return
+                                                    setIsPlaying(!isPlaying)
                                                 }
                                             }}
                                         >
@@ -407,7 +409,6 @@ function FancyVisualizer() {
                                 id="next"
                                 onClick={() => {
                                     changeSong(currentSongIndex + 1)
-                                    audioRef.current.currentTime = 0
                                 }}
                             >
                                 <SkipForward

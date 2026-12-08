@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "JWL Player API (Spotify Clone)",
+    "description": "Collection oficial da API RESTful JWL Player (Node.js, Express, Prisma 7, MySQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario Teste\",\n  \"email\": \"usuario@teste.com\",\n  \"password\": \"123456\",\n  \"region\": \"Brasil\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teste@jwl.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "PUT /auth/me",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"YZ Atualizado\",\n  \"bio\": \"Minha biblioteca pessoal\",\n  \"region\": \"Brasil\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Artists",
+      "item": [
+        {
+          "name": "GET /artists (paginação e busca)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/artists?page=1&limit=15&search="
+          }
+        },
+        {
+          "name": "GET /artists/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/artists/1"
+          }
+        },
+        {
+          "name": "POST /artists",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"SEGA Sound Team\",\n  \"bio\": \"Trilhas sonoras\",\n  \"accentColor\": \"#FF0666\"\n}"
+            },
+            "url": "{{baseUrl}}/artists"
+          }
+        },
+        {
+          "name": "PUT /artists/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Biografia atualizada\"\n}"
+            },
+            "url": "{{baseUrl}}/artists/1"
+          }
+        },
+        {
+          "name": "DELETE /artists/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/artists/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Albums",
+      "item": [
+        {
+          "name": "GET /albums",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/albums?page=1&limit=15&search="
+          }
+        },
+        {
+          "name": "GET /albums/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/albums/1"
+          }
+        },
+        {
+          "name": "POST /albums (FormData com capa)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Yakuza 0 OST", "type": "text" },
+                { "key": "artistIds", "value": "[1]", "type": "text" },
+                { "key": "cover", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/albums"
+          }
+        },
+        {
+          "name": "PUT /albums/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Yakuza 0 OST (Deluxe)\"\n}"
+            },
+            "url": "{{baseUrl}}/albums/1"
+          }
+        },
+        {
+          "name": "DELETE /albums/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/albums/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tracks",
+      "item": [
+        {
+          "name": "GET /tracks (paginação e busca)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tracks?page=1&limit=15&search="
+          }
+        },
+        {
+          "name": "GET /tracks/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tracks/1"
+          }
+        },
+        {
+          "name": "POST /tracks (FormData com MP3 e capa)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Bakamitai", "type": "text" },
+                { "key": "duration", "value": "215", "type": "text" },
+                { "key": "artistIds", "value": "[1]", "type": "text" },
+                { "key": "audio", "type": "file", "src": "" },
+                { "key": "cover", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/tracks"
+          }
+        },
+        {
+          "name": "PUT /tracks/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bakamitai (Remastered)\"\n}"
+            },
+            "url": "{{baseUrl}}/tracks/1"
+          }
+        },
+        {
+          "name": "DELETE /tracks/:id (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/tracks/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Playlists",
+      "item": [
+        {
+          "name": "GET /playlists",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/playlists?page=1&limit=15&search="
+          }
+        },
+        {
+          "name": "GET /playlists/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/playlists/1"
+          }
+        },
+        {
+          "name": "POST /playlists",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Minhas Favoritas\",\n  \"description\": \"Playlist criada pela API\"\n}"
+            },
+            "url": "{{baseUrl}}/playlists"
+          }
+        },
+        {
+          "name": "POST /playlists/:id/tracks (N:M)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/playlists/1/tracks"
+          }
+        },
+        {
+          "name": "DELETE /playlists/:id/tracks/:trackId (N:M)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/playlists/1/tracks/1"
+          }
+        },
+        {
+          "name": "DELETE /playlists/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/playlists/1"
+          }
+        }
+      ]
+    }
+  ]
+}

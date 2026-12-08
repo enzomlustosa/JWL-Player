@@ -4,6 +4,7 @@ import prisma from '../config/prisma.js'
 import AppError from '../utils/AppError.js'
 import { serializeUser } from '../utils/serializers.js'
 import { sendWelcomeEmail } from '../services/mailService.js'
+import { ensureFavoritesPlaylist } from './playlistController.js'
 
 function generateToken(userId) {
     return jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: '7d' })
@@ -28,6 +29,8 @@ export async function register(req, res) {
             region,
         },
     })
+
+    await ensureFavoritesPlaylist(user.id)
 
     // Envia sem bloquear o cadastro caso o Mailtrap falhe momentaneamente
     sendWelcomeEmail({ name: user.name, email: user.email }).catch((err) => {

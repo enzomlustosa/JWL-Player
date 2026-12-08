@@ -4,8 +4,7 @@ import { images } from "../../../assets/js/assets"
 
 function TrackInfoBullet() {
 
-    // eslint-disable-next-line no-unused-vars
-    const [loading, setLoading] = React.useState(true)
+    const [loading] = React.useState(true)
 
     return (
         <div className='border hover:glass-p_0/50 border-white/0 border-l-white/0 backdrop-blur-3xl glass-p_0/20 w-full h-15 rounded-xl flex justify-baseline items-center transition-all duration-200 cursor-pointer group'>

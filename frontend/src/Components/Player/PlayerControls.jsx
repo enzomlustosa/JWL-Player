@@ -9,9 +9,9 @@ function PlayerControls() {
     const {
         changeSong,
         progress,
-        setProgress,
+        seekTo,
         currentSongIndex,
-        audioRef,
+        currentSongData,
         isPlaying,
         setIsPlaying,
         isLooping,
@@ -30,9 +30,7 @@ function PlayerControls() {
 
                 <button id="prev" aria-label="Anterior" onClick={() => {
                     if (progress > 3) {
-                        // changeSong("update")
-                        setProgress(0.1)
-                        audioRef.current.currentTime = 0
+                        seekTo(0)
                     } else {
                         changeSong(currentSongIndex - 1)
                     }
@@ -40,15 +38,8 @@ function PlayerControls() {
                     <SkipBack className='w-4 h-4 fill-current cursor-pointer opacity-50 hover:opacity-100 hover:scale-105 transition-all duration-200' />
                 </button>
                 <button id="play-pause" aria-label={isPlaying ? "Pausar" : "Reproduzir"} onClick={() => {
-                    setProgress(audioRef.current.currentTime)
-                    if (!isPlaying) {
-                        audioRef.current.play()
-                        audioRef.current.currentTime = progress
-                        setIsPlaying(true)
-                    } else {
-                        setIsPlaying(false)
-                        audioRef.current.pause()
-                    }
+                    if (!currentSongData?.file) return
+                    setIsPlaying(!isPlaying)
                 }}
 
                 >

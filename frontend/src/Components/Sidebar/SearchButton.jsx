@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react'
 
-function SearchButton({ collapsed, searching, searchInputRef, focusOn, setHoveringInput }) {
+function SearchButton({ collapsed, searching, searchInputRef, focusOn, setHoveringInput, searchQuery = '', setSearchQuery }) {
     return (
         <div
             className="mb-2 glass-p_03 hover:glass-p_0 text-nowrap rounded-2xl justify-around flex flex-col cursor-pointer transition-all duration-300"
@@ -12,7 +12,10 @@ function SearchButton({ collapsed, searching, searchInputRef, focusOn, setHoveri
                 <input
                     ref={searchInputRef}
                     type="text"
-                    className={`bg-black/60 rounded-full flex p-2 pl-5 ${searching ? "w-full visible" : "w-[0%] invisible"} font-medium ${collapsed ? 'hidden' : 'block'} transition-all duration-300`}
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery?.(e.target.value)}
+                    placeholder="Buscar na biblioteca..."
+                    className={`bg-black/60 rounded-full flex p-2 pl-5 ${searching ? "w-full visible" : "w-[0%] invisible"} font-medium ${collapsed ? 'hidden' : 'block'} transition-all duration-300 focus:outline-none`}
                     onMouseEnter={() => setHoveringInput(true)}
                     onMouseLeave={() => setHoveringInput(false)}
                 />

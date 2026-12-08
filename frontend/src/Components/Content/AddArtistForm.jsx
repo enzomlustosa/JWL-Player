@@ -1,13 +1,18 @@
 import React from 'react'
 import { ImagePlus, Palette } from 'lucide-react'
+import { toast } from 'sonner'
+import { apiRequest } from '../../services/api'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 function AddArtistForm({ onClose }) {
+    const { refreshLibrary } = usePlayerContext()
     const [name, setName] = React.useState('')
     const [bio, setBio] = React.useState('')
     const [accentColor, setAccentColor] = React.useState('#5C0225')
     const [imageFile, setImageFile] = React.useState(null)
     const [imagePreview, setImagePreview] = React.useState('')
     const [error, setError] = React.useState('')
+    const [submitting, setSubmitting] = React.useState(false)
 
     React.useEffect(() => {
         return () => {
@@ -31,8 +36,9 @@ function AddArtistForm({ onClose }) {
         }
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
+        if (submitting) return
         setError('')
 
         if (!name.trim()) {
@@ -45,20 +51,30 @@ function AddArtistForm({ onClose }) {
             return
         }
 
-        // Temporário até conectarmos com a API
-        console.log('Novo artista:', {
-            name: name.trim(),
-            bio: bio.trim(),
-            accentColor: accentColor.toUpperCase(),
-            imageFile,
-        })
+        setSubmitting(true)
+        try {
+            const formData = new FormData()
+            formData.append('name', name.trim())
+            if (bio.trim()) formData.append('bio', bio.trim())
+            formData.append('accentColor', accentColor.toUpperCase())
+            if (imageFile) formData.append('image', imageFile)
 
-        setName('')
-        setBio('')
-        setAccentColor('#5C0225')
-        setImageFile(null)
-        setImagePreview('')
-        onClose()
+            await apiRequest('/artists', { method: 'POST', body: formData })
+            await refreshLibrary?.()
+            toast.success('Artista cadastrado!')
+
+            setName('')
+            setBio('')
+            setAccentColor('#5C0225')
+            setImageFile(null)
+            setImagePreview('')
+            onClose()
+        } catch (err) {
+            setError(err.message || 'Erro ao cadastrar artista.')
+            toast.error(err.message || 'Erro ao cadastrar artista.')
+        } finally {
+            setSubmitting(false)
+        }
     }
 
     return (
@@ -160,9 +176,10 @@ function AddArtistForm({ onClose }) {
                 <div className="flex justify-end">
                     <button
                         type="submit"
-                        className="cursor-pointer rounded-full bg-p_0 px-8 py-2.5 font-bold text-abw_1 transition-colors hover:bg-p_01"
+                        disabled={submitting}
+                        className="cursor-pointer rounded-full bg-p_0 px-8 py-2.5 font-bold text-abw_1 transition-colors hover:bg-p_01 disabled:opacity-60"
                     >
-                        Adicionar artista
+                        {submitting ? 'Salvando...' : 'Adicionar artista'}
                     </button>
                 </div>
             </div>

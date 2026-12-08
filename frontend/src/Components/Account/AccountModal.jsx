@@ -1,6 +1,8 @@
 import React from 'react'
 import { UserRound, X } from 'lucide-react'
+import { toast } from 'sonner'
 import { useUIContext } from '../Contexts/UI/UIContext'
+import { apiRequest } from '../../services/api'
 import ELSD from '../../scripts/ELSD'
 
 const regions = [
@@ -19,7 +21,7 @@ function AccountModalForm({ onClose }) {
     const [region, setRegion] = React.useState(() => ELSD.read('userRegion', 'Brasil') || 'Brasil')
     const [error, setError] = React.useState('')
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
         setError('')
 
@@ -29,11 +31,26 @@ function AccountModalForm({ onClose }) {
             return
         }
 
-        ELSD.write('userName', trimmedName)
-        ELSD.write('userBio', bio.trim())
-        ELSD.write('userRegion', region)
-        setUserName(trimmedName)
-        onClose()
+        try {
+            await apiRequest('/auth/me', {
+                method: 'PUT',
+                body: {
+                    name: trimmedName,
+                    bio: bio.trim(),
+                    region,
+                },
+            })
+
+            ELSD.write('userName', trimmedName)
+            ELSD.write('userBio', bio.trim())
+            ELSD.write('userRegion', region)
+            setUserName(trimmedName)
+            toast.success('Perfil atualizado!')
+            onClose()
+        } catch (err) {
+            setError(err.message || 'Erro ao atualizar perfil.')
+            toast.error(err.message || 'Erro ao atualizar perfil.')
+        }
     }
 
     return (

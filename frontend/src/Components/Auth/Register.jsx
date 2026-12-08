@@ -1,16 +1,24 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 import { images } from '../../assets/js/assets'
+import { apiRequest } from '../../services/api'
+import ELSD from '../../scripts/ELSD'
+import { useUIContext } from '../Contexts/UI/UIContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 function Register() {
     const navigate = useNavigate()
+    const { setUserName } = useUIContext()
+    const { refreshLibrary } = usePlayerContext()
     const [name, setName] = React.useState('')
     const [email, setEmail] = React.useState('')
     const [password, setPassword] = React.useState('')
     const [confirmPassword, setConfirmPassword] = React.useState('')
     const [error, setError] = React.useState('')
+    const [loading, setLoading] = React.useState(false)
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
         setError('')
 
@@ -24,8 +32,31 @@ function Register() {
             return
         }
 
-        // Temporário até conectarmos com o back-end
-        navigate('/login')
+        setLoading(true)
+        try {
+            const data = await apiRequest('/auth/register', {
+                method: 'POST',
+                body: {
+                    name: name.trim(),
+                    email: email.trim(),
+                    password,
+                },
+            })
+
+            localStorage.setItem('token', data.token)
+            if (data.user?.name) {
+                ELSD.write('userName', data.user.name)
+                setUserName(data.user.name)
+            }
+            refreshLibrary()
+            toast.success('Conta criada com sucesso!')
+            navigate('/app')
+        } catch (err) {
+            setError(err.message || 'Erro ao criar conta.')
+            toast.error(err.message || 'Não foi possível criar a conta.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -102,9 +133,10 @@ function Register() {
 
                     <button
                         type="submit"
-                        className="mt-2 w-full py-3 rounded-full bg-p_0 hover:bg-p_01 text-abw_1 font-bold cursor-pointer transition-colors"
+                        disabled={loading}
+                        className="mt-2 w-full py-3 rounded-full bg-p_0 hover:bg-p_01 disabled:opacity-60 text-abw_1 font-bold cursor-pointer transition-colors"
                     >
-                        Cadastrar
+                        {loading ? 'Cadastrando...' : 'Cadastrar'}
                     </button>
                 </form>
 

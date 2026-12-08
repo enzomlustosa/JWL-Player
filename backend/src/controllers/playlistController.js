@@ -1,7 +1,7 @@
 import prisma from '../config/prisma.js'
 import AppError from '../utils/AppError.js'
 import { serializePlaylist } from '../utils/serializers.js'
-import { getUploadedFileUrl } from '../config/upload.js'
+import { deleteUploadedFileByUrl, getUploadedFileUrl } from '../config/upload.js'
 
 const playlistInclude = {
     user: true,
@@ -9,6 +9,7 @@ const playlistInclude = {
         where: {
             track: { deletedAt: null },
         },
+        orderBy: { createdAt: 'asc' },
         include: {
             track: {
                 include: {
@@ -20,19 +21,79 @@ const playlistInclude = {
     },
 }
 
+const pendingFavorites = new Map()
+
+export async function ensureFavoritesPlaylist(userId) {
+    if (!userId) return null
+
+    if (pendingFavorites.has(userId)) {
+        return pendingFavorites.get(userId)
+    }
+
+    const task = (async () => {
+        const user = await prisma.user.findUnique({
+            where: { id: userId },
+            select: { id: true },
+        })
+        if (!user) return null
+
+        let favorites = await prisma.playlist.findFirst({
+            where: { userId, isFavorites: true },
+            include: playlistInclude,
+        })
+
+        if (!favorites) {
+            favorites = await prisma.playlist.create({
+                data: {
+                    name: 'Meus Favoritos',
+                    description: 'Suas músicas curtidas',
+                    isPublic: false,
+                    isFavorites: true,
+                    userId,
+                },
+                include: playlistInclude,
+            })
+        }
+
+        return favorites
+    })()
+
+    pendingFavorites.set(userId, task)
+    try {
+        return await task
+    } finally {
+        pendingFavorites.delete(userId)
+    }
+}
+
 export async function index(req, res) {
     const page = Math.max(1, Number(req.query.page) || 1)
-    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 15))
+    const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 15))
     const search = (req.query.search || '').trim()
 
-    const where = search ? { name: { contains: search } } : undefined
+    if (req.userId) {
+        await ensureFavoritesPlaylist(req.userId)
+    }
+
+    const visibilityFilter = req.userId
+        ? {
+            OR: [
+                { isFavorites: false },
+                { isFavorites: true, userId: req.userId },
+            ],
+        }
+        : { isFavorites: false }
+
+    const where = search
+        ? { AND: [visibilityFilter, { name: { contains: search } }] }
+        : visibilityFilter
 
     const [playlists, total] = await Promise.all([
         prisma.playlist.findMany({
             where,
             skip: (page - 1) * limit,
             take: limit,
-            orderBy: { id: 'desc' },
+            orderBy: [{ isFavorites: 'desc' }, { id: 'desc' }],
             include: playlistInclude,
         }),
         prisma.playlist.count({ where }),
@@ -64,7 +125,78 @@ export async function show(req, res) {
         throw new AppError('Playlist não encontrada', 404)
     }
 
+    if (playlist.isFavorites && playlist.userId !== req.userId) {
+        throw new AppError('Você não tem permissão para acessar esta playlist', 403)
+    }
+
     res.json({ playlist: serializePlaylist(playlist) })
+}
+
+export async function getFavorites(req, res) {
+    const playlist = await ensureFavoritesPlaylist(req.userId)
+    if (!playlist) {
+        throw new AppError('Usuário não encontrado', 404)
+    }
+
+    res.json({ playlist: serializePlaylist(playlist) })
+}
+
+export async function toggleFavorite(req, res) {
+    const trackId = Number(req.body.trackId)
+    if (!Number.isInteger(trackId) || trackId <= 0) {
+        throw new AppError('trackId inválido', 400)
+    }
+
+    const track = await prisma.track.findFirst({ where: { id: trackId, deletedAt: null } })
+    if (!track) {
+        throw new AppError('Faixa não encontrada', 404)
+    }
+
+    const favorites = await ensureFavoritesPlaylist(req.userId)
+    if (!favorites) {
+        throw new AppError('Sessão inválida. Faça login novamente.', 401)
+    }
+
+    const existing = await prisma.playlistTrack.findUnique({
+        where: {
+            playlistId_trackId: {
+                playlistId: favorites.id,
+                trackId,
+            },
+        },
+    })
+
+    let liked = false
+    if (existing) {
+        await prisma.playlistTrack.delete({
+            where: {
+                playlistId_trackId: {
+                    playlistId: favorites.id,
+                    trackId,
+                },
+            },
+        })
+        liked = false
+    } else {
+        await prisma.playlistTrack.create({
+            data: {
+                playlistId: favorites.id,
+                trackId,
+                createdById: req.userId,
+            },
+        })
+        liked = true
+    }
+
+    const updated = await prisma.playlist.findUnique({
+        where: { id: favorites.id },
+        include: playlistInclude,
+    })
+
+    res.json({
+        liked,
+        playlist: serializePlaylist(updated),
+    })
 }
 
 export async function create(req, res) {
@@ -100,6 +232,10 @@ export async function update(req, res) {
         throw new AppError('Você não tem permissão para editar esta playlist', 403)
     }
 
+    if (existing.isFavorites) {
+        throw new AppError('A playlist Meus Favoritos não pode ser editada', 403)
+    }
+
     const imageUrl = getUploadedFileUrl(req, req.file) || req.body.imageUrl
     const { name, description, isPublic } = req.body
 
@@ -113,6 +249,10 @@ export async function update(req, res) {
         },
         include: playlistInclude,
     })
+
+    if (req.file && existing.imageUrl && existing.imageUrl !== imageUrl) {
+        await deleteUploadedFileByUrl(existing.imageUrl)
+    }
 
     res.json({ playlist: serializePlaylist(playlist) })
 }
@@ -132,6 +272,11 @@ export async function remove(req, res) {
         throw new AppError('Você não tem permissão para excluir esta playlist', 403)
     }
 
+    if (existing.isFavorites) {
+        throw new AppError('A playlist Meus Favoritos não pode ser excluída', 403)
+    }
+
+    await deleteUploadedFileByUrl(existing.imageUrl)
     await prisma.playlistTrack.deleteMany({ where: { playlistId: id } })
     await prisma.playlist.delete({ where: { id } })
 
@@ -149,6 +294,10 @@ export async function addTrack(req, res) {
     const playlist = await prisma.playlist.findUnique({ where: { id: playlistId } })
     if (!playlist) {
         throw new AppError('Playlist não encontrada', 404)
+    }
+
+    if (playlist.userId !== req.userId) {
+        throw new AppError('Você não tem permissão para alterar esta playlist', 403)
     }
 
     const track = await prisma.track.findFirst({ where: { id: trackId, deletedAt: null } })
@@ -184,10 +333,17 @@ export async function removeTrack(req, res) {
         throw new AppError('IDs inválidos', 400)
     }
 
-    await prisma.playlistTrack.delete({
-        where: {
-            playlistId_trackId: { playlistId, trackId },
-        },
+    const playlist = await prisma.playlist.findUnique({ where: { id: playlistId } })
+    if (!playlist) {
+        throw new AppError('Playlist não encontrada', 404)
+    }
+
+    if (playlist.userId !== req.userId) {
+        throw new AppError('Você não tem permissão para alterar esta playlist', 403)
+    }
+
+    await prisma.playlistTrack.deleteMany({
+        where: { playlistId, trackId },
     })
 
     res.status(204).send()

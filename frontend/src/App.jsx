@@ -10,6 +10,9 @@ import Login from './Components/Auth/Login'
 import Register from './Components/Auth/Register'
 import Cursor from './Components/Misc/Cursor'
 import ContentAdd from './Components/Content/ContentAdd'
+import PlaylistEditModal from './Components/Content/PlaylistEditModal'
+import AlbumDetailModal from './Components/Content/AlbumDetailModal'
+import TrackEditModal from './Components/Content/TrackEditModal'
 import AccountModal from './Components/Account/AccountModal'
 import Settings from './Components/Settings/Settings'
 
@@ -23,15 +26,36 @@ import { usePlayerContext } from './Components/Contexts/Player/PlayerContext'
 
 // import { ContextMenu } from './Components/Context/ContextMenu'
 
+function GlobalAudio() {
+    const { currentSongData, audioRef } = usePlayerContext()
+    return (
+        <audio
+            ref={audioRef}
+            crossOrigin="anonymous"
+            preload="metadata"
+            src={currentSongData?.file || undefined}
+        />
+    )
+}
+
 function PlayerApp() {
     const [moreInfoPopup, setMoreInfoPopup] = React.useState(false)
 
-    const { currentSongData, audioRef } = usePlayerContext()
+    const { hasLoadedLibrary, loadingLibrary, libraryError, refreshLibrary } = usePlayerContext()
+
+    React.useEffect(() => {
+        if (!hasLoadedLibrary && !loadingLibrary && !libraryError && localStorage.getItem('token')) {
+            refreshLibrary()
+        }
+    }, [hasLoadedLibrary, loadingLibrary, libraryError, refreshLibrary])
 
     return (
         <>
             <div className="">
                 <ContentAdd className="" />
+                <PlaylistEditModal />
+                <AlbumDetailModal />
+                <TrackEditModal />
                 <AccountModal />
                 <Cursor />
                 <div className="bg-p_03">
@@ -39,7 +63,6 @@ function PlayerApp() {
                         moreInfoPopup={moreInfoPopup}
                         setMoreInfoPopup={setMoreInfoPopup}
                     />
-                    <audio ref={audioRef} src={currentSongData?.file || undefined} />
                     <div className="h-screen bg-black glass-p_03">
                         <FancyVisualizer />
                         <div className="h-[90%] flex">
@@ -59,27 +82,28 @@ function PlayerApp() {
 
 function App() {
     return (
-        <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/settings" element={
-                <PrivateRoute>
-                    <Settings />
-                </PrivateRoute>
-            } />
+        <UIProvider>
+            <PlayerProvider>
+                <GlobalAudio />
+                <Routes>
+                    <Route path="/" element={<Landing />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/settings" element={
+                        <PrivateRoute>
+                            <Settings />
+                        </PrivateRoute>
+                    } />
 
-            <Route path="/app/*" element={
-                <PrivateRoute>
-                    <UIProvider>
-                        <PlayerProvider>
+                    <Route path="/app/*" element={
+                        <PrivateRoute>
                             <PlayerApp />
-                        </PlayerProvider>
-                    </UIProvider>
-                </PrivateRoute>
-            } />
+                        </PrivateRoute>
+                    } />
 
-        </Routes>
+                </Routes>
+            </PlayerProvider>
+        </UIProvider>
     )
 }
 

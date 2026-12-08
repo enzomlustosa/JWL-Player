@@ -1,13 +1,44 @@
-# Dependencies
+# ──────────────────────────────────────────────
+# Dependências (NUNCA subir node_modules)
+# ──────────────────────────────────────────────
 node_modules/
+**/node_modules/
 vendor/
+.pnp
+.pnp.js
 
-# Build outputs
+# ──────────────────────────────────────────────
+# Variáveis de ambiente e segredos
+# ──────────────────────────────────────────────
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# ──────────────────────────────────────────────
+# Builds e caches
+# ──────────────────────────────────────────────
 dist/
 dist-ssr/
 build/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
 
-# Music & audio files
+# ──────────────────────────────────────────────
+# Backend: Prisma gerado e uploads dos usuários
+# ──────────────────────────────────────────────
+backend/generated/
+/generated/prisma
+backend/uploads/
+uploads/
+
+# ──────────────────────────────────────────────
+# Áudio e mídia pesada
+# ──────────────────────────────────────────────
 frontend/src/assets/music/
 *.mp3
 *.flac
@@ -18,10 +49,24 @@ frontend/src/assets/music/
 *.opus
 *.wma
 
-# Design source files
+# ──────────────────────────────────────────────
+# Arquivos-fonte de design
+# ──────────────────────────────────────────────
 *.pdn
+*.psd
+*.ai
+*.xcf
 
+# ──────────────────────────────────────────────
+# Banco de dados local
+# ──────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+
+# ──────────────────────────────────────────────
 # Logs
+# ──────────────────────────────────────────────
 logs/
 *.log
 npm-debug.log*
@@ -30,17 +75,18 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Environment & secrets
-.env
-.env.*
-!.env.example
+# ──────────────────────────────────────────────
+# Ferramentas de agentes/IA
+# ──────────────────────────────────────────────
+.agents/
+.claude/
+.windsurf/
+.gemini/
+skills-lock.json
 
-# Database files
-*.sqlite
-*.sqlite3
-*.db
-
-# Editor & IDE
+# ──────────────────────────────────────────────
+# Editor e IDE
+# ──────────────────────────────────────────────
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
@@ -51,7 +97,9 @@ lerna-debug.log*
 *.sln
 *.sw?
 
-# OS files
+# ──────────────────────────────────────────────
+# Sistema operacional
+# ──────────────────────────────────────────────
 .DS_Store
 Thumbs.db
 desktop.ini

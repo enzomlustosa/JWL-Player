@@ -4,14 +4,14 @@ import { useUIContext } from '../Contexts/UI/UIContext'
 import CreatePlaylistForm from './CreatePlaylistForm'
 import AddTrackForm from './AddTrackForm'
 import AddAlbumForm from './AddAlbumForm'
-import AddArtistForm from './AddArtistForm'
+import ManageArtistsView from './ManageArtistsView'
 
 const viewTitles = {
     menu: 'Adicionar conteúdo',
     playlist: 'Criar playlist',
     track: 'Adicionar faixa',
     album: 'Adicionar álbum',
-    artist: 'Adicionar artista',
+    artist: 'Artistas',
 }
 
 function ContentAdd() {
@@ -52,8 +52,8 @@ function ContentAdd() {
         {
             id: 'add-artist',
             view: 'artist',
-            title: 'Adicionar artista',
-            description: 'Crie uma classe de artista.',
+            title: 'Artistas',
+            description: 'Crie um novo artista ou edite artistas existentes.',
             Icon: Palette,
         },
     ]
@@ -145,7 +145,7 @@ function ContentAdd() {
                     {activeView === 'playlist' && <CreatePlaylistForm onClose={handleClose} />}
                     {activeView === 'track' && <AddTrackForm onClose={handleClose} />}
                     {activeView === 'album' && <AddAlbumForm onClose={handleClose} />}
-                    {activeView === 'artist' && <AddArtistForm onClose={handleClose} />}
+                    {activeView === 'artist' && <ManageArtistsView onClose={handleClose} />}
                     </div>
 
                 </div>

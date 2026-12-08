@@ -1,11 +1,11 @@
 import prisma from '../config/prisma.js'
 import AppError from '../utils/AppError.js'
 import { serializeTrack } from '../utils/serializers.js'
-import { getUploadedFileUrl } from '../config/upload.js'
+import { deleteUploadedFileByUrl, getUploadedFileUrl } from '../config/upload.js'
 
 export async function index(req, res) {
     const page = Math.max(1, Number(req.query.page) || 1)
-    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 15))
+    const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 15))
     const search = (req.query.search || '').trim()
 
     const where = {
@@ -131,6 +131,13 @@ export async function update(req, res) {
         },
     })
 
+    if (audioFile && existing.audioUrl && existing.audioUrl !== audioUrl) {
+        await deleteUploadedFileByUrl(existing.audioUrl)
+    }
+    if (coverFile && existing.imageUrl && existing.imageUrl !== imageUrl) {
+        await deleteUploadedFileByUrl(existing.imageUrl)
+    }
+
     res.json({ track: serializeTrack(track) })
 }
 
@@ -145,10 +152,17 @@ export async function remove(req, res) {
         throw new AppError('Faixa não encontrada', 404)
     }
 
-    // Soft Delete: mantém o registro no MySQL com a data de exclusão
+    await deleteUploadedFileByUrl(existing.audioUrl)
+    await deleteUploadedFileByUrl(existing.imageUrl)
+
+    // Soft Delete: mantém o registro no MySQL com a data de exclusão e libera os arquivos físicos
     await prisma.track.update({
         where: { id },
-        data: { deletedAt: new Date() },
+        data: {
+            deletedAt: new Date(),
+            audioUrl: null,
+            imageUrl: null,
+        },
     })
 
     res.status(204).send()

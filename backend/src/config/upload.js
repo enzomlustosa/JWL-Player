@@ -61,3 +61,27 @@ export function getUploadedFileUrl(req, file) {
     const folder = file.mimetype.startsWith('audio/') ? 'tracks' : 'covers'
     return `${req.protocol}://${req.get('host')}/uploads/${folder}/${file.filename}`
 }
+
+export async function deleteUploadedFileByUrl(fileUrl) {
+    if (!fileUrl || typeof fileUrl !== 'string') return
+
+    const marker = '/uploads/'
+    const idx = fileUrl.indexOf(marker)
+    if (idx === -1) return
+
+    const relativePath = decodeURIComponent(fileUrl.slice(idx + marker.length)).split('?')[0]
+    if (!relativePath) return
+
+    const resolvedPath = path.resolve(uploadsRoot, relativePath)
+    if (!resolvedPath.startsWith(uploadsRoot + path.sep)) {
+        return
+    }
+
+    try {
+        await fs.promises.unlink(resolvedPath)
+    } catch (err) {
+        if (err.code !== 'ENOENT') {
+            console.error('Erro ao remover arquivo físico:', err.message)
+        }
+    }
+}

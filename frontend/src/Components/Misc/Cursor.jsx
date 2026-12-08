@@ -1,9 +1,11 @@
 
 import React from 'react'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 function Cursor() {
 
-    const [cursorScale, setCursorScale] = React.useState(12)
+    const [cursorScale] = React.useState(12)
+    const { currentSongData } = usePlayerContext()
 
     React.useEffect(() => {
         const cursor = document.querySelector('.jwl-custom-cursor')
@@ -26,9 +28,10 @@ function Cursor() {
                 width: `${2 * cursorScale * 0.25}rem`,
                 height: `${2 * cursorScale * 0.25}rem`,
                 marginLeft: `${-cursorScale * 0.25}rem`,
-                marginTop: `${-cursorScale * 0.25}rem`
+                marginTop: `${-cursorScale * 0.25}rem`,
+                backgroundColor: currentSongData?.accentColor || currentSongData?.bgColor
             }}
-        />
+            />
     )
 }
 

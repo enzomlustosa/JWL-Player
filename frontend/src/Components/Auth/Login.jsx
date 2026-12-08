@@ -1,14 +1,22 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 import { images } from '../../assets/js/assets'
+import { apiRequest } from '../../services/api'
+import ELSD from '../../scripts/ELSD'
+import { useUIContext } from '../Contexts/UI/UIContext'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 function Login() {
     const navigate = useNavigate()
+    const { setUserName } = useUIContext()
+    const { refreshLibrary } = usePlayerContext()
     const [email, setEmail] = React.useState('')
     const [password, setPassword] = React.useState('')
     const [error, setError] = React.useState('')
+    const [loading, setLoading] = React.useState(false)
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
         setError('')
 
@@ -17,9 +25,27 @@ function Login() {
             return
         }
 
-        // Temporário até conectarmos com o back-end
-        localStorage.setItem('token', 'dev-token')
-        navigate('/app')
+        setLoading(true)
+        try {
+            const data = await apiRequest('/auth/login', {
+                method: 'POST',
+                body: { email: email.trim(), password },
+            })
+
+            localStorage.setItem('token', data.token)
+            if (data.user?.name) {
+                ELSD.write('userName', data.user.name)
+                setUserName(data.user.name)
+            }
+            refreshLibrary()
+            toast.success(`Bem-vindo(a), ${data.user?.name || 'usuário'}!`)
+            navigate('/app')
+        } catch (err) {
+            setError(err.message || 'Erro ao fazer login.')
+            toast.error(err.message || 'E-mail ou senha incorretos.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -68,9 +94,10 @@ function Login() {
 
                     <button
                         type="submit"
-                        className="mt-2 w-full py-3 rounded-full bg-p_0 hover:bg-p_01 text-abw_1 font-bold cursor-pointer transition-colors"
+                        disabled={loading}
+                        className="mt-2 w-full py-3 rounded-full bg-p_0 hover:bg-p_01 disabled:opacity-60 text-abw_1 font-bold cursor-pointer transition-colors"
                     >
-                        Entrar
+                        {loading ? 'Entrando...' : 'Entrar'}
                     </button>
                 </form>
 
