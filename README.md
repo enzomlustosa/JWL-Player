@@ -13,7 +13,9 @@
   <p>
     <img src="https://img.shields.io/badge/Status-80%25%20%7C%20Em%20desenvolvimento-orange?style=for-the-badge" alt="Status: em desenvolvimento" />
     <img src="https://img.shields.io/badge/Vercel-Deploy%20%7C%20Em%20construção-black?style=for-the-badge&logo=vercel" alt="Deploy em construção" />
-    <a href="https://www.aihonestybadge.com" target="_blank" rel="noopener"><img src="https://www.aihonestybadge.com/badges/ai-assisted-small.svg" alt="AI Assisted" height="30"></a>
+        <a href="https://www.aihonestybadge.com/">
+      <img src="https://www.aihonestybadge.com/badges/ai-assisted.svg" alt="AI Assisted" height="28" />
+    </a>
   </p>
 
   <p>
