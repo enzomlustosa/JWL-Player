@@ -255,13 +255,38 @@
           "name": "GET /playlists",
           "request": {
             "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/playlists?page=1&limit=15&search="
+          }
+        },
+        {
+          "name": "GET /playlists/favorites (Meus Favoritos)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/playlists/favorites"
+          }
+        },
+        {
+          "name": "POST /playlists/favorites/toggle (Curtir / Descurtir)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/playlists/favorites/toggle"
           }
         },
         {
           "name": "GET /playlists/:id",
           "request": {
             "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/playlists/1"
           }
         },
@@ -275,9 +300,24 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Minhas Favoritas\",\n  \"description\": \"Playlist criada pela API\"\n}"
+              "raw": "{\n  \"name\": \"Playlist de Teste\",\n  \"description\": \"Playlist criada pela API\"\n}"
             },
             "url": "{{baseUrl}}/playlists"
+          }
+        },
+        {
+          "name": "PUT /playlists/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Playlist Atualizada\",\n  \"description\": \"Descrição atualizada\"\n}"
+            },
+            "url": "{{baseUrl}}/playlists/1"
           }
         },
         {

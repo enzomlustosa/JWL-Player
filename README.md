@@ -38,7 +38,7 @@
 
 ## ✦ Sobre o projeto
 
-O **JWL Player** começou como "**Fiecfy**". Um projeto desenvolvido como trabalho acadêmico para o curso Técnico em Informática para Internet da FIEC, com a proposta de criar um clone do aplicativo **Spotify**, Ao longo do desenvolvimento, o projeto passou por uma reformulação de escopo, e principalmente de identidade, sendo agora uma plataforma própria de biblioteca e reprodução musical chamada **JWL Player**.
+O **JWL Player** começou como "**Fiecfy**". Um projeto desenvolvido como trabalho acadêmico para o curso Técnico em Informática para Internet da FIEC, com a proposta de criar um clone do aplicativo **Spotify**. Ao longo do desenvolvimento, o projeto passou por uma reformulação de escopo, e principalmente de identidade, sendo agora uma plataforma própria de biblioteca e reprodução musical chamada **JWL Player**.
 
 A ideia central foi oferecer ao usuário maior controle sobre sua própria coleção musical, sem depender de um catálogo fechado ou das limitações dos serviços tradicionais de streaming. A plataforma permite cadastrar artistas, criar álbuns, enviar arquivos de áudio, personalizar capas e cores, organizar faixas em playlists e reproduzir músicas em um player integrado.
 
@@ -97,7 +97,7 @@ A interface foi construída individualmente pelo autor, com uma direção visual
 - Cadastro e login com autenticação JWT.
 - Rotas privadas no frontend.
 - Perfil com informações e preferências do usuário.
-- Configurações de interface.
+- Tela de configurações (em expansão).
 - Feedback visual com notificações.
 - Estados de carregamento e mensagens de erro.
 
