@@ -1,19 +1,19 @@
 import React from 'react'
-import { Volume1, Volume2, VolumeX } from 'lucide-react';
-import { usePlayerContext } from '../Contexts/Player/PlayerContext';
+import { Volume1, Volume2, VolumeX } from 'lucide-react'
+import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 
 function VolumeControls() {
-    const { setVolume } = usePlayerContext();
-    const [sliderValue, setSliderValue] = React.useState(50);
+    const { setVolume } = usePlayerContext()
+    const [sliderValue, setSliderValue] = React.useState(50)
     const [hovering, setHovering] = React.useState(false)
 
     const [storedvolume, setStoredvolume] = React.useState(50)
     const [muted, setMuted] = React.useState(false)
 
     const handleChange = (event) => {
-        setSliderValue(event.target.value);
+        setSliderValue(event.target.value)
         setVolume(Number(event.target.value))
-    };
+    }
 
     function muteUnmute() {
         if (muted) {

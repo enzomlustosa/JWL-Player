@@ -17,7 +17,7 @@ function Popup({ moreInfoPopup, setMoreInfoPopup }) {
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
     }
-  }, [moreInfoPopup, setMoreInfoPopup]);
+  }, [moreInfoPopup, setMoreInfoPopup])
 
   return (
     <div className={`absolute inset-0 w-screen bg-black/50

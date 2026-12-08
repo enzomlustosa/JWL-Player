@@ -19,11 +19,11 @@ function PlayerProgressBar() {
     const [hoveredPosition, setHoveringPosition] = React.useState(0)
     // const [playerProgress, setPlayerProgress] = React.useState(ELSD.read("lastProgress", "0"))
 
-    let fullProgressString = currentSongData?.duration || "1:40";    // let fullProgressString = "1:00"
+    let fullProgressString = currentSongData?.duration || "1:40"    // let fullProgressString = "1:00"
 
     const timeToSeconds = (time) => {
-        const [minutes, seconds] = time.split(":");
-        return Number(minutes) * 60 + Number(seconds);
+        const [minutes, seconds] = time.split(":")
+        return Number(minutes) * 60 + Number(seconds)
     }
 
     let fullProgress = timeToSeconds(fullProgressString)
@@ -46,18 +46,18 @@ function PlayerProgressBar() {
             setProgress(prevProgress => {
                 if (prevProgress > fullProgress) {
                     if (isLooping) {
-                        return 0;
+                        return 0
                     }
-                    return fullProgress;
+                    return fullProgress
                 }
                 if (prevProgress < fullProgress) {
                     return audioRef.current.currentTime
                 }
-            });
+            })
             ELSD.write("lastProgress", progress)
-        }, 300);
-        return () => clearInterval(interval);
-    }, [isPlaying, isLooping, setProgress, currentSongData, fullProgress, currentSongIndex, audioRef, progress]);
+        }, 300)
+        return () => clearInterval(interval)
+    }, [isPlaying, isLooping, setProgress, currentSongData, fullProgress, currentSongIndex, audioRef, progress])
 
     // React.useEffect(() => {
     //     setPlayerProgress(audioRef.current.currentTime)

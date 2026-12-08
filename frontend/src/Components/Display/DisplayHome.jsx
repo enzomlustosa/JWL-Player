@@ -4,9 +4,9 @@ import DisplayTemplate from './DisplayTemplate'
 import { useUIContext } from '../Contexts/UI/UIContext'
 
 function getTimeOfDay(hour = new Date().getHours()) {
-  if (hour >= 18 || hour < 6) return "Boa noite";
-  if (hour < 12) return "Bom dia";
-  return "Boa tarde";
+  if (hour >= 18 || hour < 6) return "Boa noite"
+  if (hour < 12) return "Bom dia"
+  return "Boa tarde"
 }
 
 function DisplayHome() {

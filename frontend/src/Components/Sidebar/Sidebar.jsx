@@ -20,10 +20,10 @@ function Sidebar({ moreInfoPopup, setMoreInfoPopup }) {
   const [collapsed, setCollapsed] = React.useState(false)
   const [searching, setSearching] = React.useState(false)
 
-  let searchInputRef = React.useRef(null);
+  let searchInputRef = React.useRef(null)
 
   function isFirefox() {
-    return navigator.userAgent.toLowerCase().includes('firefox');
+    return navigator.userAgent.toLowerCase().includes('firefox')
   }
 
   function focusOn() {
@@ -40,7 +40,7 @@ function Sidebar({ moreInfoPopup, setMoreInfoPopup }) {
     }
     if (searchInputRef.current) {
       setSearching(true)
-      searchInputRef.current.focus();
+      searchInputRef.current.focus()
     }
   };
 

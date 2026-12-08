@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { useUIContext } from '../Contexts/UI/UIContext';
+import { useUIContext } from '../Contexts/UI/UIContext'
 
 function CreatePlaylistButton({ collapsed, hovering }) {
   const { showAddContent, setShowAddContent } = useUIContext()

@@ -80,8 +80,13 @@ function Landing() {
   const [artistName, setArtistName] = React.useState('Artista')
   const [editingArtistName, setEditingArtistName] = React.useState(false)
 
-  // eslint-disable-next-line no-unused-vars
-  const [LoggedIn, setLoggedIn] = React.useState(false)
+  const [LoggedIn, setLoggedIn] = React.useState(() => Boolean(localStorage.getItem('token')))
+
+  React.useEffect(() => {
+    const syncAuth = () => setLoggedIn(Boolean(localStorage.getItem('token')))
+    window.addEventListener('storage', syncAuth)
+    return () => window.removeEventListener('storage', syncAuth)
+  }, [])
 
   const audioRef = React.useRef(null)
   const audioUrlRef = React.useRef('')

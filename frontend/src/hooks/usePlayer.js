@@ -26,29 +26,29 @@ const usePlayer = () => {
     // Spinning Icon
     React.useEffect(() => {
 
-        let i = 0;
-        let timeout;
-        const favicon = document.querySelector("link[rel='icon']");
+        let i = 0
+        let timeout
+        const favicon = document.querySelector("link[rel='icon']")
         if (!isPlaying) {
-            favicon.href = spinningIconFrames[i];
-            return;
+            favicon.href = spinningIconFrames[i]
+            return
         }
 
         function contar() {
-            favicon.href = spinningIconFrames[i];
-            i++;
+            favicon.href = spinningIconFrames[i]
+            i++
             if (i >= spinningIconFrames.length) {
-                i = 0;
+                i = 0
             }
-            timeout = setTimeout(contar, 70);
+            timeout = setTimeout(contar, 70)
         }
 
-        contar();
+        contar()
         return () => {
-            clearTimeout(timeout);
-        };
+            clearTimeout(timeout)
+        }
 
-    }, [isPlaying]);
+    }, [isPlaying])
 
     React.useEffect(() => {
         const audio = audioRef.current

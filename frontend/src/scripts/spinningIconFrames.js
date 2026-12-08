@@ -61,6 +61,6 @@ const spinningIconFrames = [ //60 Frames
     "src/assets/images/FramesSpinningIcon/frame_59_delay-0.02s.png", //59 odd
     "src/assets/images/FramesSpinningIcon/frame_60_delay-0.02s.png", //60
 
-];
+]
 
-export default spinningIconFrames;
+export default spinningIconFrames
