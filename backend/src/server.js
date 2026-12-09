@@ -1,4 +1,5 @@
 import 'dotenv/config'
+import fs from 'fs'
 import path from 'path'
 import express from 'express'
 import cors from 'cors'
@@ -29,8 +30,13 @@ app.use(cors({
         return callback(new Error(`Origem não permitida pelo CORS: ${origin}`))
     },
 }))
+const uploadsDir = process.env.UPLOADS_DIR
+    ? path.resolve(process.env.UPLOADS_DIR)
+    : path.resolve(import.meta.dirname, '../uploads')
+fs.mkdirSync(uploadsDir, { recursive: true })
+
 app.use(express.json())
-app.use('/uploads', express.static(path.resolve(import.meta.dirname, '../uploads')))
+app.use('/uploads', express.static(uploadsDir))
 
 app.get('/health', (req, res) => {
     res.json({ ok: true, message: 'JWL API rodando!' })

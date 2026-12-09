@@ -3,7 +3,9 @@ import path from 'path'
 import multer from 'multer'
 import AppError from '../utils/AppError.js'
 
-const uploadsRoot = path.resolve(import.meta.dirname, '../../uploads')
+const uploadsRoot = process.env.UPLOADS_DIR
+    ? path.resolve(process.env.UPLOADS_DIR)
+    : path.resolve(import.meta.dirname, '../../uploads')
 const coversDir = path.join(uploadsRoot, 'covers')
 const tracksDir = path.join(uploadsRoot, 'tracks')
 
