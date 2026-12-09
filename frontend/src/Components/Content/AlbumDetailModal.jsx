@@ -366,14 +366,14 @@ function AlbumDetailContent({ album, onClose }) {
                                             type="color"
                                             value={accentColor}
                                             onChange={(e) => setAccentColor(e.target.value)}
-                                            className="h-9 w-12 cursor-pointer rounded border glass-bg_03 bg-transparent p-0.5"
+                                            className="h-9 w-12 cursor-pointer rounded border border-bg_03 bg-transparent p-0.5"
                                         />
                                         <input
                                             type="text"
                                             value={accentColor}
                                             onChange={(e) => setAccentColor(e.target.value)}
                                             placeholder="#5C0225"
-                                            className="w-28 rounded-lg border glass-bg_03 bg-bg_01/80 px-3 py-1.5 text-sm text-abw_1 focus:glass-p_0 focus:outline-none"
+                                            className="w-28 rounded-lg border border-bg_03 bg-bg_01/80 px-3 py-1.5 text-sm text-abw_1 focus:glass-p_0 focus:outline-none"
                                         />
                                     </div>
                                 </div>

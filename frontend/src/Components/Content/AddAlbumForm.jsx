@@ -201,7 +201,7 @@ function AddAlbumForm({ onClose }) {
                             value={accentColor}
                             onChange={(e) => setAccentColor(e.target.value)}
                             disabled={submitting}
-                            className="h-9 w-12 cursor-pointer rounded glass glass-bg_03 bg-transparent p-0.5"
+                            className="h-9 w-12 cursor-pointer rounded border border-bg_03 bg-transparent p-0.5"
                         />
                         <input
                             type="text"

@@ -139,7 +139,7 @@ function AddArtistForm({ onClose }) {
                         <div className="flex items-center gap-2">
                             <label
                                 htmlFor="artist-accent-picker"
-                                className="relative size-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border glass-bg_03"
+                                className="relative size-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-bg_03"
                                 style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(accentColor) ? accentColor : '#5C0225' }}
                                 title="Abrir seletor de cores"
                             >
