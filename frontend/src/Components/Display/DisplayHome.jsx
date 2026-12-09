@@ -24,6 +24,7 @@ function DisplayHome() {
         setEditingTrackId,
     } = useUIContext()
     const [confirmDeleteTrackId, setConfirmDeleteTrackId] = React.useState(null)
+    const [refreshingLibrary, setRefreshingLibrary] = React.useState(false)
 
     const {
         currentUser,
@@ -35,6 +36,7 @@ function DisplayHome() {
         libraryTrackIds = [],
         toggleLibraryTrack,
         loadingLibrary,
+        hasLoadedLibrary,
         libraryError,
         refreshLibrary,
         playQueue,
@@ -53,6 +55,16 @@ function DisplayHome() {
         }
     }
 
+    async function handleRefreshLibrary() {
+        if (refreshingLibrary || !refreshLibrary) return
+        setRefreshingLibrary(true)
+        try {
+            await refreshLibrary()
+        } finally {
+            setRefreshingLibrary(false)
+        }
+    }
+
     const standaloneSongs = songs.filter((song) => !song.albumId && !song.album_id)
     const isLibraryEmpty =
         standaloneSongs.length === 0 && albums.length === 0 && playlists.length === 0
@@ -68,14 +80,14 @@ function DisplayHome() {
                     <WifiOff className="size-10 text-p_0" />
                     <h2 className="text-xl font-bold text-white">Servidor indisponível</h2>
                     <p className="text-sm text-fg_03">{libraryError}</p>
-                    <GlowButton onClick={refreshLibrary}>
+                    <GlowButton onClick={handleRefreshLibrary}>
                         <RefreshCw className="size-4" />
                         Tentar novamente
                     </GlowButton>
                 </div>
             )}
 
-            {loadingLibrary ? (
+            {loadingLibrary && !hasLoadedLibrary ? (
                 <div className="space-y-8">
                     <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
                         {[...Array(8)].map((_, i) => (
@@ -121,7 +133,19 @@ function DisplayHome() {
                         <>
                             {standaloneSongs.length > 0 && (
                                 <>
-                                    <h2 className="text-2xl font-bold mb-4">Faixas únicas</h2>
+                                    <div className="mb-4 flex items-center gap-3">
+                                        <h2 className="text-2xl font-bold">Faixas únicas</h2>
+                                        <button
+                                            type="button"
+                                            onClick={handleRefreshLibrary}
+                                            disabled={refreshingLibrary || loadingLibrary}
+                                            aria-label="Atualizar faixas únicas"
+                                            title="Atualizar biblioteca"
+                                            className="cursor-pointer rounded-full p-2 text-fg_03 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-wait disabled:opacity-60"
+                                        >
+                                            <RefreshCw className={`size-4 ${refreshingLibrary ? 'animate-spin' : ''}`} />
+                                        </button>
+                                    </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
                                         {standaloneSongs.map((song, index) => {
                                             const isLiked = likedTrackIds.includes(song.id)
@@ -249,7 +273,19 @@ function DisplayHome() {
 
                             {albums.length > 0 && (
                                 <>
-                                    <h2 className="text-2xl font-bold mb-4">Álbuns</h2>
+                                    <div className="mb-4 flex items-center gap-3">
+                                        <h2 className="text-2xl font-bold">Álbuns</h2>
+                                        <button
+                                            type="button"
+                                            onClick={handleRefreshLibrary}
+                                            disabled={refreshingLibrary || loadingLibrary}
+                                            aria-label="Atualizar álbuns"
+                                            title="Atualizar biblioteca"
+                                            className="cursor-pointer rounded-full p-2 text-fg_03 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-wait disabled:opacity-60"
+                                        >
+                                            <RefreshCw className={`size-4 ${refreshingLibrary ? 'animate-spin' : ''}`} />
+                                        </button>
+                                    </div>
                                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
                                         {albums.map((album) => (
                                             <div
@@ -301,7 +337,19 @@ function DisplayHome() {
 
                             {playlists.length > 0 && (
                                 <>
-                                    <h2 className="text-2xl font-bold mb-4">Playlists</h2>
+                                    <div className="mb-4 flex items-center gap-3">
+                                        <h2 className="text-2xl font-bold">Playlists</h2>
+                                        <button
+                                            type="button"
+                                            onClick={handleRefreshLibrary}
+                                            disabled={refreshingLibrary || loadingLibrary}
+                                            aria-label="Atualizar playlists"
+                                            title="Atualizar biblioteca"
+                                            className="cursor-pointer rounded-full p-2 text-fg_03 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-wait disabled:opacity-60"
+                                        >
+                                            <RefreshCw className={`size-4 ${refreshingLibrary ? 'animate-spin' : ''}`} />
+                                        </button>
+                                    </div>
                                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
                                         {playlists.map((playlist) => (
                                             <div
