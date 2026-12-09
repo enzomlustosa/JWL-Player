@@ -248,7 +248,7 @@ function AlbumDetailContent({ album, onClose }) {
                                             <p className="truncate text-sm font-bold text-white">{track.name}</p>
                                             <p className="truncate text-xs text-fg_03">{track.desc}</p>
                                         </div>
-                                        <span className="text-xs text-fg_03">
+                                        <span className="w-12 shrink-0 text-right text-xs tabular-nums text-fg_03">
                                             {track.durationFormatted || formatDuration(track.duration)}
                                         </span>
                                         <AddTrackToPlaylistButton trackId={track.id} />

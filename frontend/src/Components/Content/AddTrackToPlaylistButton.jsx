@@ -1,5 +1,5 @@
 import React from 'react'
-import { Plus } from 'lucide-react'
+import { CirclePlus } from 'lucide-react'
 import { toast } from 'sonner'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 import { apiRequest } from '../../services/api'
@@ -39,9 +39,9 @@ function AddTrackToPlaylistButton({ trackId, className = '' }) {
                 aria-label="Adicionar a uma playlist"
                 aria-expanded={open}
                 onClick={() => setOpen((value) => !value)}
-                className={`cursor-pointer rounded-full p-1 text-fg_03 transition-colors hover:bg-white/10 hover:text-p_0 ${className}`}
+                className={`inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-fg_03 transition-colors hover:bg-white/10 hover:text-p_0 ${className}`}
             >
-                <Plus className="size-4" />
+                <CirclePlus className="size-5" />
             </button>
             {open && (
                 <div className="absolute bottom-full right-0 z-50 mb-2 max-h-56 min-w-52 overflow-y-auto rounded-lg border border-p_0/40 bg-[#16050d] p-1 shadow-xl">
