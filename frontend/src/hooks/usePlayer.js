@@ -10,7 +10,7 @@ function normalizeTrack(track, fallbackCover = '', fallbackColor = '#5C0225') {
     return {
         ...track,
         file: track.audioUrl || track.file || '',
-        image: track.imageUrl || track.album?.imageUrl || fallbackCover || '',
+        image: track.image || track.imageUrl || track.album?.imageUrl || fallbackCover || '',
         artist: artistNames,
         desc: artistNames,
         album_id: track.albumId ?? track.album_id ?? null,

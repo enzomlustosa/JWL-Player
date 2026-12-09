@@ -28,6 +28,11 @@ function FancyVisualizer() {
     const currentAlbum = matchedAlbum || {
         bgColor: currentSongData?.bgColor || '#FF0666',
     }
+    const coverImage = currentSongData?.image
+        || currentSongData?.album?.imageUrl
+        || matchedAlbum?.image
+        || matchedAlbum?.imageUrl
+        || images.placeholder
 
     const audioContextRef = React.useRef(null)
     const analyserRef = React.useRef(null)
@@ -366,7 +371,7 @@ function FancyVisualizer() {
                                         toggleFullscreen()
                                     }}
                                     className={`flex flex-row justify-center shrink-0 brightness-110 relative z-20 items-center w-160 h-160 rounded-lg ${isVinylOut ? 'cursor-none left-[10%]' : 'cursor-pointer left-[25%]'} transition-[left] duration-300`}
-                                    src={currentSongData?.image || images.placeholder}
+                                    src={coverImage}
                                     alt="Capa do álbum"
                                 />
                                 <div>
