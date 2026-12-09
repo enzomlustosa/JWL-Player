@@ -92,13 +92,14 @@ A interface foi construída pelo autor com foco em tema escuro, alto contraste, 
 - **Playlists:** criação, edição de nome/descrição/capa, adição e remoção de faixas (relação N:M) e reprodução direta do início.
 - **Meus Favoritos:** playlist fixa e inapagável por usuário, sincronizada em tempo real com os botões de curtir (❤️) em todo o app.
 - **Sua Biblioteca:** barra lateral filtrada pelo conteúdo do usuário logado, com busca rápida.
+- **Conteúdo público compartilhado:** faixas, álbuns e playlists enviados como públicos aparecem na biblioteca de todos os usuários; conteúdos privados ficam visíveis somente para quem os criou.
 - **Limpeza de armazenamento:** exclusão lógica (`deletedAt`) em faixas e remoção automática de arquivos físicos antigos/excluídos no servidor.
 
 ### Player e experiência
 - **Player contínuo:** `<audio>` controlado via Context API + `useRef`, mantendo a música tocando ao navegar entre rotas (ex.: `/app` ↔ `/settings`).
 - **Persistência local:** restaura a última faixa, fila, volume e segundo exato salvo no `localStorage` ao reabrir a aplicação.
 - **Controles completos:** play/pause, avançar/voltar, barra de progresso interativa com tooltip de tempo, volume/mute, aleatório e repetição.
-- **FancyVisualizer:** visualizador em tela cheia com disco de vinil animado e reatividade via Web Audio API baseada na cor de destaque da faixa/álbum.
+- **FancyVisualizer:** visualizador em tela cheia com disco de vinil animado e reatividade ao áudio via Web Audio API, com cores de destaque da faixa ou do álbum.
 
 ### Conta e segurança
 - Cadastro e login com **JWT Bearer** e senhas criptografadas com **bcrypt**.
