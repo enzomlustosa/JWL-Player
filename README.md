@@ -1,12 +1,13 @@
 <div align="center">
   <img src="frontend/src/assets/images/Logo/jwl_logo.png" alt="JWL Player" width="360" />
 
-  <h1>JWL Player</h1>
-  <p><strong>Sua música. Sua biblioteca. Do seu jeito.</strong></p>
+  <h1>Projeto Fiecfy: JWL Player</h1>
+  <p><strong>Crie, publique e compartilhe música.</strong></p>
 
   <p>
-    Evolução do projeto acadêmico <strong>FIECFY</strong> — uma plataforma full-stack de biblioteca musical pessoal
-    com player próprio, upload de faixas e capas, gerenciamento de artistas, álbuns, playlists e favoritos por usuário.
+    Evolução do projeto acadêmico <strong>FIECFY</strong> — uma plataforma musical colaborativa onde cada usuário pode
+    criar seu catálogo, publicar faixas, álbuns e playlists para a comunidade ou manter seus conteúdos privados.
+    Reúne uploads de áudio e capas, gerenciamento de artistas, playlists pessoais e um player com visualizador reativo.
   </p>
 
   <p>
@@ -54,9 +55,9 @@
 
 ## ✦ Sobre o projeto
 
-O **JWL Player** começou como **"Fiecfy"**, desenvolvido como projeto final das disciplinas de Desenvolvimento Web (Front-end e Back-end) no curso Técnico em Informática para Internet da FIEC, inicialmente inspirado no **Spotify**. Ao longo do desenvolvimento, o projeto ganhou escopo e identidade próprios, tornando-se uma plataforma pessoal de biblioteca e reprodução musical.
+O **Projeto Fiecfy: JWL Player** começou só como **"Fiecfy"**, desenvolvido como projeto final das disciplinas de Linguagem Programação III e IV (Front-end e Back-end) no curso Técnico em Informática para Internet da FIEC, inicialmente inspirado no **Spotify**. Ao longo do desenvolvimento, ganhou identidade própria e se tornou uma plataforma onde criação e descoberta musical acontecem lado a lado.
 
-A ideia central é dar ao usuário controle real sobre sua coleção musical, sem depender de um catálogo fechado: cadastrar artistas, montar álbuns, enviar arquivos de áudio e capas personalizadas, definir cores de destaque por faixa/álbum, organizar playlists e ouvir tudo em um player contínuo com visualizador reativo ao áudio.
+No JWL, cada pessoa pode cadastrar artistas, enviar faixas e montar álbuns com áudio, capas e cores personalizadas. Esses conteúdos podem ser publicados para que todos os usuários os encontrem e ouçam, ou mantidos privados. Playlists ajudam cada usuário a organizar sua própria seleção, inclusive com músicas públicas da comunidade. O player mantém a reprodução contínua e inclui um visualizador que reage ao áudio.
 
 ---
 
@@ -89,10 +90,10 @@ A interface foi construída pelo autor com foco em tema escuro, alto contraste, 
 - **Artistas:** cadastro, edição e exclusão de artistas com foto e cor de destaque.
 - **Álbuns:** criação de álbuns com múltiplas faixas, capa, cor de destaque e exclusão com confirmação e limpeza automática das faixas/arquivos.
 - **Faixas únicas:** upload de áudio e capa com leitura automática de duração, além de edição completa (nome, capa, áudio, artistas e `accentColor`).
-- **Playlists:** criação, edição de nome/descrição/capa, adição e remoção de faixas (relação N:M) e reprodução direta do início.
+- **Playlists:** cada usuário cria e edita suas próprias playlists, adiciona músicas públicas da comunidade ou suas faixas e controla se a playlist será pública ou privada.
 - **Meus Favoritos:** playlist fixa e inapagável por usuário, sincronizada em tempo real com os botões de curtir (❤️) em todo o app.
-- **Sua Biblioteca:** barra lateral filtrada pelo conteúdo do usuário logado, com busca rápida.
-- **Conteúdo público compartilhado:** faixas, álbuns e playlists enviados como públicos aparecem na biblioteca de todos os usuários; conteúdos privados ficam visíveis somente para quem os criou.
+- **Descoberta e compartilhamento:** faixas, álbuns e playlists públicos aparecem para todos os usuários; conteúdos privados ficam visíveis somente para quem os criou.
+- **Sua Biblioteca:** acesso rápido ao conteúdo próprio e às playlists do usuário, com busca para encontrar e organizar música.
 - **Limpeza de armazenamento:** exclusão lógica (`deletedAt`) em faixas e remoção automática de arquivos físicos antigos/excluídos no servidor.
 
 ### Player e experiência
