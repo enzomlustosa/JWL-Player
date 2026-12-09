@@ -37,7 +37,7 @@ function ProgressTipPopUp({ progressValue, show, fullProgress }) {
     }, [show,fullProgress,progressValue])
     return (
         <div
-            className={`bg-bg_02 absolute p-2 rounded-lg ${show ? "visible" : "hidden"}`}
+            className={`glass-p_0 bg-black/90 absolute p-2 rounded-lg ${show ? "visible" : "hidden"}`}
             style={{
                 left: mousePosition.x - 20,
                 top: "10%"

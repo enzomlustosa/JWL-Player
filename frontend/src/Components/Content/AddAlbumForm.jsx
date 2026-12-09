@@ -123,7 +123,7 @@ function AddAlbumForm({ onClose }) {
             <div className="flex flex-col gap-5 md:flex-row">
                 <label
                     htmlFor="album-cover"
-                    className="group relative flex aspect-square w-36 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg border border-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-44 md:self-start"
+                    className="group relative flex aspect-square w-36 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg glass glass-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-44 md:self-start"
                 >
                     {coverPreview ? (
                         <img src={coverPreview} alt="Prévia da capa" className="h-full w-full object-cover" />
@@ -155,7 +155,7 @@ function AddAlbumForm({ onClose }) {
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="Insira o nome do álbum"
-                            className="w-full rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
+                            className="w-full rounded-lg glass glass-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 placeholder:text-fg_02 focus:glass-p_0 focus:outline-none transition-colors"
                         />
                     </div>
 
@@ -182,7 +182,7 @@ function AddAlbumForm({ onClose }) {
                                 type="number"
                                 value={releaseYear}
                                 onChange={(e) => setReleaseYear(e.target.value)}
-                                className="w-full rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
+                                className="w-full rounded-lg glass glass-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 placeholder:text-fg_02 focus:glass-p_0 focus:outline-none transition-colors"
                             />
                         </div>
                     </div>
@@ -201,7 +201,7 @@ function AddAlbumForm({ onClose }) {
                             value={accentColor}
                             onChange={(e) => setAccentColor(e.target.value)}
                             disabled={submitting}
-                            className="h-9 w-12 cursor-pointer rounded border border-bg_03 bg-transparent p-0.5"
+                            className="h-9 w-12 cursor-pointer rounded glass glass-bg_03 bg-transparent p-0.5"
                         />
                         <input
                             type="text"
@@ -209,7 +209,7 @@ function AddAlbumForm({ onClose }) {
                             onChange={(e) => setAccentColor(e.target.value)}
                             disabled={submitting}
                             aria-label="Código hexadecimal da cor de destaque"
-                            className="w-28 rounded-lg border border-bg_03 bg-bg_01/80 px-3 py-1.5 text-sm text-abw_1 focus:border-p_0 focus:outline-none"
+                            className="w-28 rounded-lg glass glass-bg_03 bg-bg_01/80 px-3 py-1.5 text-sm text-abw_1 focus:glass-p_0 focus:outline-none"
                         />
                     </div>
                 </div>
@@ -228,7 +228,7 @@ function AddAlbumForm({ onClose }) {
             <div className="flex flex-col gap-2">
                 <label
                     htmlFor="album-tracks"
-                    className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-p_0/50 bg-bg_01/80 px-4 py-2.5 text-sm font-semibold text-abw_1 transition-colors hover:border-p_0 hover:bg-p_0/10"
+                    className="flex cursor-pointer items-center justify-center gap-2 rounded-lg glass glass-dashed glass-p_0/50 bg-bg_01/80 px-4 py-2.5 text-sm font-semibold text-abw_1 transition-colors hover:glass-p_0 hover:bg-p_0/10"
                 >
                     <AudioLines className="size-5 text-p_0" />
                     <span>Selecionar faixas do álbum (vários áudios)</span>
@@ -247,7 +247,7 @@ function AddAlbumForm({ onClose }) {
                         {tracks.map((track, index) => (
                             <div
                                 key={track.id}
-                                className="flex items-center gap-2 rounded-lg border border-bg_03 bg-bg_01/70 px-3 py-1.5"
+                                className="flex items-center gap-2 rounded-lg glass glass-bg_03 bg-bg_01/70 px-3 py-1.5"
                             >
                                 <span className="w-6 text-xs font-bold text-fg_03">{index + 1}.</span>
                                 <input

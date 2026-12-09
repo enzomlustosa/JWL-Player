@@ -19,7 +19,7 @@ function UserAttribution({ user, fallbackName = 'Usuário' }) {
                 Por {user.name || fallbackName}
             </button>
             {isOpen && (
-                <span className="absolute bottom-full left-0 z-50 mb-2 block w-64 rounded-xl border border-p_0/40 bg-bg_01 p-4 text-left text-abw_1 shadow-2xl">
+                <span className="absolute bottom-full left-0 z-50 mb-2 block w-64 rounded-xl border glass-p_0/40 bg-bg_01 p-4 text-left text-abw_1 shadow-2xl">
                     <span className="mb-2 flex items-center gap-2 font-bold text-white">
                         <UserRound className="size-4 text-p_0" />
                         {user.name || fallbackName}

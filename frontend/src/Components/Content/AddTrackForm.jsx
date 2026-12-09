@@ -109,7 +109,7 @@ function AddTrackForm({ onClose }) {
         <form onSubmit={handleSubmit} className="flex w-full flex-col gap-6 p-4 md:flex-row md:p-6">
             <label
                 htmlFor="track-cover"
-                className="group relative flex aspect-square w-44 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg border border-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-52 md:self-start"
+                className="group relative flex aspect-square w-44 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg glass glass-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-52 md:self-start"
             >
                 {coverPreview ? (
                     <img src={coverPreview} alt="Prévia da capa" className="h-full w-full object-cover" />
@@ -134,7 +134,7 @@ function AddTrackForm({ onClose }) {
                 <div className="flex flex-col gap-3">
                     <label
                         htmlFor="track-audio"
-                        className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-p_0/50 bg-bg_01/80 px-4 py-3 text-abw_1 transition-colors hover:border-p_0 hover:bg-p_0/10"
+                        className="flex cursor-pointer items-center gap-3 rounded-lg glass glass-dashed glass-p_0/50 bg-bg_01/80 px-4 py-3 text-abw_1 transition-colors hover:glass-p_0 hover:bg-p_0/10"
                     >
                         <AudioLines className="size-6 shrink-0 text-p_0" />
                         <span className="truncate text-sm font-medium text-abw_1">
@@ -159,7 +159,7 @@ function AddTrackForm({ onClose }) {
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="Insira o nome da faixa"
-                            className="w-full rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2.5 text-abw_1 placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
+                            className="w-full rounded-lg glass glass-bg_03 bg-bg_01/80 px-4 py-2.5 text-abw_1 placeholder:text-fg_02 focus:glass-p_0 focus:outline-none transition-colors"
                         />
                     </div>
 
@@ -183,7 +183,7 @@ function AddTrackForm({ onClose }) {
                         <div className="flex items-center gap-2">
                             <label
                                 htmlFor="track-accent-picker"
-                                className="relative size-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-bg_03"
+                                className="relative size-11 shrink-0 cursor-pointer overflow-hidden rounded-lg glass glass-bg_03"
                                 style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(accentColor) ? accentColor : '#FF0666' }}
                                 title="Abrir seletor de cores"
                             >
@@ -207,7 +207,7 @@ function AddTrackForm({ onClose }) {
                                 placeholder="#FF0666"
                                 maxLength={7}
                                 spellCheck="false"
-                                className="min-w-0 flex-1 rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2.5 font-mono text-abw_1 uppercase placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
+                                className="min-w-0 flex-1 rounded-lg glass glass-bg_03 bg-bg_01/80 px-4 py-2.5 font-mono text-abw_1 uppercase placeholder:text-fg_02 focus:glass-p_0 focus:outline-none transition-colors"
                             />
                         </div>
                     </div>

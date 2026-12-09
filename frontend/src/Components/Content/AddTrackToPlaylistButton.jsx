@@ -44,7 +44,7 @@ function AddTrackToPlaylistButton({ trackId, className = '' }) {
                 <CirclePlus className="size-5" />
             </button>
             {open && (
-                <div className="absolute bottom-full right-0 z-50 mb-2 max-h-56 min-w-52 overflow-y-auto rounded-lg border border-p_0/40 bg-[#16050d] p-1 shadow-xl">
+                <div className="absolute bottom-full right-0 z-50 mb-2 max-h-56 min-w-52 overflow-y-auto rounded-lg border glass-p_0/40 bg-[#16050d] p-1 shadow-xl">
                     {ownPlaylists.length === 0 ? (
                         <p className="px-3 py-2 text-xs text-fg_03">Você ainda não tem playlists.</p>
                     ) : ownPlaylists.map((playlist) => (

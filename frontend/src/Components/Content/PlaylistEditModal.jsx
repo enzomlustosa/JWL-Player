@@ -135,7 +135,7 @@ function PlaylistEditContent({ playlist, onClose }) {
             >
                 <div
                     onClick={(e) => e.stopPropagation()}
-                    className="barlow animate-fade-in flex w-full max-w-3xl max-h-[88vh] flex-col gap-5 overflow-y-auto rounded-xl border-2 border-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
+                    className="barlow animate-fade-in flex w-full max-w-3xl max-h-[88vh] flex-col gap-5 overflow-y-auto rounded-xl glass-2 glass-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
                 >
                     <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-4 min-w-0">
@@ -219,7 +219,7 @@ function PlaylistEditContent({ playlist, onClose }) {
                             <h2 className="text-sm font-bold uppercase tracking-wide text-fg_03">
                                 Curtir músicas
                             </h2>
-                            <div className="flex items-center gap-2 rounded-lg border border-bg_03 bg-bg_01/80 px-3 py-1.5">
+                            <div className="flex items-center gap-2 rounded-lg border glass-bg_03 bg-bg_01/80 px-3 py-1.5">
                                 <Search className="size-4 text-fg_03" />
                                 <input
                                     type="text"
@@ -281,7 +281,7 @@ function PlaylistEditContent({ playlist, onClose }) {
             >
                 <div
                     onClick={(e) => e.stopPropagation()}
-                    className="barlow animate-fade-in flex w-full max-w-2xl max-h-[85vh] flex-col gap-5 overflow-hidden rounded-xl border-2 border-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
+                    className="barlow animate-fade-in flex w-full max-w-2xl max-h-[85vh] flex-col gap-5 overflow-hidden rounded-xl glass-2 glass-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
                 >
                     <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-4 min-w-0">
@@ -375,7 +375,7 @@ function PlaylistEditContent({ playlist, onClose }) {
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="barlow animate-fade-in flex w-full max-w-3xl max-h-[88vh] flex-col gap-5 overflow-y-auto rounded-xl border-2 border-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
+                className="barlow animate-fade-in flex w-full max-w-3xl max-h-[88vh] flex-col gap-5 overflow-y-auto rounded-xl glass-2 glass-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
             >
                 <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -398,7 +398,7 @@ function PlaylistEditContent({ playlist, onClose }) {
                 <form onSubmit={handleSave} className="flex flex-col gap-5 md:flex-row">
                     <label
                         htmlFor="edit-playlist-cover"
-                        className="group relative flex aspect-square w-36 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg border border-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-40 md:self-start"
+                        className="group relative flex aspect-square w-36 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg border glass-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-40 md:self-start"
                     >
                         {coverPreview ? (
                             <img src={coverPreview} alt="Capa da playlist" className="h-full w-full object-cover" />
@@ -429,7 +429,7 @@ function PlaylistEditContent({ playlist, onClose }) {
                                 type="text"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="w-full rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 focus:border-p_0 focus:outline-none"
+                                className="w-full rounded-lg border glass-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 focus:glass-p_0 focus:outline-none"
                             />
                         </div>
 
@@ -442,7 +442,7 @@ function PlaylistEditContent({ playlist, onClose }) {
                                 rows={2}
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
-                                className="w-full resize-none rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 focus:border-p_0 focus:outline-none"
+                                className="w-full resize-none rounded-lg border glass-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 focus:glass-p_0 focus:outline-none"
                             />
                         </div>
 
@@ -456,14 +456,14 @@ function PlaylistEditContent({ playlist, onClose }) {
                         </div>
 
                         {confirmDelete ? (
-                            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-p_0/60 bg-p_03/30 px-3 py-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border glass-p_0/60 bg-p_03/30 px-3 py-2">
                                 <span className="text-xs font-bold text-white">Tem certeza que deseja excluir esta playlist?</span>
                                 <div className="flex items-center gap-2">
                                     <button
                                         type="button"
                                         disabled={saving}
                                         onClick={() => setConfirmDelete(false)}
-                                        className="cursor-pointer rounded-full border border-bg_03 px-3 py-1 text-xs font-bold text-fg_03 hover:text-white"
+                                        className="cursor-pointer rounded-full border glass-bg_03 px-3 py-1 text-xs font-bold text-fg_03 hover:text-white"
                                     >
                                         Cancelar
                                     </button>
@@ -483,7 +483,7 @@ function PlaylistEditContent({ playlist, onClose }) {
                                     type="button"
                                     disabled={saving}
                                     onClick={() => setConfirmDelete(true)}
-                                    className="cursor-pointer rounded-full border border-p_0/50 px-4 py-2 text-sm font-bold text-p_0 transition-colors hover:bg-p_0/15 disabled:opacity-60"
+                                    className="cursor-pointer rounded-full border glass-p_0/50 px-4 py-2 text-sm font-bold text-p_0 transition-colors hover:bg-p_0/15 disabled:opacity-60"
                                 >
                                     Excluir playlist
                                 </button>
@@ -564,7 +564,7 @@ function PlaylistEditContent({ playlist, onClose }) {
                         <h2 className="text-sm font-bold uppercase tracking-wide text-fg_03">
                             Adicionar faixas
                         </h2>
-                        <div className="flex items-center gap-2 rounded-lg border border-bg_03 bg-bg_01/80 px-3 py-1.5">
+                        <div className="flex items-center gap-2 rounded-lg border glass-bg_03 bg-bg_01/80 px-3 py-1.5">
                             <Search className="size-4 text-fg_03" />
                             <input
                                 type="text"

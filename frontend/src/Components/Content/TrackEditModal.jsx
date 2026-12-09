@@ -139,11 +139,11 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
             >
                 <div
                     onClick={(e) => e.stopPropagation()}
-                    className="relative flex w-full max-w-lg flex-col gap-5 rounded-xl bg-glass-black border border-p_01/40 p-6 shadow-2xl"
+                    className="relative flex w-full max-w-lg flex-col gap-5 rounded-xl bg-glass-black border glass-p_01/40 p-6 shadow-2xl"
                 >
                     <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-4 min-w-0">
-                            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-p_01/40 bg-bg_03/60">
+                            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border glass-p_01/40 bg-bg_03/60">
                                 {coverPreview ? (
                                     <img
                                         src={coverPreview}
@@ -186,7 +186,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                             type="button"
                             onClick={onToggleLike}
                             title={isLiked ? 'Descurtir' : 'Curtir'}
-                            className="flex cursor-pointer items-center gap-2 rounded-full border border-p_01/40 px-4 py-2 text-sm font-bold text-white hover:bg-p_0/20 transition-colors"
+                            className="flex cursor-pointer items-center gap-2 rounded-full border glass-p_01/40 px-4 py-2 text-sm font-bold text-white hover:bg-p_0/20 transition-colors"
                         >
                             <Heart className={`size-4 ${isLiked ? 'fill-p_0 text-p_0' : 'text-fg_03'}`} />
                             <span>{isLiked ? 'Curtida' : 'Curtir'}</span>
@@ -204,7 +204,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative flex w-full max-w-2xl flex-col gap-5 rounded-xl bg-glass-black border border-p_01/40 p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+                className="relative flex w-full max-w-2xl flex-col gap-5 rounded-xl bg-glass-black border glass-p_01/40 p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
             >
                 <div className="flex items-center justify-between border-b border-p_01/30 pb-3">
                     <div>
@@ -237,7 +237,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                     <div className="flex flex-col sm:flex-row gap-4">
                         <label
                             htmlFor="edit-track-cover"
-                            className="group relative flex h-36 w-36 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-p_01/60 bg-bg_03/60 hover:border-p_0 transition-colors"
+                            className="group relative flex h-36 w-36 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border glass-dashed glass-p_01/60 bg-bg_03/60 hover:glass-p_0 transition-colors"
                         >
                             {coverPreview ? (
                                 <img
@@ -274,7 +274,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
                                     placeholder="Digite o nome da faixa..."
-                                    className="w-full rounded-lg border border-p_01/40 bg-bg_03/70 px-3 py-2 text-sm text-white placeholder:text-fg_03/60 focus:border-p_0 focus:outline-none"
+                                    className="w-full rounded-lg border glass-p_01/40 bg-bg_03/70 px-3 py-2 text-sm text-white placeholder:text-fg_03/60 focus:glass-p_0 focus:outline-none"
                                 />
                             </div>
 
@@ -284,7 +284,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                                 </label>
                                 <label
                                     htmlFor="edit-track-audio"
-                                    className="flex cursor-pointer items-center justify-between rounded-lg border border-p_01/40 bg-bg_03/70 px-3 py-2 text-sm text-fg_01 hover:border-p_0 transition-colors"
+                                    className="flex cursor-pointer items-center justify-between rounded-lg border glass-p_01/40 bg-bg_03/70 px-3 py-2 text-sm text-fg_01 hover:glass-p_0 transition-colors"
                                 >
                                     <span className="truncate">
                                         {audioFile ? audioFile.name : 'Substituir arquivo de áudio...'}
@@ -312,7 +312,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                                 {selectedArtists.map((artist) => (
                                     <span
                                         key={artist.id}
-                                        className="flex items-center gap-1.5 rounded-full bg-p_0/25 border border-p_0/50 px-3 py-1 text-xs font-semibold text-white"
+                                        className="flex items-center gap-1.5 rounded-full bg-p_0/25 border glass-p_0/50 px-3 py-1 text-xs font-semibold text-white"
                                     >
                                         <span>{artist.name}</span>
                                         <button
@@ -351,14 +351,14 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                                 type="color"
                                 value={accentColor}
                                 onChange={(e) => setAccentColor(e.target.value)}
-                                className="h-9 w-12 cursor-pointer rounded border border-p_01/40 bg-transparent p-0.5"
+                                className="h-9 w-12 cursor-pointer rounded border glass-p_01/40 bg-transparent p-0.5"
                             />
                             <input
                                 type="text"
                                 value={accentColor}
                                 onChange={(e) => setAccentColor(e.target.value)}
                                 placeholder="#FF0666"
-                                className="w-32 rounded-lg border border-p_01/40 bg-bg_03/70 px-3 py-1.5 text-sm text-white focus:border-p_0 focus:outline-none"
+                                className="w-32 rounded-lg border glass-p_01/40 bg-bg_03/70 px-3 py-1.5 text-sm text-white focus:glass-p_0 focus:outline-none"
                             />
                         </div>
                     </div>
@@ -378,13 +378,13 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                                 type="button"
                                 onClick={() => setConfirmDelete(true)}
                                 disabled={deleting || submitting}
-                                className="flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-300 hover:bg-red-500/30 transition-colors disabled:opacity-50"
+                                className="flex items-center gap-1.5 rounded-lg border glass-red-500/40 bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-300 hover:bg-red-500/30 transition-colors disabled:opacity-50"
                             >
                                 <Trash2 className="size-4" />
                                 <span>Excluir faixa</span>
                             </button>
                         ) : (
-                            <div className="flex items-center gap-2 rounded-lg border border-red-500/50 bg-red-500/15 px-3 py-1.5">
+                            <div className="flex items-center gap-2 rounded-lg border glass-red-500/50 bg-red-500/15 px-3 py-1.5">
                                 <span className="text-xs font-bold text-red-200">Tem certeza?</span>
                                 <button
                                     type="button"
@@ -410,7 +410,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
                                 type="button"
                                 onClick={onClose}
                                 disabled={submitting || deleting}
-                                className="rounded-lg border border-p_01/40 px-4 py-2 text-sm font-semibold text-fg_03 hover:bg-p_03/40 hover:text-white transition-colors"
+                                className="rounded-lg border glass-p_01/40 px-4 py-2 text-sm font-semibold text-fg_03 hover:bg-p_03/40 hover:text-white transition-colors"
                             >
                                 Cancelar
                             </button>

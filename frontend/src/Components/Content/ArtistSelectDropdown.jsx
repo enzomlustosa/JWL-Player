@@ -46,8 +46,8 @@ function ArtistSelectDropdown({
                 id={id}
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-4 py-2.5 text-left transition-colors ${
-                    isOpen ? 'border-p_0 bg-bg_01' : 'border-bg_03 bg-bg_01/80 hover:border-p_0/50'
+                className={`flex w-full cursor-pointer items-center justify-between rounded-lg glass px-4 py-2.5 text-left transition-colors ${
+                    isOpen ? 'glass-p_0 bg-bg_01' : 'glass-bg_03 bg-bg_01/80 hover:glass-p_0/50'
                 }`}
             >
                 <span className={`truncate ${value ? 'text-abw_1' : 'text-fg_02'}`}>
@@ -61,8 +61,8 @@ function ArtistSelectDropdown({
             </button>
 
             {isOpen && (
-                <div className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-lg border border-p_0/40 bg-bg_02 shadow-2xl">
-                    <div className="flex items-center gap-2 border-b border-bg_03 px-3 py-2">
+                <div className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-lg glass glass-p_0/40 bg-bg_02 shadow-2xl">
+                    <div className="flex items-center gap-2 border-b glass-bg_03 px-3 py-2">
                         <Search className="size-4 shrink-0 text-fg_03" />
                         <input
                             ref={searchInputRef}

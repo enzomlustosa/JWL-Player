@@ -191,7 +191,7 @@ function AlbumDetailContent({ album, onClose }) {
             >
                 <div
                     onClick={(e) => e.stopPropagation()}
-                    className="barlow animate-fade-in flex w-full max-w-2xl max-h-[85vh] flex-col gap-5 overflow-hidden rounded-xl border-2 border-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
+                    className="barlow animate-fade-in flex w-full max-w-2xl max-h-[85vh] flex-col gap-5 overflow-hidden rounded-xl glass-2 glass-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
                 >
                     <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-4 min-w-0">
@@ -280,7 +280,7 @@ function AlbumDetailContent({ album, onClose }) {
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="barlow animate-fade-in flex w-full max-w-3xl max-h-[88vh] flex-col gap-5 overflow-y-auto rounded-xl border-2 border-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
+                className="barlow animate-fade-in flex w-full max-w-3xl max-h-[88vh] flex-col gap-5 overflow-y-auto rounded-xl glass-2 glass-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
             >
                 <div className="flex items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-3">
@@ -312,7 +312,7 @@ function AlbumDetailContent({ album, onClose }) {
                     <div className="flex flex-col gap-5 md:flex-row">
                         <label
                             htmlFor="edit-album-cover"
-                            className="group relative flex aspect-square w-36 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg border border-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-40 md:self-start"
+                            className="group relative flex aspect-square w-36 shrink-0 cursor-pointer flex-col items-center justify-center self-center overflow-hidden rounded-lg border glass-p_0/30 glass-p_0 transition-all duration-300 hover:bg-p_0/20 md:w-40 md:self-start"
                         >
                             {coverPreview ? (
                                 <img
@@ -351,7 +351,7 @@ function AlbumDetailContent({ album, onClose }) {
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder="Digite o nome do álbum..."
-                                    className="w-full rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 focus:border-p_0 focus:outline-none"
+                                    className="w-full rounded-lg border glass-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 focus:glass-p_0 focus:outline-none"
                                 />
                             </div>
 
@@ -366,14 +366,14 @@ function AlbumDetailContent({ album, onClose }) {
                                             type="color"
                                             value={accentColor}
                                             onChange={(e) => setAccentColor(e.target.value)}
-                                            className="h-9 w-12 cursor-pointer rounded border border-bg_03 bg-transparent p-0.5"
+                                            className="h-9 w-12 cursor-pointer rounded border glass-bg_03 bg-transparent p-0.5"
                                         />
                                         <input
                                             type="text"
                                             value={accentColor}
                                             onChange={(e) => setAccentColor(e.target.value)}
                                             placeholder="#5C0225"
-                                            className="w-28 rounded-lg border border-bg_03 bg-bg_01/80 px-3 py-1.5 text-sm text-abw_1 focus:border-p_0 focus:outline-none"
+                                            className="w-28 rounded-lg border glass-bg_03 bg-bg_01/80 px-3 py-1.5 text-sm text-abw_1 focus:glass-p_0 focus:outline-none"
                                         />
                                     </div>
                                 </div>
@@ -401,7 +401,7 @@ function AlbumDetailContent({ album, onClose }) {
                                 {selectedArtists.map((artist) => (
                                     <span
                                         key={artist.id}
-                                        className="flex items-center gap-1.5 rounded-full border border-p_0/50 bg-p_0/25 px-3 py-1 text-xs font-semibold text-white"
+                                        className="flex items-center gap-1.5 rounded-full border glass-p_0/50 bg-p_0/25 px-3 py-1 text-xs font-semibold text-white"
                                     >
                                         <span>{artist.name}</span>
                                         <button
@@ -431,7 +431,7 @@ function AlbumDetailContent({ album, onClose }) {
                     </div>
 
                     {confirmDelete ? (
-                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-p_0/60 bg-p_03/30 px-4 py-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border glass-p_0/60 bg-p_03/30 px-4 py-3">
                             <span className="text-sm font-bold text-white">
                                 Tem certeza? Isso excluirá o álbum, todas as faixas e os arquivos do servidor.
                             </span>
@@ -440,7 +440,7 @@ function AlbumDetailContent({ album, onClose }) {
                                     type="button"
                                     disabled={deleting}
                                     onClick={() => setConfirmDelete(false)}
-                                    className="cursor-pointer rounded-full border border-bg_03 px-4 py-1.5 text-xs font-bold text-fg_03 hover:text-white"
+                                    className="cursor-pointer rounded-full border glass-bg_03 px-4 py-1.5 text-xs font-bold text-fg_03 hover:text-white"
                                 >
                                     Cancelar
                                 </button>
@@ -460,7 +460,7 @@ function AlbumDetailContent({ album, onClose }) {
                                 type="button"
                                 disabled={saving || deleting}
                                 onClick={() => setConfirmDelete(true)}
-                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-p_0/50 px-4 py-2 text-sm font-bold text-p_0 transition-colors hover:bg-p_0/15 disabled:opacity-60"
+                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border glass-p_0/50 px-4 py-2 text-sm font-bold text-p_0 transition-colors hover:bg-p_0/15 disabled:opacity-60"
                             >
                                 <Trash2 className="size-4" />
                                 Excluir álbum
