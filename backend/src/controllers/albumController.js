@@ -124,10 +124,15 @@ export async function update(req, res) {
     const imageUrl = getUploadedFileUrl(req, req.file) || req.body.imageUrl
     const { name, accentColor, isPublic, artistIds } = req.body
 
-    if (isPublic !== undefined) {
+    const trackUpdateData = {
+        ...(isPublic !== undefined ? { isPublic } : {}),
+        ...(accentColor !== undefined ? { accentColor } : {}),
+    }
+
+    if (Object.keys(trackUpdateData).length > 0) {
         await prisma.track.updateMany({
             where: { albumId: id, deletedAt: null },
-            data: { isPublic },
+            data: trackUpdateData,
         })
     }
 

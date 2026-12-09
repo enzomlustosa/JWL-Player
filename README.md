@@ -88,7 +88,7 @@ A interface foi construída pelo autor com foco em tema escuro, alto contraste, 
 ### Biblioteca e organização
 - **Artistas:** cadastro, edição e exclusão de artistas com foto e cor de destaque.
 - **Álbuns:** criação de álbuns com múltiplas faixas, capa, cor de destaque e exclusão com confirmação e limpeza automática das faixas/arquivos.
-- **Faixas avulsas:** upload de áudio e capa com leitura automática de duração, além de edição completa (nome, capa, áudio, artistas e `accentColor`).
+- **Faixas únicas:** upload de áudio e capa com leitura automática de duração, além de edição completa (nome, capa, áudio, artistas e `accentColor`).
 - **Playlists:** criação, edição de nome/descrição/capa, adição e remoção de faixas (relação N:M) e reprodução direta do início.
 - **Meus Favoritos:** playlist fixa e inapagável por usuário, sincronizada em tempo real com os botões de curtir (❤️) em todo o app.
 - **Sua Biblioteca:** barra lateral filtrada pelo conteúdo do usuário logado, com busca rápida.

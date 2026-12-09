@@ -263,6 +263,7 @@ const usePlayer = () => {
         let i = 0
         let timeout
         const favicon = document.querySelector("link[rel='icon']")
+        if (!favicon) return
         if (!isPlaying) {
             favicon.href = spinningIconFrames[i]
             return

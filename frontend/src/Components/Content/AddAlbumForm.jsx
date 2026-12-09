@@ -11,6 +11,7 @@ function AddAlbumForm({ onClose }) {
     const [title, setTitle] = React.useState('')
     const [artist, setArtist] = React.useState('')
     const [releaseYear, setReleaseYear] = React.useState(String(new Date().getFullYear()))
+    const [accentColor, setAccentColor] = React.useState('#5C0225')
     const [isPublic, setIsPublic] = React.useState(true)
     const [coverFile, setCoverFile] = React.useState(null)
     const [coverPreview, setCoverPreview] = React.useState('')
@@ -77,6 +78,7 @@ function AddAlbumForm({ onClose }) {
             const albumFormData = new FormData()
             albumFormData.append('name', title.trim())
             albumFormData.append('isPublic', String(isPublic))
+            albumFormData.append('accentColor', accentColor)
             if (coverFile) albumFormData.append('cover', coverFile)
             if (selectedArtist?.id) albumFormData.append('artistIds', JSON.stringify([selectedArtist.id]))
 
@@ -88,6 +90,7 @@ function AddAlbumForm({ onClose }) {
                 trackFormData.append('name', track.title.trim() || track.file.name)
                 trackFormData.append('audio', track.file)
                 trackFormData.append('isPublic', String(isPublic))
+                trackFormData.append('accentColor', accentColor)
                 if (duration > 0) trackFormData.append('duration', String(duration))
                 trackFormData.append('albumId', String(album.id))
                 if (selectedArtist?.id) trackFormData.append('artistIds', JSON.stringify([selectedArtist.id]))
@@ -101,6 +104,7 @@ function AddAlbumForm({ onClose }) {
             setTitle('')
             setArtist('')
             setReleaseYear(String(new Date().getFullYear()))
+            setAccentColor('#5C0225')
             setIsPublic(true)
             setCoverFile(null)
             setCoverPreview('')
@@ -185,7 +189,32 @@ function AddAlbumForm({ onClose }) {
                 </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="flex flex-col gap-1">
+                    <label htmlFor="album-accent" className="text-sm font-bold text-abw_1">
+                        Cor de destaque
+                    </label>
+                    <div className="flex items-center gap-2">
+                        <input
+                            id="album-accent"
+                            type="color"
+                            value={accentColor}
+                            onChange={(e) => setAccentColor(e.target.value)}
+                            disabled={submitting}
+                            className="h-9 w-12 cursor-pointer rounded border border-bg_03 bg-transparent p-0.5"
+                        />
+                        <input
+                            type="text"
+                            value={accentColor}
+                            onChange={(e) => setAccentColor(e.target.value)}
+                            disabled={submitting}
+                            aria-label="Código hexadecimal da cor de destaque"
+                            className="w-28 rounded-lg border border-bg_03 bg-bg_01/80 px-3 py-1.5 text-sm text-abw_1 focus:border-p_0 focus:outline-none"
+                        />
+                    </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
                 <span className="text-sm font-bold text-abw_1">Visibilidade do álbum</span>
                 <VisibilityToggle
                     isPublic={isPublic}
@@ -193,6 +222,7 @@ function AddAlbumForm({ onClose }) {
                     disabled={submitting}
                     masculine
                 />
+                </div>
             </div>
 
             <div className="flex flex-col gap-2">

@@ -120,7 +120,7 @@ function DisplayHome() {
                         <>
                             {standaloneSongs.length > 0 && (
                                 <>
-                                    <h2 className="text-2xl font-bold mb-4">Faixas avulsas</h2>
+                                    <h2 className="text-2xl font-bold mb-4">Faixas únicas</h2>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
                                         {standaloneSongs.map((song, index) => {
                                             const isLiked = likedTrackIds.includes(song.id)

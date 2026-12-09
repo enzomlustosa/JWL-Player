@@ -208,7 +208,7 @@ function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, 
             >
                 <div className="flex items-center justify-between border-b border-p_01/30 pb-3">
                     <div>
-                        <h2 className="text-xl font-bold text-white">Editar faixa avulsa</h2>
+                        <h2 className="text-xl font-bold text-white">Editar faixa única</h2>
                         <p className="text-xs text-fg_03">
                             Duração: {formatDuration(duration)}
                         </p>
