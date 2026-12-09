@@ -11,9 +11,14 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Status-80%25%20%7C%20Em%20desenvolvimento-orange?style=for-the-badge" alt="Status: em desenvolvimento" />
-    <img src="https://img.shields.io/badge/Vercel-Deploy%20%7C%20Em%20construção-black?style=for-the-badge&logo=vercel" alt="Deploy em construção" />
-        <a href="https://www.aihonestybadge.com/">
+    <img src="https://img.shields.io/badge/Status-Em%20Produção-22C55E?style=for-the-badge" alt="Status: em produção" />
+    <a href="https://jwl-player.vercel.app">
+      <img src="https://img.shields.io/badge/Vercel-Online-black?style=for-the-badge&logo=vercel" alt="Deploy online na Vercel" />
+    </a>
+    <a href="https://jwl-api-production.up.railway.app/health">
+      <img src="https://img.shields.io/badge/Railway-API%20Online-0B0D0E?style=for-the-badge&logo=railway" alt="API online na Railway" />
+    </a>
+    <a href="https://www.aihonestybadge.com/">
       <img src="https://www.aihonestybadge.com/badges/ai-assisted.svg" alt="AI Assisted" height="28" />
     </a>
   </p>
@@ -33,7 +38,8 @@
 ---
 # Teste o Projeto!
 
-> **Deploy no Vercel:** (Em Andamento)
+> **Deploy na Vercel (Frontend):** https://jwl-player.vercel.app  
+> **API em produção (Railway):** https://jwl-api-production.up.railway.app/health
 
 
 ## ✦ Sobre o projeto
@@ -44,7 +50,7 @@ A ideia central foi oferecer ao usuário maior controle sobre sua própria cole�
 
 Mais do que uma simples mudança de nome, o JWL representa a evolução do Fiecfy: uma aplicação full-stack com identidade visual própria, interface escura, detalhes em rosa `#FF0666`, efeitos de glassmorphism e referências visuais a players musicais e interfaces digitais.
 
-> **Status:** aproximadamente 80% concluído. O projeto está em desenvolvimento; o deploy público ainda está em construção.
+> **Status:** em produção na Vercel (Frontend) e na Railway (API Express + Prisma 7 + MySQL 8).
 
 ## ◈ Identidade visual
 
@@ -377,19 +383,24 @@ O objetivo desta declaração é deixar claro onde a IA participou, sem atribuir
 - [x] CRUD de artistas, álbuns, faixas e playlists.
 - [x] Upload de arquivos de áudio e imagens.
 - [x] Favoritos e organização de playlists.
-- [ ] Revisão geral, testes e correções finais.
-- [ ] Deploy do backend e banco de dados.
-- [ ] Deploy público do frontend na Vercel.
-- [ ] Documentação final e validação de todos os requisitos.
+- [x] Revisão geral, testes e correções finais.
+- [x] Deploy do backend e banco de dados.
+- [x] Deploy público do frontend na Vercel.
+- [x] Documentação final e validação de todos os requisitos.
 
 ## ☁ Deploy
 
-<img src="https://img.shields.io/badge/Vercel-EM%20CONSTRU%C3%87%C3%83O-black?style=for-the-badge&logo=vercel" alt="Deploy Vercel em construção" />
+<a href="https://jwl-player.vercel.app">
+  <img src="https://img.shields.io/badge/Vercel-Online-black?style=for-the-badge&logo=vercel" alt="Deploy Vercel online" />
+</a>
+<a href="https://jwl-api-production.up.railway.app/health">
+  <img src="https://img.shields.io/badge/Railway-API%20Online-0B0D0E?style=for-the-badge&logo=railway" alt="API Railway online" />
+</a>
 
-A versão pública do JWL Player ainda está em construção. O deploy será disponibilizado aqui quando frontend, backend e banco de dados estiverem configurados em produção.
+O JWL Player está hospedado e acessível em produção na Vercel (Frontend) e na Railway (Backend + MySQL).
 
-**Frontend:** EM CONSTRUÇÃO  
-**Backend/API:** EM CONSTRUÇÃO
+**Frontend (Vercel):** https://jwl-player.vercel.app  
+**Backend / API (Railway):** https://jwl-api-production.up.railway.app
 
 ## Desenvolvedor
 
