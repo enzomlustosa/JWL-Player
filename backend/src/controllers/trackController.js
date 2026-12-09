@@ -81,11 +81,21 @@ export async function create(req, res) {
 
     const { name, duration, albumId, accentColor, isPublic, artistIds } = req.body
 
+    let trackOrder = 0
+    if (albumId) {
+        const currentOrder = await prisma.track.aggregate({
+            where: { albumId, deletedAt: null },
+            _max: { trackOrder: true },
+        })
+        trackOrder = (currentOrder._max.trackOrder ?? -1) + 1
+    }
+
     const track = await prisma.track.create({
         data: {
             name,
             duration,
             albumId,
+            trackOrder,
             audioUrl,
             imageUrl,
             accentColor,
@@ -127,12 +137,22 @@ export async function update(req, res) {
     const imageUrl = getUploadedFileUrl(req, coverFile) || req.body.imageUrl
     const { name, duration, albumId, accentColor, isPublic, artistIds } = req.body
 
+    let trackOrder = existing.trackOrder
+    if (albumId !== undefined && albumId !== existing.albumId && albumId) {
+        const currentOrder = await prisma.track.aggregate({
+            where: { albumId, deletedAt: null },
+            _max: { trackOrder: true },
+        })
+        trackOrder = (currentOrder._max.trackOrder ?? -1) + 1
+    }
+
     const track = await prisma.track.update({
         where: { id },
         data: {
             name,
             duration,
             albumId,
+            trackOrder,
             accentColor,
             ...(isPublic !== undefined ? { isPublic } : {}),
             ...(audioUrl ? { audioUrl } : {}),

@@ -14,3 +14,10 @@ export const createAlbumSchema = z.object({
 })
 
 export const updateAlbumSchema = createAlbumSchema.partial()
+
+export const updateAlbumTracksSchema = z.object({
+    tracks: z.array(z.object({
+        id: z.coerce.number().int().positive(),
+        name: z.string().trim().min(1, 'Nome da faixa é obrigatório'),
+    })).min(1, 'O álbum precisa ter pelo menos uma faixa'),
+})

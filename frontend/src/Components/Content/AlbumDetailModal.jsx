@@ -1,5 +1,5 @@
 import React from 'react'
-import { Heart, ImagePlus, Play, Plus, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, Heart, ImagePlus, Play, Plus, Save, Trash2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useUIContext } from '../Contexts/UI/UIContext'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
@@ -8,6 +8,8 @@ import { images } from '../../assets/js/assets'
 import ArtistSelectDropdown from './ArtistSelectDropdown'
 import VisibilityToggle from './VisibilityToggle'
 import AddTrackToPlaylistButton from './AddTrackToPlaylistButton'
+
+const EMPTY_TRACKS = []
 
 function AlbumDetailContent({ album, onClose }) {
     const {
@@ -20,7 +22,7 @@ function AlbumDetailContent({ album, onClose }) {
     } = usePlayerContext()
 
     const isOwner = Boolean(currentUser?.id && (!album.uploadedById || album.uploadedById === currentUser.id))
-    const albumTracks = album.tracks || []
+    const albumTracks = album.tracks || EMPTY_TRACKS
 
     const [name, setName] = React.useState(album.name || '')
     const [accentColor, setAccentColor] = React.useState(album.accentColor || '#5C0225')
@@ -34,6 +36,8 @@ function AlbumDetailContent({ album, onClose }) {
     const [uploadingTracks, setUploadingTracks] = React.useState(false)
     const [confirmDelete, setConfirmDelete] = React.useState(false)
     const [deleting, setDeleting] = React.useState(false)
+    const [editableTracks, setEditableTracks] = React.useState(() => albumTracks)
+    const [savingTrackList, setSavingTrackList] = React.useState(false)
     const objectUrlRef = React.useRef(null)
 
     React.useEffect(() => {
@@ -182,6 +186,57 @@ function AlbumDetailContent({ album, onClose }) {
             toast.error(err.message || 'Erro ao remover faixa do álbum.')
         }
     }
+
+    function handleTrackNameChange(trackId, value) {
+        setEditableTracks((prev) => prev.map((track) => (
+            track.id === trackId ? { ...track, name: value } : track
+        )))
+    }
+
+    function handleMoveTrack(index, direction) {
+        const targetIndex = index + direction
+        if (targetIndex < 0 || targetIndex >= editableTracks.length) return
+
+        setEditableTracks((prev) => {
+            const next = [...prev]
+            const currentTrack = next[index]
+            next[index] = next[targetIndex]
+            next[targetIndex] = currentTrack
+            return next
+        })
+    }
+
+    async function handleSaveTrackList() {
+        if (!isOwner || savingTrackList || editableTracks.length === 0) return
+
+        if (editableTracks.some((track) => !track.name.trim())) {
+            toast.error('O nome de cada faixa precisa ser preenchido.')
+            return
+        }
+
+        setSavingTrackList(true)
+        try {
+            await apiRequest(`/albums/${album.id}/tracks`, {
+                method: 'PUT',
+                body: {
+                    tracks: editableTracks.map((track) => ({
+                        id: track.id,
+                        name: track.name.trim(),
+                    })),
+                },
+            })
+            await refreshLibrary?.()
+            toast.success('Nomes e ordem das faixas atualizados!')
+        } catch (err) {
+            toast.error(err.message || 'Erro ao atualizar as faixas do álbum.')
+        } finally {
+            setSavingTrackList(false)
+        }
+    }
+
+    const trackListChanged = editableTracks.length !== albumTracks.length || editableTracks.some((track, index) => (
+        track.id !== albumTracks[index]?.id || track.name !== albumTracks[index]?.name
+    ))
 
     if (!isOwner) {
         return (
@@ -506,23 +561,51 @@ function AlbumDetailContent({ album, onClose }) {
                             Nenhuma faixa encontrada neste álbum. Adicione faixas acima!
                         </p>
                     ) : (
-                        <div className="flex max-h-56 flex-col gap-1.5 overflow-y-auto pr-1">
-                            {albumTracks.map((track, index) => {
+                        <div className="flex max-h-72 flex-col gap-1.5 overflow-y-auto pr-1">
+                            {editableTracks.map((track, index) => {
                                 const isLiked = likedTrackIds.includes(track.id)
                                 return (
                                     <div
                                         key={track.id}
-                                        onClick={() => playAlbum?.(album, index)}
-                                        className="group flex cursor-pointer items-center gap-3 rounded-lg bg-bg_01/70 px-3 py-2 transition-colors hover:bg-p_0/20"
+                                        onClick={() => playAlbum?.({ ...album, tracks: editableTracks }, index)}
+                                        className="group flex items-center gap-2 rounded-lg bg-bg_01/70 px-3 py-2 transition-colors hover:bg-p_0/20 sm:gap-3"
                                     >
                                         <span className="w-5 text-xs font-bold text-fg_03">{index + 1}</span>
-                                        <div className="min-w-0 flex-1">
-                                            <p className="truncate text-sm font-bold text-white">{track.name}</p>
+                                        <div className="min-w-0 flex-1" onClick={(e) => e.stopPropagation()}>
+                                            <input
+                                                aria-label={`Nome da faixa ${index + 1}`}
+                                                type="text"
+                                                value={track.name}
+                                                onChange={(e) => handleTrackNameChange(track.id, e.target.value)}
+                                                className="w-full min-w-0 rounded bg-transparent px-1 py-0.5 text-sm font-bold text-white outline-none focus:bg-bg_03"
+                                            />
                                             <p className="truncate text-xs text-fg_03">{track.desc}</p>
                                         </div>
-                                        <span className="text-xs text-fg_03">
+                                        <span className="hidden shrink-0 text-xs text-fg_03 sm:block">
                                             {track.durationFormatted || formatDuration(track.duration)}
                                         </span>
+                                        <div className="flex shrink-0 items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleMoveTrack(index, -1)}
+                                                disabled={index === 0 || savingTrackList}
+                                                aria-label={`Mover ${track.name} para cima`}
+                                                title="Mover para cima"
+                                                className="cursor-pointer rounded p-1 text-fg_03 hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                                            >
+                                                <ArrowUp className="size-4" />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleMoveTrack(index, 1)}
+                                                disabled={index === editableTracks.length - 1 || savingTrackList}
+                                                aria-label={`Mover ${track.name} para baixo`}
+                                                title="Mover para baixo"
+                                                className="cursor-pointer rounded p-1 text-fg_03 hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                                            >
+                                                <ArrowDown className="size-4" />
+                                            </button>
+                                        </div>
                                         <button
                                             type="button"
                                             onClick={(e) => {
@@ -550,6 +633,19 @@ function AlbumDetailContent({ album, onClose }) {
                             })}
                         </div>
                     )}
+                    {editableTracks.length > 0 && (
+                        <div className="flex justify-end pt-1">
+                            <button
+                                type="button"
+                                onClick={handleSaveTrackList}
+                                disabled={!trackListChanged || savingTrackList || deleting}
+                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-p_0 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-p_01 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                <Save className="size-3.5" />
+                                {savingTrackList ? 'Salvando faixas...' : 'Salvar nomes e ordem'}
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
@@ -564,10 +660,11 @@ function AlbumDetailModal() {
 
     const album = albums.find((a) => a.id === viewingAlbumId)
     if (!album) return null
+    const tracksKey = JSON.stringify((album.tracks || []).map(({ id, name }) => [id, name]))
 
     return (
         <AlbumDetailContent
-            key={album.id}
+            key={`${album.id}-${tracksKey}`}
             album={album}
             onClose={() => setViewingAlbumId(null)}
         />

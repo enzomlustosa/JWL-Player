@@ -29,7 +29,7 @@ export async function index(req, res) {
                     where: {
                         AND: [{ deletedAt: null }, visibilityFilter],
                     },
-                    orderBy: { id: 'asc' },
+                    orderBy: [{ trackOrder: 'asc' }, { id: 'asc' }],
                     include: { artists: true },
                 },
             },
@@ -67,7 +67,7 @@ export async function show(req, res) {
                 where: {
                     AND: [{ deletedAt: null }, visibilityFilter],
                 },
-                orderBy: { id: 'asc' },
+                orderBy: [{ trackOrder: 'asc' }, { id: 'asc' }],
                 include: { artists: true },
             },
         },
@@ -155,7 +155,7 @@ export async function update(req, res) {
             uploadedBy: true,
             tracks: {
                 where: { deletedAt: null },
-                orderBy: { id: 'asc' },
+                orderBy: [{ trackOrder: 'asc' }, { id: 'asc' }],
                 include: { artists: true },
             },
         },
@@ -166,6 +166,61 @@ export async function update(req, res) {
     }
 
     res.json({ album: serializeAlbum(album) })
+}
+
+export async function updateTracks(req, res) {
+    const id = Number(req.params.id)
+    if (!Number.isInteger(id)) {
+        throw new AppError('ID inválido', 400)
+    }
+
+    const album = await prisma.album.findUnique({ where: { id } })
+    if (!album) {
+        throw new AppError('Álbum não encontrado', 404)
+    }
+
+    if (album.uploadedById && album.uploadedById !== req.userId) {
+        throw new AppError('Somente quem criou este álbum pode editar suas faixas', 403)
+    }
+
+    const requestedTracks = req.body.tracks
+    const requestedIds = requestedTracks.map((track) => track.id)
+    const uniqueIds = new Set(requestedIds)
+    const albumTracks = await prisma.track.findMany({
+        where: { albumId: id, deletedAt: null },
+        select: { id: true },
+    })
+    const albumTrackIds = new Set(albumTracks.map((track) => track.id))
+
+    if (
+        uniqueIds.size !== requestedTracks.length ||
+        requestedTracks.length !== albumTracks.length ||
+        requestedIds.some((trackId) => !albumTrackIds.has(trackId))
+    ) {
+        throw new AppError('A lista precisa conter todas as faixas ativas deste álbum, sem duplicatas', 400)
+    }
+
+    await prisma.$transaction(
+        requestedTracks.map((track, trackOrder) => prisma.track.update({
+            where: { id: track.id },
+            data: { name: track.name, trackOrder },
+        }))
+    )
+
+    const updatedAlbum = await prisma.album.findUnique({
+        where: { id },
+        include: {
+            artists: true,
+            uploadedBy: true,
+            tracks: {
+                where: { deletedAt: null },
+                orderBy: [{ trackOrder: 'asc' }, { id: 'asc' }],
+                include: { artists: true },
+            },
+        },
+    })
+
+    res.json({ album: serializeAlbum(updatedAlbum) })
 }
 
 export async function remove(req, res) {

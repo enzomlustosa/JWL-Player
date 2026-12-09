@@ -60,6 +60,7 @@ model Track {
   artists        Artist[]
   album          Album?          @relation(fields: [albumId], references: [id])
   albumId        Int?            @map("album_id")
+  trackOrder     Int             @default(0) @map("track_order")
   duration       Int?
   audioUrl       String?         @map("audio_url")
   imageUrl       String?         @map("image_url")

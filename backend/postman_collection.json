@@ -180,6 +180,21 @@
           }
         },
         {
+          "name": "PUT /albums/:id/tracks (editar nomes e ordem)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tracks\": [\n    { \"id\": 1, \"name\": \"Faixa renomeada\" },\n    { \"id\": 2, \"name\": \"Próxima faixa\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/albums/1/tracks"
+          }
+        },
+        {
           "name": "DELETE /albums/:id",
           "request": {
             "method": "DELETE",
