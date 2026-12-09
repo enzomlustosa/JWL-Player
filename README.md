@@ -371,3 +371,7 @@ O objetivo desta declaração é deixar claro onde a IA participou, sem atribuir
 <div align="center">
   <sub>JWL Player · Uma biblioteca musical pessoal, construída faixa por faixa.</sub>
 </div>
+
+## Versão anterior
+
+A versão anterior do projeto, FIECfy, está disponível no [repositório fiecfy-frontend](https://github.com/enzomlfiec/fiecfy-frontend/tree/main).
