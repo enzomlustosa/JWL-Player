@@ -6,6 +6,7 @@ import { Heart, Maximize2 } from 'lucide-react'
 import { images } from '../../assets/js/assets'
 import VolumeControls from './VolumeControls'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
+import AddTrackToPlaylistButton from '../Content/AddTrackToPlaylistButton'
 //Music Format
 
 // id: x,
@@ -60,6 +61,7 @@ function PlayerBar() {
                             <Heart className={`size-5 ${isLiked ? 'fill-p_0 text-p_0' : 'text-fg_03 hover:text-white'}`} />
                         </button>
                     )}
+                    {currentSongData?.id && <AddTrackToPlaylistButton trackId={currentSongData.id} className="size-9" />}
                 </div>
                 <div className='flex xl:hidden'>
 

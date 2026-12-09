@@ -7,6 +7,7 @@ import { apiRequest, formatDateBR, formatDuration, getAudioDuration } from '../.
 import { images } from '../../assets/js/assets'
 import ArtistSelectDropdown from './ArtistSelectDropdown'
 import VisibilityToggle from './VisibilityToggle'
+import AddTrackToPlaylistButton from './AddTrackToPlaylistButton'
 
 function AlbumDetailContent({ album, onClose }) {
     const {
@@ -250,6 +251,7 @@ function AlbumDetailContent({ album, onClose }) {
                                         <span className="text-xs text-fg_03">
                                             {track.durationFormatted || formatDuration(track.duration)}
                                         </span>
+                                        <AddTrackToPlaylistButton trackId={track.id} />
                                         <button
                                             type="button"
                                             onClick={(e) => {
