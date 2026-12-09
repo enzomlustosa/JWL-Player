@@ -15,6 +15,7 @@ import AlbumDetailModal from './Components/Content/AlbumDetailModal'
 import TrackEditModal from './Components/Content/TrackEditModal'
 import AccountModal from './Components/Account/AccountModal'
 import Settings from './Components/Settings/Settings'
+import NotFoundPage from './Components/Display/NotFoundPage'
 
 import PrivateRoute from './Components/Auth/PrivateRoute'
 
@@ -100,6 +101,8 @@ function App() {
                             <PlayerApp />
                         </PrivateRoute>
                     } />
+
+                    <Route path="*" element={<NotFoundPage backTo="/" />} />
 
                 </Routes>
             </PlayerProvider>

@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import DisplayHome from './DisplayHome'
 import DisplayTemplate from './DisplayTemplate'
+import NotFoundPage from './NotFoundPage'
 
 function DisplayRoute() {
     return (
@@ -11,7 +12,7 @@ function DisplayRoute() {
             <Route path="album/:id" element={<DisplayAlbum />} />
             <Route path="playlist/:id" element={<DisplayPlaylist />} />
             */}
-            <Route path="*" element={<DisplayHome />} />
+            <Route path="*" element={<NotFoundPage compact backTo="/app" />} />
         </Routes>
     )
 }
