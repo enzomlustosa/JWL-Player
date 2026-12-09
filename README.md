@@ -5,9 +5,8 @@
   <p><strong>Sua música. Sua biblioteca. Do seu jeito.</strong></p>
 
   <p>
-    Projeto FIECFY - Uma biblioteca musical pessoal com player próprio, upload de faixas, capas personalizadas,
-    artistas, álbuns e playlists. Um projeto full-stack desenvolvido como trabalho acadêmico
-    e experiência prática de desenvolvimento web.
+    Evolução do projeto acadêmico <strong>FIECFY</strong> — uma plataforma full-stack de biblioteca musical pessoal
+    com player próprio, upload de faixas e capas, gerenciamento de artistas, álbuns, playlists e favoritos por usuário.
   </p>
 
   <p>
@@ -19,7 +18,7 @@
       <img src="https://img.shields.io/badge/Railway-API%20Online-0B0D0E?style=for-the-badge&logo=railway" alt="API online na Railway" />
     </a>
     <a href="https://www.aihonestybadge.com/">
-      <img src="https://www.aihonestybadge.com/badges/ai-assisted.svg" alt="AI Assisted" height="28" />
+      <img src="https://img.shields.io/badge/AI-Assisted-7C3AED?style=for-the-badge" alt="AI Assisted" />
     </a>
   </p>
 
@@ -27,104 +26,102 @@
     <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
     <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite 8" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-    <img src="https://img.shields.io/badge/Node.js-ESM-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
+    <img src="https://img.shields.io/badge/Node.js-22%2B%20ESM-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
     <img src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white" alt="Express 5" />
     <img src="https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma&logoColor=white" alt="Prisma 7" />
-    <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" alt="MySQL" />
+    <img src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" alt="MySQL 8" />
   </p>
 
+  <p>
+    <a href="https://jwl-player.vercel.app"><strong>▶ Abrir Aplicação (Vercel)</strong></a> •
+    <a href="https://jwl-api-production.up.railway.app/health"><strong>⚡ API Healthcheck (Railway)</strong></a> •
+    <a href="backend/postman_collection.json"><strong>📮 Collection Postman</strong></a>
+  </p>
 </div>
 
 ---
-# Teste o Projeto!
 
-> **Deploy na Vercel (Frontend):** https://jwl-player.vercel.app  
-> **API em produção (Railway):** https://jwl-api-production.up.railway.app/health
+## ☁ Links em Produção
 
+| Serviço | Plataforma | URL |
+| --- | --- | --- |
+| **Frontend (SPA)** | Vercel | [https://jwl-player.vercel.app](https://jwl-player.vercel.app) |
+| **Backend (API REST)** | Railway | [https://jwl-api-production.up.railway.app](https://jwl-api-production.up.railway.app) |
+| **Healthcheck da API** | Railway | [https://jwl-api-production.up.railway.app/health](https://jwl-api-production.up.railway.app/health) |
+| **Collection de Testes** | Postman / Thunder Client | [`backend/postman_collection.json`](backend/postman_collection.json) |
+
+---
 
 ## ✦ Sobre o projeto
 
-O **JWL Player** começou como "**Fiecfy**". Um projeto desenvolvido como trabalho acadêmico para o curso Técnico em Informática para Internet da FIEC, com a proposta de criar um clone do aplicativo **Spotify**. Ao longo do desenvolvimento, o projeto passou por uma reformulação de escopo, e principalmente de identidade, sendo agora uma plataforma própria de biblioteca e reprodução musical chamada **JWL Player**.
+O **JWL Player** começou como **"Fiecfy"**, desenvolvido como projeto final das disciplinas de Desenvolvimento Web (Front-end e Back-end) no curso Técnico em Informática para Internet da FIEC, inicialmente inspirado no **Spotify**. Ao longo do desenvolvimento, o projeto ganhou escopo e identidade próprios, tornando-se uma plataforma pessoal de biblioteca e reprodução musical.
 
-A ideia central foi oferecer ao usuário maior controle sobre sua própria coleção musical, sem depender de um catálogo fechado ou das limitações dos serviços tradicionais de streaming. A plataforma permite cadastrar artistas, criar álbuns, enviar arquivos de áudio, personalizar capas e cores, organizar faixas em playlists e reproduzir músicas em um player integrado.
+A ideia central é dar ao usuário controle real sobre sua coleção musical, sem depender de um catálogo fechado: cadastrar artistas, montar álbuns, enviar arquivos de áudio e capas personalizadas, definir cores de destaque por faixa/álbum, organizar playlists e ouvir tudo em um player contínuo com visualizador reativo ao áudio.
 
-Mais do que uma simples mudança de nome, o JWL representa a evolução do Fiecfy: uma aplicação full-stack com identidade visual própria, interface escura, detalhes em rosa `#FF0666`, efeitos de glassmorphism e referências visuais a players musicais e interfaces digitais.
-
-> **Status:** em produção na Vercel (Frontend) e na Railway (API Express + Prisma 7 + MySQL 8).
+---
 
 ## ◈ Identidade visual
 
-A interface foi construída individualmente pelo autor, com uma direção visual própria, priorizando contraste, cores de destaque, transparências e elementos personalizados.
+A interface foi construída pelo autor com foco em tema escuro, alto contraste, detalhes em rosa `#FF0666`, efeitos de glassmorphism e tipografia **Barlow**.
 
 <div align="center">
-  <img src="frontend/src/assets/images/Logo/jwl_logo.png" alt="Logotipo JWL" width="300" />
+  <img src="frontend/src/assets/images/Logo/jwl_icon.png" alt="Ícone JWL" width="96" />
   <br />
-  <sub>Identidade visual do JWL Player</sub>
+  <sub>Logomarca e paleta principal do JWL Player</sub>
 </div>
 
-**Paleta principal**
+<br />
 
-| Cor                | Hex       | Uso                                |
-| ------------------ | --------- | ---------------------------------- |
-| Rosa JWL           | `#FF0666` | Cor de destaque e ações principais |
-| Rosa escuro        | `#D90557` | Variação de destaque               |
-| Vinho              | `#5C0225` | Camadas e acentos escuros          |
-| Fundo              | `#030303` | Fundo principal                    |
-| Superfície         | `#0A0A0A` | Painéis e superfícies              |
-| Superfície elevada | `#121212` | Elementos e cartões                |
+| Cor | Hex | Uso |
+| --- | --- | --- |
+| Rosa JWL | `#FF0666` | Cor de destaque e ações principais |
+| Rosa escuro | `#D90557` | Estados hover e variações de destaque |
+| Vinho | `#5C0225` | Camadas, gradientes e acentos escuros |
+| Fundo | `#030303` | Fundo principal |
+| Superfície | `#0A0A0A` | Painéis e superfícies |
+| Superfície elevada | `#121212` | Cartões, modais e controles |
+
+---
 
 ## ✧ Funcionalidades
 
 ### Biblioteca e organização
+- **Artistas:** cadastro, edição e exclusão de artistas com foto e cor de destaque.
+- **Álbuns:** criação de álbuns com múltiplas faixas, capa, cor de destaque e exclusão com confirmação e limpeza automática das faixas/arquivos.
+- **Faixas avulsas:** upload de áudio e capa com leitura automática de duração, além de edição completa (nome, capa, áudio, artistas e `accentColor`).
+- **Playlists:** criação, edição de nome/descrição/capa, adição e remoção de faixas (relação N:M) e reprodução direta do início.
+- **Meus Favoritos:** playlist fixa e inapagável por usuário, sincronizada em tempo real com os botões de curtir (❤️) em todo o app.
+- **Sua Biblioteca:** barra lateral filtrada pelo conteúdo do usuário logado, com busca rápida.
+- **Limpeza de armazenamento:** exclusão lógica (`deletedAt`) em faixas e remoção automática de arquivos físicos antigos/excluídos no servidor.
 
-- Cadastro e gerenciamento de artistas.
-- Criação e edição de álbuns.
-- Cadastro, edição e remoção de faixas.
-- Upload de arquivos de áudio e imagens de capa.
-- Personalização de capas e cores de destaque.
-- Criação e gerenciamento de playlists.
-- Playlist automática de favoritos.
-- Adição e remoção de faixas em playlists.
-- Busca e listagem de conteúdo com paginação na API.
+### Player e experiência
+- **Player contínuo:** `<audio>` controlado via Context API + `useRef`, mantendo a música tocando ao navegar entre rotas (ex.: `/app` ↔ `/settings`).
+- **Persistência local:** restaura a última faixa, fila, volume e segundo exato salvo no `localStorage` ao reabrir a aplicação.
+- **Controles completos:** play/pause, avançar/voltar, barra de progresso interativa com tooltip de tempo, volume/mute, aleatório e repetição.
+- **FancyVisualizer:** visualizador em tela cheia com disco de vinil animado e reatividade via Web Audio API baseada na cor de destaque da faixa/álbum.
 
-### Player
+### Conta e segurança
+- Cadastro e login com **JWT Bearer** e senhas criptografadas com **bcrypt**.
+- Disparo automático de e-mail de boas-vindas com **Nodemailer + Mailtrap** no cadastro (com fallback seguro caso não configurado).
+- Rotas privadas no frontend via `PrivateRoute` e edição de perfil do usuário.
+- Skeletons (`animate-pulse`), notificações **Sonner** e tratamento centralizado de erros na API.
 
-- Reprodução de arquivos de áudio usando a API nativa `HTMLAudioElement`.
-- Controles de play/pause, faixa anterior e próxima.
-- Barra de progresso e busca por posição na faixa.
-- Controle de volume.
-- Reprodução aleatória e repetição.
-- Fila de reprodução.
-- Visualizador animado integrado à experiência do player.
-- Persistência de preferências e restauração de informações da reprodução.
-
-### Conta e experiência
-
-- Cadastro e login com autenticação JWT.
-- Rotas privadas no frontend.
-- Perfil com informações e preferências do usuário.
-- Tela de configurações (em expansão).
-- Feedback visual com notificações.
-- Estados de carregamento e mensagens de erro.
+---
 
 ## ⌘ Stack tecnológica
 
-| Camada                | Tecnologias                      |
-| --------------------- | -------------------------------- |
-| Frontend              | React 19, JavaScript, Vite 8     |
-| Estilização           | Tailwind CSS 4, CSS Modules      |
-| Navegação             | React Router DOM 7               |
-| Ícones                | Lucide React                     |
-| Notificações          | Sonner                           |
-| Backend               | Node.js, Express 5               |
-| ORM                   | Prisma 7                         |
-| Banco de dados        | MySQL / MariaDB                  |
-| Autenticação          | JSON Web Token (JWT), bcrypt     |
-| Validação             | Zod                              |
-| Upload                | Multer                           |
-| E-mail                | Nodemailer + Mailtrap (opcional) |
-| Dados de demonstração | Faker.js                         |
-| Testes de API         | Postman                          |
+| Camada | Tecnologias |
+| --- | --- |
+| **Frontend** | React 19 (JavaScript Vanilla), Vite 8, React Router DOM 7 |
+| **Estilização & UI** | Tailwind CSS 4, CSS Modules (`GlowButton.module.css`), Lucide React, Sonner |
+| **Backend** | Node.js 22+ (ESM), Express 5 |
+| **ORM & Banco** | Prisma 7 (`prisma7.config.ts` + `@prisma/adapter-mariadb`), MySQL 8 |
+| **Segurança & Validação** | JWT (`jsonwebtoken`), `bcrypt`, Zod, CORS |
+| **Arquivos & E-mail** | Multer (volume persistente em `/data/uploads`), Nodemailer + Mailtrap |
+| **Testes & Seed** | Faker.js (`prisma db seed`), Postman Collection |
+| **Deploy** | Vercel (Frontend) + Railway (API + MySQL + Volume) |
+
+---
 
 ## ⌂ Estrutura do projeto
 
@@ -132,52 +129,57 @@ A interface foi construída individualmente pelo autor, com uma direção visual
 JWL-Player/
 ├── backend/
 │   ├── prisma/
-│   │   ├── migrations/
-│   │   ├── schema.prisma
-│   │   └── seed.js
+│   │   ├── migrations/              # Histórico de migrations MySQL
+│   │   ├── schema.prisma            # Models: User, Artist, Album, Track, Playlist, PlaylistTrack
+│   │   └── seed.js                  # População de dados fake com Faker.js
 │   ├── src/
-│   │   ├── config/          # Prisma e configuração de uploads
-│   │   ├── controllers/     # Regras das operações da API
-│   │   ├── middlewares/     # Autenticação, validação e erros
-│   │   ├── routes/          # Endpoints REST
-│   │   ├── services/        # Serviços auxiliares, como e-mail
-│   │   ├── utils/           # Erros e serialização
-│   │   ├── validators/      # Schemas Zod
-│   │   └── server.js
+│   │   ├── config/                  # Conexão Prisma e configuração Multer/uploads
+│   │   ├── controllers/             # Regras de negócio (auth, artists, albums, tracks, playlists)
+│   │   ├── middlewares/             # auth / optionalAuth, validação Zod e errorHandler global
+│   │   ├── routes/                  # Rotas REST
+│   │   ├── services/                # Envio de e-mail (Mailtrap)
+│   │   ├── utils/                   # AppError, parseIds e serializers (DTOs)
+│   │   ├── validators/              # Schemas de entrada com Zod
+│   │   └── server.js                # Entry point Express
 │   ├── .env.example
-│   └── package.json
+│   ├── package.json
+│   ├── postman_collection.json      # Collection pronta para importar no Postman/Thunder Client
+│   └── prisma7.config.ts
 │
 ├── frontend/
 │   ├── src/
 │   │   ├── Components/
-│   │   │   ├── Account/
-│   │   │   ├── Auth/
-│   │   │   ├── Content/
-│   │   │   ├── Contexts/
-│   │   │   ├── Display/
-│   │   │   ├── Landing/
-│   │   │   ├── Player/
-│   │   │   ├── Settings/
-│   │   │   └── Sidebar/
+│   │   │   ├── Account/             # Modal de perfil do usuário
+│   │   │   ├── Auth/                # Login, Register e PrivateRoute
+│   │   │   ├── Content/             # Modais e formulários de criação/edição
+│   │   │   ├── Contexts/            # PlayerContext/Provider e UIContext/Provider
+│   │   │   ├── Display/             # Home, rotas internas e controles de navegação
+│   │   │   ├── Landing/             # Landing page pública
+│   │   │   ├── Misc/                # GlowButton (CSS Module), Popup, Cursor
+│   │   │   ├── Player/              # PlayerBar, PlayerControls, ProgressBar, FancyVisualizer
+│   │   │   ├── Settings/            # Tela de configurações
+│   │   │   └── Sidebar/             # Barra lateral "Sua Biblioteca"
 │   │   ├── assets/
-│   │   ├── hooks/
-│   │   ├── scripts/
-│   │   ├── services/
+│   │   ├── hooks/                   # Hook principal usePlayer
+│   │   ├── scripts/                 # ELSD (localStorage) e frames do favicon
+│   │   ├── services/                # Cliente HTTP centralizado (VITE_API_URL)
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── .env.example
-│   └── package.json
+│   ├── package.json
+│   └── vercel.json                  # Rewrites SPA para React Router
 │
 └── README.md
 ```
 
+---
+
 ## ▶ Como executar localmente
 
 ### Requisitos
-
-- Node.js e npm em versões compatíveis com Vite 8.
-- MySQL ou MariaDB em execução.
-- Git.
+- **Node.js 22+** e **npm**
+- **MySQL 8** ou **MariaDB** em execução
+- **Git**
 
 ### 1. Clone o repositório
 
@@ -186,22 +188,20 @@ git clone https://github.com/enzomlustosa/JWL-Player.git
 cd JWL-Player
 ```
 
-### 2. Configure o banco de dados
-
-Crie um banco de dados MySQL local. Por exemplo:
+### 2. Crie o banco de dados local
 
 ```sql
 CREATE DATABASE jwl;
 ```
 
-### 3. Configure o backend
+### 3. Configure e inicie o backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Copie `.env.example` para `.env` e preencha as variáveis:
+Copie `backend/.env.example` para `backend/.env` e preencha suas credenciais:
 
 ```env
 PORT=3000
@@ -209,7 +209,10 @@ DATABASE_URL="mysql://root:sua_senha@localhost:3306/jwl"
 JWT_SECRET="substitua-por-uma-chave-secreta-forte"
 FRONTEND_URL="http://localhost:5173"
 
-# Opcional: configuração de e-mail pelo Mailtrap
+# Opcional: caminho customizado de uploads (em produção: /data/uploads)
+# UPLOADS_DIR="/data/uploads"
+
+# Opcional: envio de e-mail de boas-vindas via Mailtrap
 MAIL_HOST="sandbox.smtp.mailtrap.io"
 MAIL_PORT=2525
 MAIL_USER=""
@@ -217,16 +220,11 @@ MAIL_PASS=""
 MAIL_FROM="JWL Player <no-reply@jwl.local>"
 ```
 
-Aplique as migrations e gere o Prisma Client:
+Aplique as migrations, gere o Prisma Client e (opcionalmente) popule dados de demonstração:
 
 ```bash
 npx prisma migrate dev
 npx prisma generate
-```
-
-Para inserir os dados de demonstração:
-
-```bash
 npx prisma db seed
 ```
 
@@ -236,26 +234,11 @@ Inicie a API:
 npm run dev
 ```
 
-A API ficará disponível em `http://localhost:3000`.
+A API estará rodando em `http://localhost:3000` (teste em `http://localhost:3000/health`).
 
-Verifique se está funcionando acessando:
+### 4. Configure e inicie o frontend
 
-```text
-http://localhost:3000/health
-```
-
-A resposta esperada é semelhante a:
-
-```json
-{
-  "ok": true,
-  "message": "JWL API rodando!"
-}
-```
-
-### 4. Configure o frontend
-
-Abra outro terminal, na raiz do repositório:
+Em outro terminal, a partir da raiz do repositório:
 
 ```bash
 cd frontend
@@ -268,91 +251,83 @@ Copie `frontend/.env.example` para `frontend/.env`:
 VITE_API_URL=http://localhost:3000
 ```
 
-Inicie o Vite:
+Inicie o servidor Vite:
 
 ```bash
 npm run dev
 ```
 
-O frontend ficará disponível em `http://localhost:5173`.
+Acesse `http://localhost:5173`.
 
 ### 5. Scripts disponíveis
 
 | Diretório | Comando | Descrição |
 | --- | --- | --- |
-| `backend` | `npm run dev` | Inicia a API com Nodemon |
-| `backend` | `npm start` | Inicia a API em modo normal |
-| `frontend` | `npm run dev` | Inicia o servidor Vite |
-| `frontend` | `npm run build` | Gera a build de produção |
+| `backend` | `npm run dev` | Inicia a API em desenvolvimento com Nodemon |
+| `backend` | `npm start` | Executa `prisma migrate deploy` e inicia a API |
+| `frontend` | `npm run dev` | Inicia o servidor de desenvolvimento Vite |
+| `frontend` | `npm run build` | Gera a build de produção em `frontend/dist` |
 | `frontend` | `npm run preview` | Visualiza a build localmente |
-| `frontend` | `npm run lint` | Executa o ESLint |
+| `frontend` | `npm run lint` | Executa a verificação ESLint |
+
+---
 
 ## ⇄ API REST
 
-A API é organizada por recursos e utiliza JSON para comunicação. As rotas de escrita e os recursos privados exigem autenticação quando indicado.
+Rotas de escrita e recursos privados exigem header `Authorization: Bearer <token>`. Uploads de áudio/capa utilizam `multipart/form-data`.
 
 | Método | Endpoint | Descrição | Acesso |
 | --- | --- | --- | --- |
-| `POST` | `/auth/register` | Criar conta | Público |
-| `POST` | `/auth/login` | Autenticar usuário | Público |
-| `GET` | `/auth/me` | Consultar usuário autenticado | JWT |
+| `GET` | `/health` | Status da API | Público |
+| `POST` | `/auth/register` | Criar conta (e cria *Meus Favoritos*) | Público |
+| `POST` | `/auth/login` | Autenticar e gerar JWT | Público |
+| `GET` | `/auth/me` | Consultar perfil autenticado | JWT |
 | `PUT` | `/auth/me` | Atualizar perfil | JWT |
-| `GET` | `/artists` | Listar artistas | Público |
+| `GET` | `/artists` | Listar artistas (`page`, `limit`, `search`) | Público |
 | `GET` | `/artists/:id` | Consultar artista | Público |
-| `POST` | `/artists` | Criar artista | JWT |
+| `POST` | `/artists` | Criar artista (com imagem opcional) | JWT |
 | `PUT` | `/artists/:id` | Atualizar artista | JWT |
 | `DELETE` | `/artists/:id` | Remover artista | JWT |
-| `GET` | `/albums` | Listar álbuns | Público |
+| `GET` | `/albums` | Listar álbuns com faixas e artistas | Público |
 | `GET` | `/albums/:id` | Consultar álbum | Público |
-| `POST` | `/albums` | Criar álbum | JWT |
+| `POST` | `/albums` | Criar álbum (com capa opcional) | JWT |
 | `PUT` | `/albums/:id` | Atualizar álbum | JWT |
-| `DELETE` | `/albums/:id` | Remover álbum | JWT |
-| `GET` | `/tracks` | Listar faixas | Público |
+| `DELETE` | `/albums/:id` | Remover álbum e faixas associadas | JWT |
+| `GET` | `/tracks` | Listar faixas ativas (`page`, `limit`, `search`) | Público |
 | `GET` | `/tracks/:id` | Consultar faixa | Público |
-| `POST` | `/tracks` | Criar faixa e enviar áudio/capa | JWT |
-| `PUT` | `/tracks/:id` | Atualizar faixa | JWT |
-| `DELETE` | `/tracks/:id` | Remover faixa | JWT |
-| `GET` | `/playlists` | Listar playlists | Público / JWT opcional |
+| `POST` | `/tracks` | Criar faixa com upload de áudio/capa | JWT |
+| `PUT` | `/tracks/:id` | Atualizar faixa e arquivos | JWT |
+| `DELETE` | `/tracks/:id` | Soft delete da faixa + remoção dos arquivos | JWT |
+| `GET` | `/playlists` | Listar playlists (inclui favoritos do dono se autenticado) | Público / JWT opcional |
+| `GET` | `/playlists/favorites` | Consultar playlist fixa *Meus Favoritos* | JWT |
+| `POST` | `/playlists/favorites/toggle` | Curtir / descurtir faixa em *Meus Favoritos* | JWT |
 | `GET` | `/playlists/:id` | Consultar playlist | Público / JWT opcional |
-| `GET` | `/playlists/favorites` | Consultar favoritos do usuário | JWT |
-| `POST` | `/playlists/favorites/toggle` | Alternar favorito de uma faixa | JWT |
 | `POST` | `/playlists` | Criar playlist | JWT |
-| `PUT` | `/playlists/:id` | Atualizar playlist | JWT |
-| `DELETE` | `/playlists/:id` | Remover playlist | JWT |
-| `POST` | `/playlists/:id/tracks` | Adicionar faixa à playlist | JWT |
-| `DELETE` | `/playlists/:id/tracks/:trackId` | Remover faixa da playlist | JWT |
+| `PUT` | `/playlists/:id` | Atualizar playlist (bloqueado em *Meus Favoritos*) | JWT |
+| `DELETE` | `/playlists/:id` | Remover playlist (bloqueado em *Meus Favoritos*) | JWT |
+| `POST` | `/playlists/:id/tracks` | Adicionar faixa à playlist (N:M) | JWT |
+| `DELETE` | `/playlists/:id/tracks/:trackId` | Remover faixa da playlist (N:M) | JWT |
 
-A coleção de requisições para testes está disponível em [`backend/postman_collection.json`](backend/postman_collection.json).
+> **Observação:** o `prisma db seed` cria um usuário local de demonstração (`teste@jwl.com`, senha `123456`) apenas para testes locais — nunca utilize em produção.
 
-> **Atenção:** o seed cria uma conta de demonstração (`teste@jwl.com`, senha `123456`). Use essas credenciais somente em ambiente local/de demonstração. Não as utilize em produção.
+---
 
-## ◫ Requisitos acadêmicos
-
-O projeto também foi desenvolvido considerando os requisitos de avaliação das disciplinas de desenvolvimento frontend e backend.
+## ◫ Atendimento aos Requisitos Acadêmicos
 
 | Requisito | Implementação no JWL |
 | --- | --- |
-| React + Vite | Aplicação frontend baseada em React e Vite |
-| Componentização | Interface dividida em componentes por responsabilidade |
-| SPA e navegação | React Router DOM |
-| Responsividade | Layout com utilitários do Tailwind CSS |
-| Formulários controlados | Telas de login e cadastro |
-| Armazenamento de token | JWT armazenado no `localStorage` |
-| Rotas protegidas | Componente `PrivateRoute` |
-| Consumo de API | Serviço centralizado em `frontend/src/services/api.js` |
-| Variáveis de ambiente | `VITE_API_URL` |
-| Renderização dinâmica | Dados recebidos da API renderizados nos componentes |
-| Context API | Contextos de Player e UI |
-| Player real | Elemento HTML `<audio>` controlado com `useRef` |
-| Tratamento de erros | Middleware backend e tratamento de falhas no frontend |
-| Feedback visual | Sonner |
-| Skeleton loading | Estados de carregamento na interface |
-| CSS Modules | `GlowButton.module.css` |
-| API REST | Rotas Express separadas por recurso |
-| Banco relacional | MySQL com Prisma e migrations |
-| Validação | Schemas com Zod |
-| Segurança | JWT e hash de senhas com bcrypt |
-| Upload | Multer para áudio e imagens |
+| **React + Vite + Tailwind (JS Vanilla)** | Frontend em React 19, JavaScript puro (sem TypeScript), Vite 8 e Tailwind 4 |
+| **Componentização & CSS Modules** | Componentes isolados por domínio + `GlowButton.module.css` |
+| **SPA, Rotas & Proteção** | `react-router-dom`, `vercel.json` e `PrivateRoute` com token JWT no `localStorage` |
+| **Integração & Formatação** | `VITE_API_URL`, `apiRequest`, `useEffect`, `.map()` com `key`, datas `DD/MM/AAAA` e duração `MM:SS` |
+| **Context API & `<audio>` com `useRef`** | `PlayerProvider` + `UIProvider` e `<audio>` global persistente entre rotas |
+| **UX & Tratamento de Erros** | Skeletons (`animate-pulse`), Toasts (`sonner`), `try/catch/finally` e `errorHandler` JSON |
+| **Banco Relacional, Migrations & Seed** | MySQL 8 com Prisma 7 (`prisma migrate`), relacionamentos 1:N e N:M, `deletedAt` em `Track` e `seed.js` (Faker) |
+| **Paginação, Busca & Eager Loading** | `skip`/`take`, filtro `contains`, `include` e serializers escondendo `passwordHash` |
+| **Segurança, Upload & E-mail** | JWT Bearer, `bcrypt`, validação Zod, Multer (`/uploads`) e Nodemailer + Mailtrap |
+| **Deploy & Documentação** | Online na Vercel e Railway + Collection Postman configurada para produção |
+
+---
 
 ## ◇ Transparência sobre o uso de IA
 
@@ -373,34 +348,7 @@ O objetivo desta declaração é deixar claro onde a IA participou, sem atribuir
   <sub>AI Assisted — declaração de transparência, não uma certificação ou auditoria independente.</sub>
 </div>
 
-## 🚧 Roadmap
-
-- [x] Estrutura inicial do frontend e identidade visual.
-- [x] Player de áudio integrado à interface.
-- [x] Context API para estado do player e da interface.
-- [x] API Express e integração com Prisma.
-- [x] Autenticação e rotas protegidas.
-- [x] CRUD de artistas, álbuns, faixas e playlists.
-- [x] Upload de arquivos de áudio e imagens.
-- [x] Favoritos e organização de playlists.
-- [x] Revisão geral, testes e correções finais.
-- [x] Deploy do backend e banco de dados.
-- [x] Deploy público do frontend na Vercel.
-- [x] Documentação final e validação de todos os requisitos.
-
-## ☁ Deploy
-
-<a href="https://jwl-player.vercel.app">
-  <img src="https://img.shields.io/badge/Vercel-Online-black?style=for-the-badge&logo=vercel" alt="Deploy Vercel online" />
-</a>
-<a href="https://jwl-api-production.up.railway.app/health">
-  <img src="https://img.shields.io/badge/Railway-API%20Online-0B0D0E?style=for-the-badge&logo=railway" alt="API Railway online" />
-</a>
-
-O JWL Player está hospedado e acessível em produção na Vercel (Frontend) e na Railway (Backend + MySQL).
-
-**Frontend (Vercel):** https://jwl-player.vercel.app  
-**Backend / API (Railway):** https://jwl-api-production.up.railway.app
+---
 
 ## Desenvolvedor
 
