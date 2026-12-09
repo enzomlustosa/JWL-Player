@@ -7,6 +7,7 @@ import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 import { images } from '../../assets/js/assets'
 import { apiRequest, formatDateBR, formatDuration } from '../../services/api'
 import GlowButton from '../Misc/GlowButton'
+import UserAttribution from '../Content/UserAttribution'
 
 function getTimeOfDay(hour = new Date().getHours()) {
     if (hour >= 18 || hour < 6) return "Boa noite"
@@ -157,6 +158,7 @@ function DisplayHome() {
                                                         <p className="truncate text-xs text-fg_03">
                                                             {song.desc} • {song.durationFormatted || formatDuration(song.duration)}
                                                         </p>
+                                                        <UserAttribution user={song.uploadedBy} />
                                                     </div>
                                                     <div className="flex shrink-0 items-center gap-1 pr-1">
                                                         {confirmDeleteTrackId === song.id ? (
@@ -285,6 +287,7 @@ function DisplayHome() {
                                                 <p className="truncate text-xs text-fg_03">
                                                     {album.desc} • {album.tracks?.length || 0} faixas
                                                 </p>
+                                                <UserAttribution user={album.uploadedBy} />
                                                 {album.createdAt && (
                                                     <p className="text-[11px] text-fg_02">
                                                         Adicionado em {formatDateBR(album.createdAt)}
@@ -353,6 +356,7 @@ function DisplayHome() {
                                                         Criada em {formatDateBR(playlist.createdAt)}
                                                     </p>
                                                 )}
+                                                {!playlist.isFavorites && <UserAttribution user={playlist.user} />}
                                             </div>
                                         ))}
                                     </div>

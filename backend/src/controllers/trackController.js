@@ -25,6 +25,7 @@ export async function index(req, res) {
             include: {
                 artists: true,
                 album: true,
+                uploadedBy: true,
             },
         }),
         prisma.track.count({ where }),
@@ -52,6 +53,7 @@ export async function show(req, res) {
         include: {
             artists: true,
             album: true,
+            uploadedBy: true,
         },
     })
 
@@ -96,6 +98,7 @@ export async function create(req, res) {
         include: {
             artists: true,
             album: true,
+            uploadedBy: true,
         },
     })
 
@@ -141,6 +144,7 @@ export async function update(req, res) {
         include: {
             artists: true,
             album: true,
+            uploadedBy: true,
         },
     })
 

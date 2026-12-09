@@ -15,6 +15,7 @@ const playlistInclude = {
                 include: {
                     artists: true,
                     album: true,
+                        uploadedBy: true,
                 },
             },
         },

@@ -24,6 +24,7 @@ export async function index(req, res) {
             orderBy: { id: 'desc' },
             include: {
                 artists: true,
+                uploadedBy: true,
                 tracks: {
                     where: {
                         AND: [{ deletedAt: null }, visibilityFilter],
@@ -61,6 +62,7 @@ export async function show(req, res) {
         where: { id },
         include: {
             artists: true,
+            uploadedBy: true,
             tracks: {
                 where: {
                     AND: [{ deletedAt: null }, visibilityFilter],
@@ -99,6 +101,7 @@ export async function create(req, res) {
         },
         include: {
             artists: true,
+            uploadedBy: true,
             tracks: true,
         },
     })
@@ -149,6 +152,7 @@ export async function update(req, res) {
         },
         include: {
             artists: true,
+            uploadedBy: true,
             tracks: {
                 where: { deletedAt: null },
                 orderBy: { id: 'asc' },
