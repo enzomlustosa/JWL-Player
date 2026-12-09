@@ -67,23 +67,40 @@ export function getUploadedFileUrl(req, file) {
 export async function deleteUploadedFileByUrl(fileUrl) {
     if (!fileUrl || typeof fileUrl !== 'string') return
 
-    const marker = '/uploads/'
-    const idx = fileUrl.indexOf(marker)
-    if (idx === -1) return
-
-    const relativePath = decodeURIComponent(fileUrl.slice(idx + marker.length)).split('?')[0]
-    if (!relativePath) return
-
-    const resolvedPath = path.resolve(uploadsRoot, relativePath)
-    if (!resolvedPath.startsWith(uploadsRoot + path.sep)) {
+    let pathname
+    try {
+        pathname = new URL(fileUrl, 'http://localhost').pathname
+    } catch {
         return
     }
+
+    const marker = '/uploads/'
+    const idx = pathname.indexOf(marker)
+    if (idx === -1) return
+
+    const segments = pathname
+        .slice(idx + marker.length)
+        .split('/')
+        .map((segment) => decodeURIComponent(segment))
+    if (segments.length !== 2) return
+
+    const [folder, filename] = segments
+    if (!['covers', 'tracks'].includes(folder)) return
+    if (!filename || filename === '.' || filename === '..' || /[\\/\0]/.test(filename)) return
+
+    const resolvedPath = path.resolve(uploadsRoot, folder, filename)
+    const relativePath = path.relative(uploadsRoot, resolvedPath)
+    if (relativePath.startsWith('..') || path.isAbsolute(relativePath)) return
 
     try {
         await fs.promises.unlink(resolvedPath)
     } catch (err) {
-        if (err.code !== 'ENOENT') {
-            console.error('Erro ao remover arquivo físico:', err.message)
-        }
+        if (err.code === 'ENOENT') return
+
+        console.error('Erro ao remover arquivo físico:', {
+            fileUrl,
+            message: err.message,
+        })
+        throw err
     }
 }
