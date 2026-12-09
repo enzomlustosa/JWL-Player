@@ -22,6 +22,7 @@ function FancyVisualizer() {
     const [isVinylOut, setIsVinylOut] = React.useState(false)
     const [reactiveValue, setReactiveValue] = React.useState(100)
     const [smoothReactiveValue, setSmoothReactiveValue] = React.useState(50)
+    const [audioReady, setAudioReady] = React.useState(false)
 
     const matchedAlbum = albums.find(album => album.id === currentSongData?.album_id)
     const currentAlbum = matchedAlbum || {
@@ -35,6 +36,26 @@ function FancyVisualizer() {
     const rectRef = React.useRef(null)
     const animationFrameRef = React.useRef(null)
     const fancyContentRef = React.useRef(null)
+
+    React.useEffect(() => {
+        const audio = audioRef?.current
+        if (!audio) return
+
+        const updateReadyState = () => {
+            setAudioReady(audio.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA)
+        }
+
+        updateReadyState()
+        audio.addEventListener('loadeddata', updateReadyState)
+        audio.addEventListener('canplay', updateReadyState)
+        audio.addEventListener('emptied', updateReadyState)
+
+        return () => {
+            audio.removeEventListener('loadeddata', updateReadyState)
+            audio.removeEventListener('canplay', updateReadyState)
+            audio.removeEventListener('emptied', updateReadyState)
+        }
+    }, [audioRef, currentSongData?.file])
 
     function hexToRgb(hex, brightness = 255, method = 'string') {
         hex = hex.replace('#', '')
@@ -98,7 +119,7 @@ function FancyVisualizer() {
         if (!audio) return
 
         // Só inicializa o Web Audio após o usuário dar Play e apenas 1 vez por elemento <audio>
-        if (!isPlaying && !audio._jwlWebAudio) {
+        if ((!isPlaying && !audio._jwlWebAudio) || !audioReady) {
             return
         }
 
@@ -200,7 +221,7 @@ function FancyVisualizer() {
         return () => {
             cancelAnimationFrame(animationFrame)
         }
-    }, [audioRef, isPlaying, reactiveValue, smoothReactiveValue, currentAlbum.bgColor, isVinylOut])
+    }, [audioRef, audioReady, isPlaying, reactiveValue, smoothReactiveValue, currentAlbum.bgColor, isVinylOut])
 
     React.useEffect(() => {
         function handleKeyDown(e) {
