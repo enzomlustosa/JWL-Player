@@ -4,12 +4,14 @@ import { toast } from 'sonner'
 import { apiRequest, getAudioDuration } from '../../services/api'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 import ArtistSelectDropdown from './ArtistSelectDropdown'
+import VisibilityToggle from './VisibilityToggle'
 
 function AddTrackForm({ onClose }) {
     const { artists = [], refreshLibrary, addTrackToLibrary } = usePlayerContext()
     const [title, setTitle] = React.useState('')
     const [artist, setArtist] = React.useState('')
     const [accentColor, setAccentColor] = React.useState('#FF0666')
+    const [isPublic, setIsPublic] = React.useState(true)
     const [audioFile, setAudioFile] = React.useState(null)
     const [coverFile, setCoverFile] = React.useState(null)
     const [coverPreview, setCoverPreview] = React.useState('')
@@ -75,6 +77,7 @@ function AddTrackForm({ onClose }) {
             formData.append('name', title.trim())
             formData.append('audio', audioFile)
             formData.append('accentColor', accentColor.toUpperCase())
+            formData.append('isPublic', String(isPublic))
             if (duration > 0) formData.append('duration', String(duration))
             if (coverFile) formData.append('cover', coverFile)
             if (selectedArtist?.id) formData.append('artistIds', JSON.stringify([selectedArtist.id]))
@@ -89,6 +92,7 @@ function AddTrackForm({ onClose }) {
             setTitle('')
             setArtist('')
             setAccentColor('#FF0666')
+            setIsPublic(true)
             setAudioFile(null)
             setCoverFile(null)
             setCoverPreview('')
@@ -206,6 +210,15 @@ function AddTrackForm({ onClose }) {
                                 className="min-w-0 flex-1 rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2.5 font-mono text-abw_1 uppercase placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
                             />
                         </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                        <span className="text-sm font-bold text-abw_1">Visibilidade</span>
+                        <VisibilityToggle
+                            isPublic={isPublic}
+                            onChange={setIsPublic}
+                            disabled={submitting}
+                        />
                     </div>
 
                     {error && (

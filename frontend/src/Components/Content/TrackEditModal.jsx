@@ -1,12 +1,14 @@
 import React from 'react'
 import { toast } from 'sonner'
-import { X, Trash2, Upload, Play, Music } from 'lucide-react'
+import { X, Trash2, Upload, Play, Music, Heart } from 'lucide-react'
 import { useUIContext } from '../Contexts/UI/UIContext'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 import { apiRequest, getAudioDuration, formatDuration } from '../../services/api'
 import ArtistSelectDropdown from './ArtistSelectDropdown'
+import VisibilityToggle from './VisibilityToggle'
 
-function TrackEditContent({ track, artists, onClose, onSaved, onPlay }) {
+function TrackEditContent({ track, artists, currentUser, isLiked, onToggleLike, onClose, onSaved, onPlay }) {
+    const isOwner = Boolean(currentUser?.id && (!track.uploadedById || track.uploadedById === currentUser.id))
     const [title, setTitle] = React.useState(track.name || '')
     const [coverFile, setCoverFile] = React.useState(null)
     const [coverPreview, setCoverPreview] = React.useState(track.image || '')
@@ -16,6 +18,7 @@ function TrackEditContent({ track, artists, onClose, onSaved, onPlay }) {
         () => (track.artists || []).map((a) => a.id)
     )
     const [accentColor, setAccentColor] = React.useState(track.accentColor || '#FF0666')
+    const [isPublic, setIsPublic] = React.useState(track.isPublic !== false)
     const [submitting, setSubmitting] = React.useState(false)
     const [confirmDelete, setConfirmDelete] = React.useState(false)
     const [deleting, setDeleting] = React.useState(false)
@@ -77,6 +80,7 @@ function TrackEditContent({ track, artists, onClose, onSaved, onPlay }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault()
+        if (!isOwner) return
 
         if (!title.trim()) {
             toast.error('Informe o nome da faixa.')
@@ -87,6 +91,7 @@ function TrackEditContent({ track, artists, onClose, onSaved, onPlay }) {
         formData.append('name', title.trim())
         formData.append('duration', String(duration || 0))
         formData.append('accentColor', accentColor || '#FF0666')
+        formData.append('isPublic', String(isPublic))
         formData.append('artistIds', JSON.stringify(selectedArtistIds))
 
         if (coverFile) {
@@ -124,6 +129,72 @@ function TrackEditContent({ track, artists, onClose, onSaved, onPlay }) {
         } finally {
             setDeleting(false)
         }
+    }
+
+    if (!isOwner) {
+        return (
+            <div
+                onClick={onClose}
+                className="fixed inset-0 z-20 flex items-center justify-center bg-abw_0/60 backdrop-blur-md p-4 font-barlow text-fg_01"
+            >
+                <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative flex w-full max-w-lg flex-col gap-5 rounded-xl bg-glass-black border border-p_01/40 p-6 shadow-2xl"
+                >
+                    <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-4 min-w-0">
+                            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-p_01/40 bg-bg_03/60">
+                                {coverPreview ? (
+                                    <img
+                                        src={coverPreview}
+                                        alt={track.name}
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <Music className="size-8 text-p_0" />
+                                )}
+                            </div>
+                            <div className="min-w-0 flex flex-col gap-1">
+                                <p className="text-xs font-bold uppercase tracking-wider text-p_0">Faixa pública</p>
+                                <h2 className="truncate text-2xl font-bold text-white">{track.name}</h2>
+                                <p className="truncate text-sm text-fg_03">{track.desc}</p>
+                                <p className="text-xs text-fg_02">Duração: {formatDuration(duration)}</p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            aria-label="Fechar"
+                            className="rounded-lg p-1.5 text-fg_03 hover:bg-p_0/20 hover:text-white transition-colors"
+                        >
+                            <X className="size-5" />
+                        </button>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-p_01/30 pt-4">
+                        <button
+                            type="button"
+                            onClick={() => onPlay?.()}
+                            className="flex cursor-pointer items-center gap-2 rounded-full bg-p_0 px-6 py-2 text-sm font-bold text-white hover:bg-p_01 transition-colors"
+                        >
+                            <Play className="size-4 fill-current" />
+                            <span>Tocar</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={onToggleLike}
+                            title={isLiked ? 'Descurtir' : 'Curtir'}
+                            className="flex cursor-pointer items-center gap-2 rounded-full border border-p_01/40 px-4 py-2 text-sm font-bold text-white hover:bg-p_0/20 transition-colors"
+                        >
+                            <Heart className={`size-4 ${isLiked ? 'fill-p_0 text-p_0' : 'text-fg_03'}`} />
+                            <span>{isLiked ? 'Curtida' : 'Curtir'}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        )
     }
 
     return (
@@ -292,6 +363,15 @@ function TrackEditContent({ track, artists, onClose, onSaved, onPlay }) {
                         </div>
                     </div>
 
+                    <div className="flex flex-col gap-1">
+                        <span className="text-sm font-semibold text-fg_03">Visibilidade</span>
+                        <VisibilityToggle
+                            isPublic={isPublic}
+                            onChange={setIsPublic}
+                            disabled={submitting || deleting}
+                        />
+                    </div>
+
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-p_01/30 pt-4">
                         {!confirmDelete ? (
                             <button
@@ -351,7 +431,15 @@ function TrackEditContent({ track, artists, onClose, onSaved, onPlay }) {
 
 function TrackEditModal() {
     const { editingTrackId, setEditingTrackId } = useUIContext()
-    const { songs, artists, refreshLibrary, playTrackById } = usePlayerContext()
+    const {
+        currentUser,
+        songs,
+        artists,
+        likedTrackIds = [],
+        toggleLikeTrack,
+        refreshLibrary,
+        playTrackById,
+    } = usePlayerContext()
 
     if (!editingTrackId) return null
 
@@ -363,6 +451,9 @@ function TrackEditModal() {
             key={track.id}
             track={track}
             artists={artists}
+            currentUser={currentUser}
+            isLiked={likedTrackIds.includes(track.id)}
+            onToggleLike={() => toggleLikeTrack?.(track.id)}
             onClose={() => setEditingTrackId(null)}
             onSaved={refreshLibrary}
             onPlay={() => playTrackById?.(track.id)}

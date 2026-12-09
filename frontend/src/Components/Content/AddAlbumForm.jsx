@@ -4,12 +4,14 @@ import { toast } from 'sonner'
 import { apiRequest, getAudioDuration } from '../../services/api'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 import ArtistSelectDropdown from './ArtistSelectDropdown'
+import VisibilityToggle from './VisibilityToggle'
 
 function AddAlbumForm({ onClose }) {
     const { artists = [], refreshLibrary } = usePlayerContext()
     const [title, setTitle] = React.useState('')
     const [artist, setArtist] = React.useState('')
     const [releaseYear, setReleaseYear] = React.useState(String(new Date().getFullYear()))
+    const [isPublic, setIsPublic] = React.useState(true)
     const [coverFile, setCoverFile] = React.useState(null)
     const [coverPreview, setCoverPreview] = React.useState('')
     const [tracks, setTracks] = React.useState([])
@@ -74,6 +76,7 @@ function AddAlbumForm({ onClose }) {
             const selectedArtist = artists.find((a) => a.name === artist)
             const albumFormData = new FormData()
             albumFormData.append('name', title.trim())
+            albumFormData.append('isPublic', String(isPublic))
             if (coverFile) albumFormData.append('cover', coverFile)
             if (selectedArtist?.id) albumFormData.append('artistIds', JSON.stringify([selectedArtist.id]))
 
@@ -84,6 +87,7 @@ function AddAlbumForm({ onClose }) {
                 const trackFormData = new FormData()
                 trackFormData.append('name', track.title.trim() || track.file.name)
                 trackFormData.append('audio', track.file)
+                trackFormData.append('isPublic', String(isPublic))
                 if (duration > 0) trackFormData.append('duration', String(duration))
                 trackFormData.append('albumId', String(album.id))
                 if (selectedArtist?.id) trackFormData.append('artistIds', JSON.stringify([selectedArtist.id]))
@@ -97,6 +101,7 @@ function AddAlbumForm({ onClose }) {
             setTitle('')
             setArtist('')
             setReleaseYear(String(new Date().getFullYear()))
+            setIsPublic(true)
             setCoverFile(null)
             setCoverPreview('')
             setTracks([])
@@ -178,6 +183,16 @@ function AddAlbumForm({ onClose }) {
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+                <span className="text-sm font-bold text-abw_1">Visibilidade do álbum</span>
+                <VisibilityToggle
+                    isPublic={isPublic}
+                    onChange={setIsPublic}
+                    disabled={submitting}
+                    masculine
+                />
             </div>
 
             <div className="flex flex-col gap-2">

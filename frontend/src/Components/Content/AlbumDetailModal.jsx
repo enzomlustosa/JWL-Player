@@ -1,5 +1,5 @@
 import React from 'react'
-import { Heart, Play, Trash2, X } from 'lucide-react'
+import { Globe, Heart, Lock, Play, Trash2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useUIContext } from '../Contexts/UI/UIContext'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
@@ -8,16 +8,38 @@ import { images } from '../../assets/js/assets'
 
 function AlbumDetailContent({ album, onClose }) {
     const {
+        currentUser,
         likedTrackIds = [],
         toggleLikeTrack,
         playAlbum,
         refreshLibrary,
     } = usePlayerContext()
 
+    const isOwner = Boolean(currentUser?.id && (!album.uploadedById || album.uploadedById === currentUser.id))
+    const isAlbumPublic = album.isPublic !== false
     const [confirmDelete, setConfirmDelete] = React.useState(false)
     const [deleting, setDeleting] = React.useState(false)
+    const [togglingVisibility, setTogglingVisibility] = React.useState(false)
 
     const albumTracks = album.tracks || []
+
+    async function handleToggleVisibility() {
+        if (togglingVisibility || !isOwner) return
+        setTogglingVisibility(true)
+        try {
+            const nextPublic = !isAlbumPublic
+            await apiRequest(`/albums/${album.id}`, {
+                method: 'PUT',
+                body: { isPublic: nextPublic },
+            })
+            await refreshLibrary?.()
+            toast.success(nextPublic ? 'Álbum agora é público!' : 'Álbum agora é privado!')
+        } catch (err) {
+            toast.error(err.message || 'Erro ao alterar visibilidade do álbum.')
+        } finally {
+            setTogglingVisibility(false)
+        }
+    }
 
     async function handleDeleteAlbum() {
         if (deleting) return
@@ -68,7 +90,7 @@ function AlbumDetailContent({ album, onClose }) {
                     />
                 </div>
 
-                {confirmDelete ? (
+                {isOwner && confirmDelete ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-p_0/60 bg-p_03/30 px-4 py-3">
                         <span className="text-sm font-bold text-white">
                             Tem certeza? Isso excluirá o álbum, todas as faixas e os arquivos do servidor.
@@ -93,7 +115,7 @@ function AlbumDetailContent({ album, onClose }) {
                         </div>
                     </div>
                 ) : (
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                         <button
                             type="button"
                             onClick={() => playAlbum?.(album, 0)}
@@ -103,14 +125,36 @@ function AlbumDetailContent({ album, onClose }) {
                             Tocar do início
                         </button>
 
-                        <button
-                            type="button"
-                            onClick={() => setConfirmDelete(true)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-p_0/50 px-4 py-2 text-xs font-bold text-p_0 transition-colors hover:bg-p_0/15"
-                        >
-                            <Trash2 className="size-3.5" />
-                            Excluir álbum
-                        </button>
+                        {isOwner && (
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    disabled={togglingVisibility || deleting}
+                                    onClick={handleToggleVisibility}
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-bg_03 bg-bg_01/70 px-4 py-2 text-xs font-bold text-abw_1 transition-colors hover:border-p_0/50 disabled:opacity-60"
+                                >
+                                    {isAlbumPublic ? (
+                                        <>
+                                            <Globe className="size-3.5 text-p_0" />
+                                            Público
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Lock className="size-3.5 text-p_0" />
+                                            Privado
+                                        </>
+                                    )}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setConfirmDelete(true)}
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-p_0/50 px-4 py-2 text-xs font-bold text-p_0 transition-colors hover:bg-p_0/15"
+                                >
+                                    <Trash2 className="size-3.5" />
+                                    Excluir álbum
+                                </button>
+                            </div>
+                        )}
                     </div>
                 )}
 

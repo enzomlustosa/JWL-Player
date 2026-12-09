@@ -5,6 +5,11 @@ export const createAlbumSchema = z.object({
     name: z.string().trim().min(1, 'Nome do álbum é obrigatório'),
     accentColor: z.string().trim().max(20).optional(),
     imageUrl: z.string().trim().optional(),
+    isPublic: z.preprocess((val) => {
+        if (val === 'true') return true
+        if (val === 'false') return false
+        return val
+    }, z.boolean().optional()),
     artistIds: z.preprocess(parseIdList, z.array(z.number().int().positive()).optional()),
 })
 

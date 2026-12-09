@@ -3,11 +3,13 @@ import { ImagePlus } from 'lucide-react'
 import { toast } from 'sonner'
 import { apiRequest } from '../../services/api'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
+import VisibilityToggle from './VisibilityToggle'
 
 function CreatePlaylistForm({ onClose }) {
     const { refreshLibrary } = usePlayerContext()
     const [name, setName] = React.useState('')
     const [description, setDescription] = React.useState('')
+    const [isPublic, setIsPublic] = React.useState(true)
     const [coverFile, setCoverFile] = React.useState(null)
     const [coverPreview, setCoverPreview] = React.useState('')
     const [error, setError] = React.useState('')
@@ -41,6 +43,7 @@ function CreatePlaylistForm({ onClose }) {
         try {
             const formData = new FormData()
             formData.append('name', name.trim())
+            formData.append('isPublic', String(isPublic))
             if (description.trim()) formData.append('description', description.trim())
             if (coverFile) formData.append('cover', coverFile)
 
@@ -50,6 +53,7 @@ function CreatePlaylistForm({ onClose }) {
 
             setName('')
             setDescription('')
+            setIsPublic(true)
             setCoverFile(null)
             setCoverPreview('')
             onClose()
@@ -113,6 +117,15 @@ function CreatePlaylistForm({ onClose }) {
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Sobre o que é essa playlist?"
                             className="w-full resize-none rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2.5 text-abw_1 placeholder:text-fg_02 focus:border-p_0 focus:outline-none transition-colors"
+                        />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                        <span className="text-sm font-bold text-abw_1">Visibilidade</span>
+                        <VisibilityToggle
+                            isPublic={isPublic}
+                            onChange={setIsPublic}
+                            disabled={submitting}
                         />
                     </div>
 

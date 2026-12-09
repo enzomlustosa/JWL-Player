@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import auth from '../middlewares/auth.js'
+import auth, { optionalAuth } from '../middlewares/auth.js'
 import validate from '../middlewares/validate.js'
 import { upload } from '../config/upload.js'
 import { createTrackSchema, updateTrackSchema } from '../validators/trackValidator.js'
@@ -12,8 +12,8 @@ const uploadTrackFiles = upload.fields([
     { name: 'cover', maxCount: 1 },
 ])
 
-router.get('/', index)
-router.get('/:id', show)
+router.get('/', optionalAuth, index)
+router.get('/:id', optionalAuth, show)
 router.post('/', auth, uploadTrackFiles, validate(createTrackSchema), create)
 router.put('/:id', auth, uploadTrackFiles, validate(updateTrackSchema), update)
 router.delete('/:id', auth, remove)

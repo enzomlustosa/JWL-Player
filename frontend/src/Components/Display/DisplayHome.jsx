@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCircle2, Heart, Play, PlusCircle, RefreshCw, Trash2, WifiOff } from 'lucide-react'
+import { CheckCircle2, Heart, Lock, Play, PlusCircle, RefreshCw, Trash2, WifiOff } from 'lucide-react'
 import { toast } from 'sonner'
 import DisplayTemplate from './DisplayTemplate'
 import { useUIContext } from '../Contexts/UI/UIContext'
@@ -148,7 +148,12 @@ function DisplayHome() {
                                                         />
                                                     </button>
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="truncate font-bold text-white">{song.name}</p>
+                                                        <div className="flex items-center gap-1.5 min-w-0">
+                                                            <p className="truncate font-bold text-white">{song.name}</p>
+                                                            {song.isPublic === false && (
+                                                                <Lock className="size-3 shrink-0 text-fg_03" title="Privada" />
+                                                            )}
+                                                        </div>
                                                         <p className="truncate text-xs text-fg_03">
                                                             {song.desc} • {song.durationFormatted || formatDuration(song.duration)}
                                                         </p>
@@ -206,7 +211,7 @@ function DisplayHome() {
                                                                         <PlusCircle className="size-4 text-fg_03 hover:text-white" />
                                                                     )}
                                                                 </button>
-                                                                {(!currentUser?.id || song.uploadedById === currentUser.id) && (
+                                                                {currentUser?.id && song.uploadedById === currentUser.id && (
                                                                     <button
                                                                         type="button"
                                                                         title="Excluir faixa"
@@ -268,7 +273,15 @@ function DisplayHome() {
                                                         <Play className="size-5 fill-current" />
                                                     </button>
                                                 </div>
-                                                <p className="truncate font-bold text-white">{album.name}</p>
+                                                <div className="flex items-center justify-between gap-1.5">
+                                                    <p className="truncate font-bold text-white">{album.name}</p>
+                                                    {album.isPublic === false && (
+                                                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-bg_03 px-2 py-0.5 text-[10px] font-bold text-fg_03">
+                                                            <Lock className="size-2.5 text-p_0" />
+                                                            Privado
+                                                        </span>
+                                                    )}
+                                                </div>
                                                 <p className="truncate text-xs text-fg_03">
                                                     {album.desc} • {album.tracks?.length || 0} faixas
                                                 </p>
@@ -317,7 +330,15 @@ function DisplayHome() {
                                                         <Play className="size-5 fill-current" />
                                                     </button>
                                                 </div>
-                                                <p className="truncate font-bold text-white">{playlist.name}</p>
+                                                <div className="flex items-center justify-between gap-1.5">
+                                                    <p className="truncate font-bold text-white">{playlist.name}</p>
+                                                    {!playlist.isFavorites && playlist.isPublic === false && (
+                                                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-bg_03 px-2 py-0.5 text-[10px] font-bold text-fg_03">
+                                                            <Lock className="size-2.5 text-p_0" />
+                                                            Privada
+                                                        </span>
+                                                    )}
+                                                </div>
                                                 <p className="truncate text-xs text-fg_03">
                                                     {playlist.isFavorites
                                                         ? `${playlist.tracks?.length || 0} ${(playlist.tracks?.length || 0) === 1 ? 'música curtida' : 'músicas curtidas'}`

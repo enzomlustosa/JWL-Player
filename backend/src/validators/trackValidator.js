@@ -8,6 +8,11 @@ export const createTrackSchema = z.object({
     audioUrl: z.string().trim().optional(),
     imageUrl: z.string().trim().optional(),
     accentColor: z.string().trim().max(20).optional(),
+    isPublic: z.preprocess((val) => {
+        if (val === 'true') return true
+        if (val === 'false') return false
+        return val
+    }, z.boolean().optional()),
     artistIds: z.preprocess(parseIdList, z.array(z.number().int().positive()).optional()),
 })
 

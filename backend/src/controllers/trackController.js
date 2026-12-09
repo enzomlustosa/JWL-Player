@@ -8,10 +8,13 @@ export async function index(req, res) {
     const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 15))
     const search = (req.query.search || '').trim()
 
-    const where = {
-        deletedAt: null,
-        ...(search ? { name: { contains: search } } : {}),
-    }
+    const visibilityFilter = req.userId
+        ? { OR: [{ isPublic: true }, { uploadedById: req.userId }] }
+        : { isPublic: true }
+
+    const where = search
+        ? { AND: [{ deletedAt: null }, visibilityFilter, { name: { contains: search } }] }
+        : { AND: [{ deletedAt: null }, visibilityFilter] }
 
     const [tracks, total] = await Promise.all([
         prisma.track.findMany({
@@ -56,6 +59,10 @@ export async function show(req, res) {
         throw new AppError('Faixa não encontrada', 404)
     }
 
+    if (!track.isPublic && track.uploadedById !== req.userId) {
+        throw new AppError('Você não tem permissão para acessar esta faixa', 403)
+    }
+
     res.json({ track: serializeTrack(track) })
 }
 
@@ -70,7 +77,7 @@ export async function create(req, res) {
         throw new AppError('Envie um arquivo de áudio ou uma audioUrl', 400)
     }
 
-    const { name, duration, albumId, accentColor, artistIds } = req.body
+    const { name, duration, albumId, accentColor, isPublic, artistIds } = req.body
 
     const track = await prisma.track.create({
         data: {
@@ -80,6 +87,7 @@ export async function create(req, res) {
             audioUrl,
             imageUrl,
             accentColor,
+            isPublic: isPublic ?? true,
             uploadedById: req.userId,
             ...(artistIds?.length
                 ? { artists: { connect: artistIds.map((id) => ({ id })) } }
@@ -105,12 +113,16 @@ export async function update(req, res) {
         throw new AppError('Faixa não encontrada', 404)
     }
 
+    if (existing.uploadedById && existing.uploadedById !== req.userId) {
+        throw new AppError('Somente quem criou esta faixa pode editá-la', 403)
+    }
+
     const audioFile = req.files?.audio?.[0]
     const coverFile = req.files?.cover?.[0]
 
     const audioUrl = getUploadedFileUrl(req, audioFile) || req.body.audioUrl
     const imageUrl = getUploadedFileUrl(req, coverFile) || req.body.imageUrl
-    const { name, duration, albumId, accentColor, artistIds } = req.body
+    const { name, duration, albumId, accentColor, isPublic, artistIds } = req.body
 
     const track = await prisma.track.update({
         where: { id },
@@ -119,6 +131,7 @@ export async function update(req, res) {
             duration,
             albumId,
             accentColor,
+            ...(isPublic !== undefined ? { isPublic } : {}),
             ...(audioUrl ? { audioUrl } : {}),
             ...(imageUrl ? { imageUrl } : {}),
             ...(artistIds !== undefined
@@ -150,6 +163,10 @@ export async function remove(req, res) {
     const existing = await prisma.track.findFirst({ where: { id, deletedAt: null } })
     if (!existing) {
         throw new AppError('Faixa não encontrada', 404)
+    }
+
+    if (existing.uploadedById && existing.uploadedById !== req.userId) {
+        throw new AppError('Somente quem criou esta faixa pode excluí-la', 403)
     }
 
     await deleteUploadedFileByUrl(existing.audioUrl)

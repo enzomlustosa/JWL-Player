@@ -78,11 +78,11 @@ export async function index(req, res) {
     const visibilityFilter = req.userId
         ? {
             OR: [
-                { isFavorites: false },
-                { isFavorites: true, userId: req.userId },
+                { isFavorites: false, isPublic: true },
+                { userId: req.userId },
             ],
         }
-        : { isFavorites: false }
+        : { isFavorites: false, isPublic: true }
 
     const where = search
         ? { AND: [visibilityFilter, { name: { contains: search } }] }
@@ -125,7 +125,7 @@ export async function show(req, res) {
         throw new AppError('Playlist não encontrada', 404)
     }
 
-    if (playlist.isFavorites && playlist.userId !== req.userId) {
+    if ((playlist.isFavorites || !playlist.isPublic) && playlist.userId !== req.userId) {
         throw new AppError('Você não tem permissão para acessar esta playlist', 403)
     }
 

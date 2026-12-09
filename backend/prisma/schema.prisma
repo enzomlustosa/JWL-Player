@@ -44,6 +44,7 @@ model Album {
   name         String
   imageUrl     String?  @map("image_url")
   accentColor  String?  @map("accent_color")
+  isPublic     Boolean  @default(true) @map("is_public")
   createdAt    DateTime @default(now()) @map("created_at")
   artists      Artist[]
   tracks       Track[]
@@ -63,6 +64,7 @@ model Track {
   audioUrl       String?         @map("audio_url")
   imageUrl       String?         @map("image_url")
   accentColor    String?         @map("accent_color")
+  isPublic       Boolean         @default(true) @map("is_public")
   createdAt      DateTime        @default(now()) @map("created_at")
   playlistTracks PlaylistTrack[]
 

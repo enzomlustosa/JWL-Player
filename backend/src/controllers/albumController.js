@@ -8,7 +8,13 @@ export async function index(req, res) {
     const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 15))
     const search = (req.query.search || '').trim()
 
-    const where = search ? { name: { contains: search } } : undefined
+    const visibilityFilter = req.userId
+        ? { OR: [{ isPublic: true }, { uploadedById: req.userId }] }
+        : { isPublic: true }
+
+    const where = search
+        ? { AND: [visibilityFilter, { name: { contains: search } }] }
+        : visibilityFilter
 
     const [albums, total] = await Promise.all([
         prisma.album.findMany({
@@ -19,7 +25,9 @@ export async function index(req, res) {
             include: {
                 artists: true,
                 tracks: {
-                    where: { deletedAt: null },
+                    where: {
+                        AND: [{ deletedAt: null }, visibilityFilter],
+                    },
                     orderBy: { id: 'asc' },
                     include: { artists: true },
                 },
@@ -45,12 +53,18 @@ export async function show(req, res) {
         throw new AppError('ID inválido', 400)
     }
 
+    const visibilityFilter = req.userId
+        ? { OR: [{ isPublic: true }, { uploadedById: req.userId }] }
+        : { isPublic: true }
+
     const album = await prisma.album.findUnique({
         where: { id },
         include: {
             artists: true,
             tracks: {
-                where: { deletedAt: null },
+                where: {
+                    AND: [{ deletedAt: null }, visibilityFilter],
+                },
                 orderBy: { id: 'asc' },
                 include: { artists: true },
             },
@@ -61,18 +75,23 @@ export async function show(req, res) {
         throw new AppError('Álbum não encontrado', 404)
     }
 
+    if (!album.isPublic && album.uploadedById !== req.userId) {
+        throw new AppError('Você não tem permissão para acessar este álbum', 403)
+    }
+
     res.json({ album: serializeAlbum(album) })
 }
 
 export async function create(req, res) {
     const imageUrl = getUploadedFileUrl(req, req.file) || req.body.imageUrl
-    const { name, accentColor, artistIds } = req.body
+    const { name, accentColor, isPublic, artistIds } = req.body
 
     const album = await prisma.album.create({
         data: {
             name: name.trim(),
             accentColor,
             imageUrl,
+            isPublic: isPublic ?? true,
             uploadedById: req.userId,
             ...(artistIds?.length
                 ? { artists: { connect: artistIds.map((id) => ({ id })) } }
@@ -98,14 +117,26 @@ export async function update(req, res) {
         throw new AppError('Álbum não encontrado', 404)
     }
 
+    if (existing.uploadedById && existing.uploadedById !== req.userId) {
+        throw new AppError('Somente quem criou este álbum pode editá-lo', 403)
+    }
+
     const imageUrl = getUploadedFileUrl(req, req.file) || req.body.imageUrl
-    const { name, accentColor, artistIds } = req.body
+    const { name, accentColor, isPublic, artistIds } = req.body
+
+    if (isPublic !== undefined) {
+        await prisma.track.updateMany({
+            where: { albumId: id, deletedAt: null },
+            data: { isPublic },
+        })
+    }
 
     const album = await prisma.album.update({
         where: { id },
         data: {
             name,
             accentColor,
+            ...(isPublic !== undefined ? { isPublic } : {}),
             ...(imageUrl ? { imageUrl } : {}),
             ...(artistIds !== undefined
                 ? { artists: { set: artistIds.map((artistId) => ({ id: artistId })) } }
@@ -140,6 +171,10 @@ export async function remove(req, res) {
     })
     if (!album) {
         throw new AppError('Álbum não encontrado', 404)
+    }
+
+    if (album.uploadedById && album.uploadedById !== req.userId) {
+        throw new AppError('Somente quem criou este álbum pode excluí-lo', 403)
     }
 
     await deleteUploadedFileByUrl(album.imageUrl)

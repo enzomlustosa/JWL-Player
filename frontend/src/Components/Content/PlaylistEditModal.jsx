@@ -5,9 +5,11 @@ import { useUIContext } from '../Contexts/UI/UIContext'
 import { usePlayerContext } from '../Contexts/Player/PlayerContext'
 import { apiRequest, formatDuration } from '../../services/api'
 import { images } from '../../assets/js/assets'
+import VisibilityToggle from './VisibilityToggle'
 
 function PlaylistEditContent({ playlist, onClose }) {
     const {
+        currentUser,
         songs = [],
         likedTrackIds = [],
         toggleLikeTrack,
@@ -17,8 +19,10 @@ function PlaylistEditContent({ playlist, onClose }) {
     } = usePlayerContext()
 
     const isFavorites = Boolean(playlist.isFavorites)
+    const isOwner = Boolean(currentUser?.id && playlist.userId === currentUser.id)
     const [name, setName] = React.useState(playlist.name || '')
     const [description, setDescription] = React.useState(playlist.description || '')
+    const [isPublic, setIsPublic] = React.useState(playlist.isPublic !== false)
     const [coverFile, setCoverFile] = React.useState(null)
     const [coverPreview, setCoverPreview] = React.useState(playlist.imageUrl || '')
     const [search, setSearch] = React.useState('')
@@ -55,7 +59,7 @@ function PlaylistEditContent({ playlist, onClose }) {
 
     async function handleSave(e) {
         e.preventDefault()
-        if (saving || isFavorites) return
+        if (saving || isFavorites || !isOwner) return
 
         if (!name.trim()) {
             toast.error('Dê um nome para a playlist.')
@@ -67,6 +71,7 @@ function PlaylistEditContent({ playlist, onClose }) {
             const formData = new FormData()
             formData.append('name', name.trim())
             formData.append('description', description.trim())
+            formData.append('isPublic', String(isPublic))
             if (coverFile) formData.append('cover', coverFile)
 
             await apiRequest(`/playlists/${playlist.id}`, {
@@ -268,6 +273,101 @@ function PlaylistEditContent({ playlist, onClose }) {
         )
     }
 
+    if (!isOwner) {
+        return (
+            <div
+                onClick={onClose}
+                className="fixed inset-0 z-20 flex items-center justify-center bg-abw_0/60 backdrop-blur-md p-4"
+            >
+                <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="barlow animate-fade-in flex w-full max-w-2xl max-h-[85vh] flex-col gap-5 overflow-hidden rounded-xl border-2 border-p_0/50 bg-p_03/20 glass-black p-6 text-abw_1"
+                >
+                    <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-4 min-w-0">
+                            <img
+                                src={playlist.imageUrl || images.placeholder}
+                                alt={playlist.name}
+                                className="h-24 w-24 shrink-0 rounded-xl object-cover"
+                            />
+                            <div className="min-w-0 flex flex-col gap-1">
+                                <p className="text-xs font-bold uppercase tracking-wider text-p_0">Playlist pública</p>
+                                <h1 className="truncate text-2xl font-bold text-white">{playlist.name}</h1>
+                                {playlist.description && (
+                                    <p className="truncate text-sm text-fg_03">{playlist.description}</p>
+                                )}
+                                <p className="text-xs text-fg_02">
+                                    Por {playlist.user?.name || 'Usuário'} • {playlistTracks.length}{' '}
+                                    {playlistTracks.length === 1 ? 'faixa' : 'faixas'}
+                                </p>
+                            </div>
+                        </div>
+
+                        <X
+                            onClick={onClose}
+                            className="size-8 shrink-0 cursor-pointer rounded-full bg-p_03/75 p-1 text-white transition-all duration-150 hover:bg-p_0/50"
+                        />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                        <button
+                            type="button"
+                            onClick={() => playPlaylist?.(playlist, 0)}
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-p_0 px-6 py-2 text-sm font-bold text-white transition-colors hover:bg-p_01"
+                        >
+                            <Play className="size-4 fill-current" />
+                            Tocar do início
+                        </button>
+                    </div>
+
+                    <div className="flex flex-1 flex-col gap-1.5 overflow-y-auto pr-1">
+                        {playlistTracks.length === 0 ? (
+                            <p className="rounded-lg bg-bg_01/60 p-6 text-center text-sm text-fg_03">
+                                Esta playlist ainda está vazia.
+                            </p>
+                        ) : (
+                            playlistTracks.map((track, index) => {
+                                const isLiked = likedTrackIds.includes(track.id)
+                                return (
+                                    <div
+                                        key={track.id}
+                                        onClick={() => playPlaylist?.(playlist, index)}
+                                        className="group flex cursor-pointer items-center gap-3 rounded-lg bg-bg_01/70 px-3 py-2.5 transition-colors hover:bg-p_0/20"
+                                    >
+                                        <span className="w-6 text-xs font-bold text-fg_03">{index + 1}</span>
+                                        <img
+                                            src={track.image || images.placeholder}
+                                            alt={track.name}
+                                            className="h-9 w-9 shrink-0 rounded object-cover"
+                                        />
+                                        <div className="min-w-0 flex-1">
+                                            <p className="truncate text-sm font-bold text-white">{track.name}</p>
+                                            <p className="truncate text-xs text-fg_03">{track.desc}</p>
+                                        </div>
+                                        <span className="text-xs text-fg_03">
+                                            {track.durationFormatted || formatDuration(track.duration)}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={(e) => {
+                                                e.stopPropagation()
+                                                toggleLikeTrack?.(track.id)
+                                            }}
+                                            className="cursor-pointer rounded-full p-1 hover:bg-white/10"
+                                            title={isLiked ? 'Descurtir' : 'Curtir'}
+                                        >
+                                            <Heart className={`size-4 ${isLiked ? 'fill-p_0 text-p_0' : 'text-fg_03 hover:text-white'}`} />
+                                        </button>
+                                    </div>
+                                )
+                            })
+                        )}
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <div
             onClick={onClose}
@@ -343,6 +443,15 @@ function PlaylistEditContent({ playlist, onClose }) {
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 className="w-full resize-none rounded-lg border border-bg_03 bg-bg_01/80 px-4 py-2 text-abw_1 focus:border-p_0 focus:outline-none"
+                            />
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                            <span className="text-sm font-bold">Visibilidade</span>
+                            <VisibilityToggle
+                                isPublic={isPublic}
+                                onChange={setIsPublic}
+                                disabled={saving}
                             />
                         </div>
 
